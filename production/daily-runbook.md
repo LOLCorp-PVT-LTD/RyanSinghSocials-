@@ -23,9 +23,7 @@ Goal: tomorrow's episode is rendered, hosted and queued on Buffer before tomorro
    - **Threads:** a 2-item thread. Item 1 is the question (text only). Item 2 is a one-line lead-in plus the video.
    - **LinkedIn:** native video plus 900–1,200 characters, no links, max 3 hashtags.
    - Free plan limit: 10 scheduled posts. Only queue tomorrow's 3.
-10. **Polls (true/false or A/B episodes).** Buffer can't create polls, so:
-    - **Instagram Story:** render a Story image with the question and a clear area for the sticker. Schedule it 30 min before the reel as `type: story` with `schedulingType: notification`, so Ryan gets a reminder and adds the poll sticker himself.
-    - **Threads:** don't schedule the morning question. Tell Ryan the exact poll text to post himself at the Threads slot. Then schedule a separate Threads post with the answer and the video, 15 min after the reel.
-    - A poll episode uses 4 scheduled posts instead of 3.
+10. **Formats: no Stories, ever.** Instagram = Reel. Threads = text post or thread with the video. LinkedIn = native video post.
+    **Polls (true/false episodes):** Buffer can't create polls, so the only poll is an optional Threads poll that Ryan posts himself at the Threads slot (give him the exact text). In that case, schedule the Threads video post 15 min after the reel, as the answer, instead of the 2-item thread.
 11. **Caption rules.** Write like a person, not a brand. Use 0 emojis by default, and never more than 1. Don't use "Did you know", "Stop scrolling" or "Watch till the end". Use 3–5 specific hashtags on Instagram (topic + audience, e.g. `#javascript #codinginterview`), max 3 on LinkedIn, and none on Threads. No agency pitch. Never claim the videos are made without AI. "Hand-coded" refers only to Ryan's own software.
 12. **Log.** Append one line to `production/log.md`: date, episode, Buffer post IDs, credits used, any QC flags. Flag any on-screen code for Ryan's review.
