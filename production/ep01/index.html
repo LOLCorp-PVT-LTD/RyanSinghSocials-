@@ -295,6 +295,15 @@ function render(f) {
     `<g transform="translate(${sx},${sy}) translate(540,960) scale(1.04) translate(-540,-960)">${scene}</g>${stamp}${captions(t)}<rect width="${W}" height="${H}" filter="url(#grain)"/>`;
   document.getElementById('turb').setAttribute('seed', 1 + Math.floor(f / 2) % 6);
 }
+function renderStory() {   // IG Story for the poll: leaves the middle free for the poll sticker
+  document.getElementById('s').innerHTML = DEFS + `${room(C.WALL, 0)}
+   <g filter="url(#boil)">${grill(540, 800, 0.85, 'smug', 0, 0, true)}
+   ${table(1300)}${card(540, 1440, 1.05, -4, 1)}</g>
+   <g transform="translate(540,330)">${txt(0, 0, 'TRUE OR FALSE?', 120, {fill:C.YEL, sw:22})}</g>
+   <g transform="translate(540,450)">${txt(0, 0, 'VOTE FIRST. ANSWER IN TONIGHT\'S REEL', 40, {sw:10})}</g>
+   <rect width="${W}" height="${H}" filter="url(#grain)"/>`;
+}
+window.renderStory = renderStory;
 window.setFrame = render;
 window.TOTAL = Math.round(TL.duration * FPS);
 </script></body></html>
