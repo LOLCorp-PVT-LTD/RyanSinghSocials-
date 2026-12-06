@@ -43,12 +43,7 @@ Voice IDs are ElevenLabs library voices. This is the **shortlist to audition bef
 - **Palette:** skin `#C98B62` / shadow `#A86C48`; hair `#1B1720` / highlight `#3A3346`; jacket `#6E6B45` / `#565436`; tee `#1C1A22`; chain `#C9CDD8`; glasses bar `#3B3B44`. Brand orange `#FF7A2F` moves to captions, props and his trainers.
 - **Expressions (standard set):** panic (tiny pupils, brows up and in), smug (half lids, one brow), realisation (huge eyes, mouth in an O), deadpan, grimace (teeth bar). Style-test fix: panic must read as fear, not anger (brows *up*, not down).
 - **Movement:** jittery, over-anticipates, big takes (whole body squashes on surprise).
-- **Voice shortlist:**
-  1. *Adam – British Asian professional*, young, en-british, `RvkTdIwoi5JhIEEpMJ9q` (recommended: the closest library match to a British-Indian Londoner)
-  2. *Rehan – British Asian, slightly nasal London accent*, `1VYNA7f0sCZNLTCSsygG` (more comic and laid-back, but older)
-  3. *Ali – Everyday British (London) Male*, young, `dqdOhmL2BvMSx2KtSAtN` (London, but not Asian-coded)
-  4. **Custom option:** ElevenLabs Voice Design ("young British-Indian man from London, quick, warm, cheeky, voice cracks when panicking"). It needs a 100+ character sample line from you, and costs one preview round.
-  5. **Best option if you want it:** clone **your own voice**, since Ryan is you. That needs a few minutes of clean recording from you.
+- **Voice (locked 2026-12-06):** *Adam – British Asian professional*, young, en-british, `RvkTdIwoi5JhIEEpMJ9q`. Chosen by Ryan. Lines are acted with emotion tags because the library sample is a calm documentary read; any line that comes out flat is rewritten and regenerated.
 - **Catchphrase:** "Nah. Nah nah nah."
 
 ### BEN — the server (named after Big Ben)
