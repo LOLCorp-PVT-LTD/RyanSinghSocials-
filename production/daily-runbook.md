@@ -7,6 +7,7 @@ Goal: tomorrow's episode is rendered, hosted and queued on Buffer before tomorro
 2. **Pick tomorrow's episode** from `episodes/week-NN-scripts.md` (week 01: EP02 Tue … EP07 Sun). If the week runs out, write next week's 7 scripts first using the bible (`bible/show-bible.md`) and a fresh research pass. Never invent statistics, creators, links or view counts.
 3. **Research check (light).** A quick look at what's current for the topic, so captions aren't stale. Instagram / Threads / LinkedIn only.
 4. **Voice.** ElevenLabs, `eleven_v4`, voice IDs from the bible (Ryan = Adam `RvkTdIwoi5JhIEEpMJ9q`). Emotion tags on every line. **One take per line (`generations_count: 1`)**, about 550 credits per episode. Check `account_get_usage` first, and stop if fewer than 2,000 credits remain.
+4b. **Humour.** Follow the humour pass at the end of `episodes/week-01-scripts.md`: a gag every ~5 s, flat short punchlines, one background sight gag per scene, and an end button that loops on a laugh.
 4a. **Hooks.** Use the v2 hook rules at the end of `episodes/week-01-scripts.md`:
     - Frame 1 is mid-action, with the stake readable on mute.
     - The first spoken words land within 1.5 s and say what's at stake for the viewer.

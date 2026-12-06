@@ -226,3 +226,61 @@ Notes:
 - The "6 steps" in EP07 is our own simplified model (DNS, connect, TLS, request, response, render), not a statistic.
 - EP04's checkout and lost order are fictional.
 - Pattern rotation for the week: challenge (EP01), interrupt, warning, interrupt, story drop, relatable, challenge. EP02 and EP04 are both interrupts, so EP02 keeps the client-quote line ("Make ALL the buttons pop!") as its 8 s re-hook.
+
+---
+
+## Schedule change (6 Dec): everything moves up a day
+
+EP01 went out on Sun 6 Dec.
+
+| Ep | Day | Date | Slot |
+|---|---|---|---|
+| EP02 | Mon | 7 Dec | **13:00 UK** (18:30 IST), all three channels, at Ryan's request |
+| EP03 | Tue | 8 Dec | Standard slots |
+| EP04 | Wed | 9 Dec | Standard slots |
+| EP05 | Thu | 10 Dec | Standard slots |
+| EP06 | Fri | 11 Dec | Standard slots |
+| EP07 | Sat | 12 Dec | Standard slots |
+| EP08 | Sun | 13 Dec | **New.** Write it in next week's batch. |
+
+EP05 ("PROD IS DOWN. IT'S FRIDAY.") now airs on a Thursday. Keep the joke: the on-screen clock still says FRI, because it's a story about a Friday deploy.
+
+## Humour pass (v2, 6 Dec): more jokes per episode
+
+Rules:
+- **A gag at least every ~5 s.**
+- **The punchline is a flat, short reply** ("You have one bakery.").
+- **One background sight gag per scene**, for rewatches.
+- **A button at the end:** a final 2–3 s gag after the lesson, so the reel loops on a laugh.
+- **The joke is never on the viewer.**
+
+**EP02 (done):**
+- Raj escalates with "Add fire! Add a video of ME!", and his WATCH RAJ button gets yeeted out of the frame.
+- "You shrank my FRANCHISE button?!" / "You have one bakery." The map shows "RAJ'S BAKES: 1 LOCATION".
+- End: Raj's hand sneaks the WATCH RAJ button back on. Zara, sipping chai without looking: "Touch nothing."
+
+**EP03 (password hashing):**
+- **Glitch** cracks open the vault and finds only scrambled hashes. "…It's all gibberish." BAZ: "That's the point, bruv."
+- **Sight gag:** Glitch's "HACKER" hoodie has a price tag still on it.
+- **Button:** Ryan's new password is shown as `ryan1234`. Nani slaps a sticky note on it: "NO."
+
+**EP04 (vibe-coded checkout):**
+- **Botley:** "I am 100% confident!" A tiny disclaimer scrolls underneath at 4× speed.
+- **Ryan types the fix:** "…You typed all that?" "Every line." Raj: "Can't the robot just…" Botley in the background: "I have invented a new function!"
+- **Button:** Raj tries to tip Botley in cake.
+
+**EP05 (works on my machine):**
+- **Ben the server** wears a "DO NOT DEPLOY ON FRIDAY" mug.
+- **Ryan's laptop** has a sticker: "certified works-on-my-machine".
+- **Fix:** Ryan ships the laptop in a shipping container, then the real container appears.
+- **Button:** Ben: "Deploying Monday then?" Ryan, already in his coat: "Deploying never."
+
+**EP06 (scope creep):**
+- **The "small changes" escalate:** logo bigger → logo spins → logo plays the national anthem → "can it also do my taxes".
+- **WhatsApp voice note** titled "47 min".
+- **Button:** Ryan sends a written scope. Raj replies with a single thumbs-up, then "one more small thing".
+
+**EP07 (type a URL):**
+- **Dash** gets stuck in traffic at "DNS roundabout".
+- **TLS** is a bouncer checking IDs (Baz cameo).
+- **Button:** after the whole journey, the page that loads is Uncle Raj's homepage with the WATCH RAJ button back on it.
