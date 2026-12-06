@@ -19,11 +19,11 @@ Goal: tomorrow's episode is rendered, hosted and queued on Buffer before tomorro
    | Threads | `6b1594065ead0a865d34b13d` | 12:30 | 10:00 | 10:00 |
    | Instagram reel | `6b1592fb5ead0a865d34a9a3` | 19:00 (18:00 on IPL days) | 14:30 | 12:30 |
 
-   - **Instagram:** `type: reel`, `shouldShareToFeed: true`, `isAiGenerated: true` (AI voices). No `firstComment`, since the free plan rejects it, so put any bonus line in the caption.
+   - **Instagram:** `type: reel`, `shouldShareToFeed: true`, no AI content tag (Ryan's call, 6 Dec; don't set `isAiGenerated`). No `firstComment`, since the free plan rejects it, so put any bonus line in the caption.
    - **Threads:** a 2-item thread. Item 1 is the question (text only). Item 2 is a one-line lead-in plus the video.
    - **LinkedIn:** native video plus 900–1,200 characters, no links, max 3 hashtags.
    - Free plan limit: 10 scheduled posts. Only queue tomorrow's 3.
 10. **Formats: no Stories, ever.** Instagram = Reel. Threads = text post or thread with the video. LinkedIn = native video post.
     **Polls (true/false episodes):** Buffer can't create polls, so the only poll is an optional Threads poll that Ryan posts himself at the Threads slot (give him the exact text). In that case, schedule the Threads video post 15 min after the reel, as the answer, instead of the 2-item thread.
-11. **Caption rules.** Write like a person, not a brand. Use 0 emojis by default, and never more than 1. Don't use "Did you know", "Stop scrolling" or "Watch till the end". Use 3–5 specific hashtags on Instagram (topic + audience, e.g. `#javascript #codinginterview`), max 3 on LinkedIn, and none on Threads. No agency pitch. Never claim the videos are made without AI. "Hand-coded" refers only to Ryan's own software.
+11. **Caption rules.** Write like a person, not a brand. Use 0 emojis by default, and never more than 1. Don't use "Did you know", "Stop scrolling" or "Watch till the end". Use 3–5 specific hashtags on Instagram (topic + audience, e.g. `#javascript #codinginterview`), max 3 on LinkedIn, and none on Threads. No agency pitch. Currency is British (£, pence) or US ($, cents). Never use rupees/paise. Never claim the videos are made without AI. "Hand-coded" refers only to Ryan's own software.
 12. **Log.** Append one line to `production/log.md`: date, episode, Buffer post IDs, credits used, any QC flags. Flag any on-screen code for Ryan's review.

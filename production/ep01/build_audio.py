@@ -56,12 +56,12 @@ LINES = [
     ('R1', 'ryan',  'UHRZsgGscxISCSQlC3v3', 1.0, 0.2, {'keep_tags': ('[chuckles]',)}),
     ('G2', 'grill', 'y9OFhQqOxO351MCF9TtO', GRILL_TEMPO, 0.2, {}),
     ('G3', 'grill', 'RlNvxJQCm1jvGEzxuLRr', GRILL_TEMPO, 0.15, {}),
-    ('G4', 'grill', 'TdHG1shddL6YAGNWE3bw', GRILL_TEMPO, 0.22, {}),
+    ('G4', 'grill', 'TdHG1shddL6YAGNWE3bw', GRILL_TEMPO, 0.22, {'cut_after': 11}),  # ends on 'pence.'
     ('R4', 'ryan',  'HiLXScEwG3OS8Ljz0R6b', 1.0, 0.2, {}),
     ('G5', 'grill', 'p2f8riBQQSm3xZuwSXxj', GRILL_TEMPO, 0.3, {}),
 ]
 # Gap (s) before each line starts, after the previous one ends
-GAP_BEFORE = {'G1': 0.12, 'R1': 0.18, 'G2': 0.55, 'G3': 0.22, 'G4': 0.4, 'R4': 0.2, 'G5': 0.22}
+GAP_BEFORE = {'G1': 0.12, 'R1': 0.18, 'G2': 0.55, 'G3': 0.22, 'G4': 0.4, 'R4': 0.45, 'G5': 0.22}
 
 vo = np.zeros(int(DUR * SR), np.float32)
 timeline, t = [], 0.0
@@ -137,7 +137,7 @@ T['binary'] = g3['binary']['start']
 T['third'] = g3['third']['start']
 T['print'] = g3['JavaScript']['start']
 T['sticky'] = L['G4']['start'] - 0.25
-T['coins'] = [w['start'] for w in L['G4']['words'] if w['text'].strip('.,?') in ('pence', 'paise')]
+T['coins'] = [w['start'] for w in L['G4']['words'] if w['text'].strip('.,?') in ('pence',)]
 T['cardflip'] = L['G5']['words'][-1]['start'] - 0.1
 T['end_slam'] = DUR - 0.25
 

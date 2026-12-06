@@ -16,7 +16,7 @@ Rules applied (platform-fluency, repurpose-engine, research report §5):
   > True or false: 0.1 + 0.2 === 0.3 in JavaScript? Answer before the buzzer. 🛎️
   >
   > It's false. 0.1 has no exact binary form, the same way 1/3 has no exact decimal form, so you get 0.30000000000000004.
-  > Compare with a tolerance. For money, store whole pence or paise (integers).
+  > Compare with a tolerance. For money, store whole pence or cents (integers).
   >
   > Save this for your next interview. Interview Academy, every Monday.
   > #javascript #codinginterview #webdevelopment #programming
@@ -39,7 +39,7 @@ Self-reply 30 minutes later: the Reel and a one-line explanation.
 > What the interviewer is really testing:
 > → that you know floating point is approximate
 > → that you never compare floats with ===
-> → that you never store money as floats (use integer minor units like paise or cents)
+> → that you never store money as floats (use integer minor units like pence or cents)
 >
 > We turned it into a 30-second cartoon from Room 200. Ms. Grill does not accept "obviously" as an answer.
 >

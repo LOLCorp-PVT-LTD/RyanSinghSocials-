@@ -228,8 +228,8 @@ function sceneReceipt(t, f) {
 function sceneSticky(t, f) {
   const tk = talk('G4', f, t);
   const sl = outBack(seg(t, B.sticky, B.sticky + 0.18));
-  const coins = B.coins.map((c, i) => { const p = outBack(seg(t, c, c + 0.2)); return p > 0 ? `<g transform="translate(${760 + i * 150},1140) scale(${p})"><polygon points="-50,-14 -14,-50 14,-50 50,-14 50,14 14,50 -14,50 -50,14" fill="${C.YEL}" stroke="${C.INK}" stroke-width="7"/>${txt(0, 18, i ? '₹' : 'p', 52, {fill:C.INK, stroke:false})}</g>` : ''; }).join('');
-  const L2 = ['COMPARE FLOATS', 'Math.abs(a - b)', '  < Number.EPSILON', '', 'MONEY? STORE WHOLE', 'pence / paise (integers)'];
+  const coins = [B.coins[0], B.coins[0] + 0.15].map((c, i) => { const p = outBack(seg(t, c, c + 0.2)); return p > 0 ? `<g transform="translate(${760 + i * 150},1140) scale(${p})"><polygon points="-50,-14 -14,-50 14,-50 50,-14 50,14 14,50 -14,50 -50,14" fill="${C.YEL}" stroke="${C.INK}" stroke-width="7"/>${txt(0, 18, i ? '¢' : 'p', 52, {fill:C.INK, stroke:false})}</g>` : ''; }).join('');
+  const L2 = ['COMPARE FLOATS', 'Math.abs(a - b)', '  < Number.EPSILON', '', 'MONEY? STORE WHOLE', 'pence / cents (integers)'];
   const note = L2.map((s, i) => s ? txt(-330, -190 + i * 74, s.replace(/</g, '&lt;'), i === 0 || i === 4 ? 46 : 50, {fill:C.INK, stroke:false, font: i === 0 || i === 4 ? SANS : MONO, weight: i === 0 || i === 4 ? 900 : 800, anchor:'start'}) : '').join('');
   return `${room(C.WALL, 0)}
    <g filter="url(#boil)">${whiteboard()}
