@@ -68,11 +68,9 @@ function head(e='neutral'){
   <path d="M-98,-7 L-112,0 M98,-7 L112,0" stroke="${FRAME}" stroke-width="5"/>
   <path d="M-70,2 L-54,-2 M70,2 L54,-2" stroke="#fff" stroke-width="3" opacity=".8"/>
   <!-- hair: shorter swept-up textured top, short faded sides (behind-face part drawn first in head()) -->
-  <polygon points="-104,-60 -84,-62.2 -66,-71 -46,-66.6 -24,-74.3 0,-68.8 22,-73.2 44,-66.6 66,-71 86,-61.1 104,-58 116,-87.5 132,-109.5 150,-115 172,-118.3 156,-127.1 176,-140.3 150,-142.5 158,-154.6 124,-154.6 96,-165.6 56,-171.1 12,-171.1 -30,-164.5 -72,-151.3 -104,-131.5 -124,-107.3 -128,-82 -118,-61.1"
+  <polygon points="-104,-60 -84,-62.2 -66,-71 -46,-66.6 -24,-74.3 0,-68.8 22,-73.2 44,-66.6 66,-71 86,-61.1 104,-58 116,-87.5 128,-104 134,-130 120,-152 96,-165.6 56,-171.1 12,-171.1 -30,-164.5 -72,-151.3 -104,-131.5 -124,-107.3 -128,-82 -118,-61.1"
     fill="${HAIR}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M-96,-72.1 L-60,-99.325 M-64,-70.89 L-14,-108.4 M-30,-72.1 L40,-156.8 M8,-79.8 L92,-151.3 M44,-77.6 L128,-134.8 M76,-74.3 L140,-115" stroke="${HAIR_HI}" stroke-width="5" stroke-linecap="round"/>
-  <!-- stray strands flicking right -->
-  <path d="M150,-142.5 L198,-150.2 L170,-134.8 M172,-118.3 L206,-115 L170,-108.4" fill="${HAIR}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M-96,-72.1 L-60,-99.325 M-64,-70.89 L-14,-108.4 M-30,-72.1 L40,-156.8 M8,-79.8 L92,-151.3 M44,-77.6 L128,-134.8 M76,-74.3 L126,-118" stroke="${HAIR_HI}" stroke-width="5" stroke-linecap="round"/>
   <!-- short faded sides above ears -->
   <polygon points="-104,-60 -118,-62 -116,4 -106,6" fill="#3A3346" stroke="${INK}" stroke-width="4"/>
   <polygon points="104,-58 118,-62 116,4 106,6" fill="#3A3346" stroke="${INK}" stroke-width="4"/>
