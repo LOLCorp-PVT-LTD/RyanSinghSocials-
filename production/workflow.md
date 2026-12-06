@@ -41,4 +41,4 @@
 ## Publishing (Buffer)
 - Channels: Instagram ryan.singh.co, Threads ryan.singh.co, LinkedIn Ryan Singh.
 - Times in IST (see the research report §4). 7 episodes × 3 channels = 21 posts a week, plus weekend Threads rituals. The free plan holds only 10 scheduled posts at a time, so we'd need rolling batches every 2–3 days or a paid plan.
-- Reels need the MP4 at a public URL that Buffer can fetch. Hosting is still to be decided (see the approval questions).
+- Reels need the MP4 at a public URL that Buffer can fetch. **Hosting is decided:** `media/` in this public repo, linked through jsDelivr pinned to the commit (see `media/README.md`). Tested 2026-12-06: it returns HTTP 200 with `content-type: video/mp4`.

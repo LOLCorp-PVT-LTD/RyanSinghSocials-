@@ -57,7 +57,6 @@ hr{border:0;border-top:2px dashed color-mix(in srgb,var(--ink) 40%,transparent);
 <div class="qs">
 <div class="q"><b>1. Title and cast</b><span>"Ryan Breaks Prod", with Ben, Nani, Dash, Baz, Glitch, Botley, Uncle Raj, Zara and Ms. Grill, are working names. Keep them or swap any?</span></div>
 <div class="q"><b>2. Buffer's free plan</b><span>It holds 10 scheduled posts at a time, and a week is now 21+. Schedule in batches every 2–3 days, or upgrade?</span></div>
-<div class="q"><b>3. Video hosting</b><span>Buffer needs a public URL for each MP4. Where may I upload them?</span></div>
 </div>
 <div class="pic" style="display:grid"><div class="frame"><video src="boil.mp4" autoplay muted loop playsinline poster="style-frame.webp"></video><img src="style-frame.webp" alt="Style test: Ryan panicking beside Ben the server in the Basement, caption It worked on my machine" style="display:none"></div>
 <p class="cap">Style test, 1080×1920: the line redraws every 2 frames, flat cel colour, paper grain. Fixes still to make in production: Ryan reads as angry rather than panicked, Ben's eyelids sit wrong, and the brush filter shifts the rack lights.</p></div>
@@ -1921,7 +1920,7 @@ Save this one for interview week.</p>
 <ul>
 <li>Channels: Instagram ryan.singh.co, Threads ryan.singh.co, LinkedIn Ryan Singh.</li>
 <li>Times in IST (see the research report §4). 7 episodes × 3 channels = 21 posts a week, plus weekend Threads rituals. The free plan holds only 10 scheduled posts at a time, so we'd need rolling batches every 2–3 days or a paid plan.</li>
-<li>Reels need the MP4 at a public URL that Buffer can fetch. Hosting is still to be decided (see the approval questions).</li>
+<li>Reels need the MP4 at a public URL that Buffer can fetch. <strong>Hosting is decided:</strong> <code>media/</code> in this public repo, linked through jsDelivr pinned to the commit (see <code>media/README.md</code>). Tested 2026-12-06: it returns HTTP 200 with <code>content-type: video/mp4</code>.</li>
 </ul></div></section>
 <section id="skills" class="band"><div class="wrap doc"><h2>Skills map</h2><p>Status as of 2026-12-06. "Read" means the SKILL.md (and listed references) were read in full this session.
 "Executed" means its workflow or scripts were actually run, not just consulted.</p>
