@@ -7,6 +7,14 @@ Goal: tomorrow's episode is rendered, hosted and queued on Buffer before tomorro
 2. **Pick tomorrow's episode** from `episodes/week-NN-scripts.md` (week 01: EP02 Tue … EP07 Sun). If the week runs out, write next week's 7 scripts first using the bible (`bible/show-bible.md`) and a fresh research pass. Never invent statistics, creators, links or view counts.
 3. **Research check (light).** A quick look at what's current for the topic, so captions aren't stale. Instagram / Threads / LinkedIn only.
 4. **Voice.** ElevenLabs, `eleven_v4`, voice IDs from the bible (Ryan = Adam `RvkTdIwoi5JhIEEpMJ9q`). Emotion tags on every line. **One take per line (`generations_count: 1`)**, about 550 credits per episode. Check `account_get_usage` first, and stop if fewer than 2,000 credits remain.
+4a. **Hooks.** Use the v2 hook rules at the end of `episodes/week-01-scripts.md`:
+    - Frame 1 is mid-action, with the stake readable on mute.
+    - The first spoken words land within 1.5 s and say what's at stake for the viewer.
+    - No character knowledge is needed to get it.
+    - The loop stays open until 20 s or later.
+    - Use a different hook pattern from yesterday's.
+
+    For new weeks, write 3 hook options per episode, score them, and use the best. Check it isn't "Did you know", "Stop scrolling" or a slow intro.
 5. **Audio edit.** Copy `production/ep01/build_audio.py` and adapt the LINES/GAP tables. Must end ≤ 29.7 s.
 6. **Animate.** Copy `production/ep01/index.html` + `render.js`. Reuse the rigs in `characters/`. Build the episode's own set and props. Render stills first and look at them, then do the full render.
 7. **QC gate** (`production/workflow.md`): 30.0 s, 1080×1920, 24 fps, H.264/AAC, −14 LUFS ±1. Hook text ≤ 6 words, readable muted. Captions match VO. Code on screen is correct, with ligatures off. No gradients. Fictional systems only.

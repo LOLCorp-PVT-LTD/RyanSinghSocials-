@@ -202,3 +202,27 @@ Gates run on every script: Generic · Structureless · Interchangeable · Viral 
 - Hook types: Challenge → Relatable quote → Warning → Unexpected visual → Relatable meme → Relatable quote (client side, Sat) → Everyday question (Sun). EP05 and EP06 are both relatable, but one is a meme line and one is a client message with a different visual; flagged and accepted for the weekend humour slot.
 - Types: Teach, Teach, Teach, Teach/Opinion, Story. Never the same type three times running in the strict sense; all carry a teach payoff by brand design (flagged — deliberate).
 - Offer proximity: 0 for all five. No self-promotion in week 1 ✓
+
+---
+
+## Hook upgrades (v2, 6 Dec). These replace the 0–3 s row of each script.
+
+**Why:** the v1 hooks leaned on characters that new viewers don't know yet (Uncle Raj, Botley, Dash), and most didn't state a stake for the viewer. Every v2 hook follows these rules:
+- **Frame 1 is mid-action, with the stake readable on mute.**
+- **The first spoken words land within 1.5 s** and say what's at stake for *you*.
+- **No character knowledge needed.**
+- **The loop stays open until the payoff** (20–26 s).
+
+| Ep | Pattern | Frame 1 (on-screen text ≤ 6 words) | First spoken line (≤ 1.5 s to land) | Open loop |
+|---|---|---|---|---|
+| EP02 | Pattern interrupt + stake | Homepage with 3 identical screaming red buttons: BUY / BOOK / CALL. Cursor frozen in the middle. Text: **"WHY NOBODY CLICKS"** | ZARA: "Three buttons. All shouting. Zero clicks." | Which button should win, and why |
+| EP03 | Warning with a true stake | Email on a phone: `Your password is: ryan123`. Red siren light sweeps across it. Text: **"THIS EMAIL IS A RED FLAG"** | BAZ: "If a website can send you this… change that password tonight." | Why it's a red flag, and what good sites do instead |
+| EP04 | Pattern interrupt (error first) | Bakery checkout, customer's finger on PAY, screen cracks into red: `applyDiscountMagic() is not a function`. Text: **"THE AI MADE THIS UP"** | RYAN: "This function doesn't exist. The AI invented it." | How it happened, and Ryan typing the real fix by hand |
+| EP05 | Story drop | Clock **FRI 5:59 PM**, server rack on fire, Ryan with arms up. Text: **"PROD IS DOWN. IT'S FRIDAY."** | RYAN: "It worked on my machine!" BEN (beat): "Your machine isn't production, mate." | Why it broke, and the container fix |
+| EP06 | Relatable + escalation | Phone lock screen: **"Uncle Raj (47 messages)"**, buzzing off the table. Text: **"'JUST ONE SMALL CHANGE' #47"** | RYAN: "This 'small change' ate my whole Saturday." | How scope creep happens, and the fix that keeps family *and* weekends |
+| EP07 | Challenge | Finger slams the Enter key, and time freezes mid-press. Text: **"NAME ALL 6 STEPS"** | DASH: "You hit Enter. Six things happen before the page loads. Name them before I finish." | The six steps, delivered as Dash's ride |
+
+Notes:
+- The "6 steps" in EP07 is our own simplified model (DNS, connect, TLS, request, response, render), not a statistic.
+- EP04's checkout and lost order are fictional.
+- Pattern rotation for the week: challenge (EP01), interrupt, warning, interrupt, story drop, relatable, challenge. EP02 and EP04 are both interrupts, so EP02 keeps the client-quote line ("Make ALL the buttons pop!") as its 8 s re-hook.
