@@ -23,8 +23,8 @@ RyanSingh.co builds software the old-fashioned way: **Ryan writes and understand
 
 **Keeping the claim honest**
 - "Hand-coded" describes **the software Ryan builds**: client and product code. It's a claim only Ryan can make, so it must stay true of his work.
-- The **videos themselves** are made with an AI-assisted pipeline: Claude drafts the scripts and the animation code, and ElevenLabs generates the voices. We never claim the episodes are made without AI. That would be a misleading claim and against Instagram's AI-labelling guidance. Disclose this in the bio or a pinned post, e.g. "Cartoons produced with AI-assisted tools. Code written by hand."
-- **Code shown on screen** (the snippets in the scripts) is drafted by Claude. Before an episode ships, Ryan reviews and rewrites each snippet himself and runs it, so "every line on screen was checked by a human developer" is true.
+- The **videos themselves** are made with an AI-assisted pipeline: an AI assistant drafts the scripts and the animation code, and ElevenLabs generates the voices. We never claim the episodes are made without AI. That would be a misleading claim and against Instagram's AI-labelling guidance. Disclose this in the bio or a pinned post, e.g. "Cartoons produced with AI-assisted tools. Code written by hand."
+- **Code shown on screen** (the snippets in the scripts) is drafted by an AI assistant. Before an episode ships, Ryan reviews and rewrites each snippet himself and runs it, so "every line on screen was checked by a human developer" is true.
 
 ---
 
