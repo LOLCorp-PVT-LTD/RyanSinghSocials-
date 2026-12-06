@@ -26,4 +26,22 @@ Goal: tomorrow's episode is rendered, hosted and queued on Buffer before tomorro
 10. **Formats: no Stories, ever.** Instagram = Reel. Threads = text post or thread with the video. LinkedIn = native video post.
     **Polls (true/false episodes):** Buffer can't create polls, so the only poll is an optional Threads poll that Ryan posts himself at the Threads slot (give him the exact text). In that case, schedule the Threads video post 15 min after the reel, as the answer, instead of the 2-item thread.
 11. **Caption rules.** Write like a person, not a brand. Use 0 emojis by default, and never more than 1. Don't use "Did you know", "Stop scrolling" or "Watch till the end". Use 3–5 specific hashtags on Instagram (topic + audience, e.g. `#javascript #codinginterview`), max 3 on LinkedIn, and none on Threads. No agency pitch. Currency is British (£, pence) or US ($, cents). Never use rupees/paise. Never claim the videos are made without AI. "Hand-coded" refers only to Ryan's own software.
+11a. **Search (SEO) on every post.** Researched on 6 Dec 2026. Most of the sources are marketing blogs, so treat the details as direction, not fact. The LinkedIn hashtag point comes from LinkedIn's own team.
+    - **Pick one search phrase per episode** that people actually type, e.g. "JavaScript interview question", "floating point", "password hashing". Use plain words, not jargon-only terms.
+    - **Instagram:**
+      - Search reads the caption, the on-screen text and the spoken audio. Public posts from professional accounts can also be indexed by Google.
+      - **The first line of the caption must contain the search phrase** in natural wording. It also works as the Google snippet.
+      - Repeat the phrase and 1–2 related terms once more in the body. No keyword stuffing.
+      - **Put the phrase on screen** too: a small topic label (e.g. "JAVASCRIPT INTERVIEW") from 0 s, alongside the hook text.
+      - **Say it in the voice line** in the first 8 s, where it sounds natural.
+      - Use 3–5 hashtags that match the phrase (specific beats broad).
+      - Burned-in captions stay on.
+    - **Threads:**
+      - Set **one topic tag per post** with Buffer `metadata.threads.topic`. Use the most specific one people browse, e.g. "JavaScript", not "Tech".
+      - Put the phrase in the first sentence. No hashtags in the text.
+    - **LinkedIn:**
+      - LinkedIn ranks posts by meaning. Its team says hashtags don't affect distribution, but people can click them to search.
+      - Put the search phrase in the first 150 characters, before "see more". Keep 0–3 hashtags.
+      - Set the video `title` to the search phrase.
+    - **Profile (one-off, Ryan does this by hand):** put the keywords in the Instagram *name* field, which is searchable, e.g. "Ryan Singh | Coding Cartoons". Use the same wording in the bio.
 12. **Log.** Append one line to `production/log.md`: date, episode, Buffer post IDs, credits used, any QC flags. Flag any on-screen code for Ryan's review.
