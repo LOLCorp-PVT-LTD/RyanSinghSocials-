@@ -37,8 +37,10 @@ Voice IDs are ElevenLabs library voices. This is the **shortlist to audition bef
 ### RYAN — the developer (lead)
 - **Role:** our viewer, and the face of RyanSingh.co. A British-Indian Londoner, junior-to-mid dev, competent but always one deploy away from disaster. Learns something every episode.
 - **Voice & attitude:** quick, warm, very London. Light slang, used sparingly so it lands ("bruv", "innit", "allow it", "nah, that's long"). His voice cracks upward when he panics. Desi touches at home (chai mug on the desk, calls from Mum at the worst moment).
-- **Silhouette:** tall hexagon head, spiky black hair block (5 spikes) with a neat fade, trimmed stubble shown as a hatched jaw shape, orange hoodie as an inverted trapezoid, skinny angular arms, white trainers.
-- **Palette:** skin `#D9A27A` / shadow `#B98260`, hoodie `#FF7A2F` / `#D85A17`, hair `#1F1B2E`.
+- **Likeness:** drawn from Ryan Singh's own photo. Model sheet: `characters/ryan/ryan-model-sheet.png`; rig: `characters/ryan/ryan.js`.
+- **Silhouette:** long angular face with a defined jaw and narrow chin; a **tall, full, messy swept-up quiff** with strands flicking to the right; short faded sides; **rimless rectangular glasses with a thin gunmetal top bar**; thick dark brows; light stubble on the jaw and upper lip; a relaxed half-smile by default.
+- **Costume:** **olive utility shirt-jacket** (two flap chest pockets with buttons, worn open with the zip edges showing) over a **black tee**, with a **thin silver chain and small pendant**.
+- **Palette:** skin `#C98B62` / shadow `#A86C48`; hair `#1B1720` / highlight `#3A3346`; jacket `#6E6B45` / `#565436`; tee `#1C1A22`; chain `#C9CDD8`; glasses bar `#3B3B44`. Brand orange `#FF7A2F` moves to captions, props and his trainers.
 - **Expressions (standard set):** panic (tiny pupils, brows up and in), smug (half lids, one brow), realisation (huge eyes, mouth in an O), deadpan, grimace (teeth bar). Style-test fix: panic must read as fear, not anger (brows *up*, not down).
 - **Movement:** jittery, over-anticipates, big takes (whole body squashes on surprise).
 - **Voice shortlist:**

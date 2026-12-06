@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#F3E9D2}</style></head><body>
+<svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="ryan.js"></script>
+<script>
+const W=`<defs>
+<filter id="boil"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0 0.09  0 0 0 0.09 0"/></filter>
+</defs>
+<rect width="1920" height="1080" fill="#F3E9D2"/>
+<polygon points="0,0 900,0 860,1080 0,1080" fill="#3A2F6B"/>
+<g font-family="Inter Display, Inter, sans-serif" font-weight="900">
+<text x="60" y="90" font-size="58" fill="#F3E9D2" stroke="#141018" stroke-width="10" paint-order="stroke">RYAN</text>
+<text x="62" y="130" font-size="24" fill="#FFD23F" font-weight="700">model sheet v1 · Ryan Breaks Prod</text>
+</g>
+<g filter="url(#boil)">
+ <g transform="translate(450,470) scale(1.2)"><g transform='translate(0,-34)'>${body()}</g>${head('neutral')}</g>
+</g>
+<g font-family="Inter, sans-serif" font-weight="800" font-size="26" fill="#141018">
+${[['panic','PANIC',1150,330],['smug','SMUG',1610,330],['shock','REALISATION',1150,800],['deadpan','DEADPAN',1610,800]].map(([e,l,x,y])=>
+ `<g filter="url(#boil)"><g transform="translate(${x},${y}) scale(.82)">${head(e)}${e==='panic'?'<polygon points="140,-40 156,-10 146,4 132,-8" fill="#9FD8F5" stroke="#141018" stroke-width="4"/>':''}</g></g><text x="${x}" y="${y+230}" text-anchor="middle">${l}</text>`).join('')}
+</g>
+<rect width="1920" height="1080" filter="url(#grain)"/>`;
+document.getElementById('s').innerHTML=W;
+window.setFrame=f=>{const t=document.getElementById('turb');if(t)t.setAttribute('seed',1+Math.floor(f/2)%6);};
+</script></body></html>
