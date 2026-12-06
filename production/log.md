@@ -4,3 +4,4 @@
 |---|---|---|---|---|
 | 2026-12-06 | EP01 "0.1 + 0.2" (Mon 7 Dec) | LI 6b15a684b623788d98c7b34a · IG reel 6b15a692d2f760b73391dde1 · TH answer 6b15a755584d9bf481e7d937 · TH poll posted by Ryan by hand | ~1,094 (2 takes/line) | Ryan to review on-screen code: `Math.abs(a - b) < Number.EPSILON`. |
 | 2026-12-07 00:41 | EP01 v2 re-posted now (pence/cents, no AI tag); v1 deleted by Ryan | IG 6b15b3471c3199c0f2c451b5 · LI 6b15b35f53f3e69d92e253b5 · TH 6b15b37353f3e69d92e25b5d | 0 | Posted with shareNow at Ryan's request |
+| 2026-12-07 04:00 | EP02 "Make them ALL pop" (Mon 7 Dec, 13:00 UK) | IG 6b15e13e083dff6f3f7ce5c1 · LI 6b15e14147f4879395286835 · TH 6b15e145083dff6f3f7ce946 | 474 (1 take/line) | No code on screen. Next: EP03 for Tue 8 Dec. |
