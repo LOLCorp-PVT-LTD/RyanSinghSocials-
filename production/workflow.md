@@ -35,6 +35,8 @@
 5. Style: no gradients, no rounded mascots, line boil visible, palette respected.
 6. Safety: fictional systems only. Security episodes end on prevention.
 7. No watermark. Original audio, or licensed audio documented.
+8. **Hand-coded check:** Ryan has reviewed, rewritten where needed, and run every code snippet that appears on screen or in captions. Nothing on screen shows Ryan using AI to write code (see bible §0).
+9. **Honest AI disclosure:** the account bio or a pinned post says the cartoons use AI-assisted tools (voices, animation pipeline). Never claim the videos are made without AI.
 
 ## Publishing (Buffer)
 - Channels: Instagram ryan.singh.co, Threads ryan.singh.co, LinkedIn Ryan Singh.

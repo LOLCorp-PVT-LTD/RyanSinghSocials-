@@ -123,43 +123,39 @@ Self-reply 30 minutes later: the Reel and a one-line explanation.
 
 ---
 
-## EP04 · THU · "The AI invented a function"
+## EP04 · THU · "Uncle Raj vibe-coded his checkout"
 
 **Instagram**
 - Cover text: `applyDiscountMagic() is not a function`
 - Caption:
-  > The AI wasn't lying. It was guessing. 🤖
+  > Uncle Raj vibe-coded his checkout. It went exactly how you think. 🥐💥
   >
-  > Language models predict the most likely next words. Likely isn't the same as true.
-  > Give it the docs → ask for sources → run the tests.
+  > AI predicts the most likely next words. Likely isn't the same as true, and someone has to check.
+  > Read the docs → write it → test it.
   >
-  > Save this before you paste your next AI answer into production.
-  > #ai #coding #chatgpt #programming
+  > Send this to the friend whose app was "built in a weekend with AI".
+  > #coding #webdevelopment #programming #ai
 
 **Threads**
-> AI Threads question: what's the first thing you check when an AI hands you code?
+> Unpopular opinion: "vibe coding" is fine for a prototype, right up until someone has to pay through it.
 >
-> Mine: does the function it called actually exist. 😅
-
-*(This question format was observed on @thepracticaldev. Our wording is our own, and it's tied to the episode.)*
+> Where do you draw the line?
 
 **LinkedIn**
-> An AI assistant once gave me cart.applyDiscountMagic(). Confident, well formatted, and completely made up.
+> A business owner asks an AI to "build the checkout". It produces cart.applyDiscountMagic(). Confident, well formatted, and the function doesn't exist.
 >
-> That's not the model lying. Language models generate the most likely next words. A plausible function name is "likely". Whether it exists in your codebase is a different question, and one the model can't answer without your code or docs.
+> That isn't the model lying. Language models generate the most likely next words. A plausible function name is "likely". Whether it exists in your codebase is a different question, and the model can't answer it on its own.
 >
-> What reduces this in practice:
-> → give the model the real docs or files (grounding)
-> → ask it to cite where each API comes from
-> → run tests before trusting anything
+> That's why code that takes people's money needs a developer who:
+> → reads the actual documentation
+> → writes and understands every line
+> → tests it before a customer ever touches it
 >
-> AI writes likely. You check true.
+> AI writes likely. Developers check true.
 >
-> Our robot Botley learns this the hard way in 30 seconds.
+> This week's cartoon: Ryan fixes Uncle Raj's vibe-coded checkout by hand.
 >
-> #ai #softwaredevelopment #engineering
-
-*(The first line is framed as the cartoon's scenario. Before posting, Ryan should edit it into a real first-person experience or phrase it as "Our robot Botley once…", so nothing claims an experience that didn't happen.)*
+> #softwaredevelopment #engineering #webdevelopment
 
 ---
 

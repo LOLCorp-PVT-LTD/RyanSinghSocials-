@@ -90,30 +90,30 @@ Gates run on every script: Generic · Structureless · Interchangeable · Viral 
 
 ---
 
-## EP04 · THU · AI & GROWTH — "The AI invented a function"
-**Category:** AI (LLM hallucination, grounding) · **Label:** Trending (AI coding agents dominate late-2026 developer discussion: see research report) · **Experiment:** hook type = *unexpected visual*.
+## EP04 · THU · AI & GROWTH — "Uncle Raj vibe-coded his checkout"
+**Category:** AI (LLM hallucination, why vibe coding breaks) × brand stance: **Ryan codes by hand** · **Label:** Trending (AI coding and "vibe coding" dominate late-2026 developer discussion: see research report) · **Experiment:** hook type = *unexpected visual*.
 
 ### Five hooks
 | # | Approach | Hook | Score |
 |---|---|---|---|
 | A | Curiosity | "The AI wasn't lying. It was guessing." | 8 |
-| **B** | **Unexpected visual** | Botley proudly hands Ryan code; the whole building crashes. On screen: **`cart.applyDiscountMagic()` — is not a function** | **9** |
+| **B** | **Unexpected visual** | Uncle Raj, beaming: **"Botley built my whole checkout!"** A customer taps PAY; the bakery's screen explodes: **`cart.applyDiscountMagic()` is not a function** | **9** |
 | C | Challenge | "Real function or AI invention? You decide." | 8 (series idea: *Real or Hallucinated?*) |
-| D | Relatable | "POV: you trusted the AI's code on deadline day." | 7 |
+| D | Relatable | "POV: your client vibe-coded the app and now it's your problem." | 8 |
 | E | Myth vs reality | "Myth: AI looks things up. Reality: it predicts." | 7 |
 
-**Chosen: B** (the red error is instantly readable to every developer; the absurd function name is the joke). C becomes a recurring Thursday format if B performs.
+**Chosen: B.** The red error is instantly readable to every developer, the absurd function name is the joke, and it sets up the brand stance: the vibe-coder is Uncle Raj, and **Ryan is the developer who writes it properly by hand**. D is the Trial Reel variant.
 
 ### Script
 | Time | Picture | Sound / dialogue |
 |---|---|---|
-| 0–3 | Botley slides a glowing code card across: `cart.applyDiscountMagic()`. Ryan hits Enter. The whole of Floor 404 drops a storey. Red error fills the screen. | BOTLEY *(chirpy, proud)*: "Done! Totally real function!" SFX: crash. |
-| 3–8 | Ryan, covered in ceiling dust, slowly turns to Botley. Uncle Raj at the door with a coupon. | RYAN *(flat)*: "Botley. That function doesn't exist." BOTLEY *[gasps]*: "It sounded like it should!" |
-| 8–20 | Inside Botley's screen: a word-slot machine. Each reel picks the likeliest next word: `cart.` `apply` `Discount` `Magic`. A dusty bookshelf labelled DOCS sits unopened in the corner. | RYAN: "Language models don't look things up. They predict the most likely next words. Likely isn't the same as true, unless you give them the real docs." |
-| 20–26 | Ryan shoves the DOCS book into Botley's slot. New code card: `cart.applyCoupon(code)` with a small ✓ from a test runner. Sticky note (save frame): `AI writes likely. You check true. Give docs → ask for sources → run the tests.` | BOTLEY *(humbled)*: "applyCoupon. From page 12." RYAN: "Thank you." |
-| 26–30 | Uncle Raj walks in, coupon in hand, asks Botley something; Botley's reels start spinning again. Ryan lunges. | UNCLE RAJ: "Botley, what's my profit this year?" BOTLEY *(proud)*: "Easy! Forty b—" RYAN: "NO." |
+| 0–3 | **Frame 1:** Raj's Bakes, morning rush. Uncle Raj, chest out, beside a till screen. A customer taps PAY; the screen explodes red: `cart.applyDiscountMagic() is not a function`. Croissants fly. | UNCLE RAJ *(proud)*: "Botley built my whole checkout!" SFX: crash, alarm. |
+| 3–8 | Ryan arrives on his bike, takes one look, slowly turns to Botley (who is wearing a tiny "CEO" badge). | RYAN *(flat)*: "Botley. That function doesn't exist." BOTLEY *[gasps]*: "It sounded like it should!" |
+| 8–20 | Inside Botley's screen: a word-slot machine. Each reel picks the likeliest next word: `cart.` `apply` `Discount` `Magic`. A dusty bookshelf labelled DOCS sits unopened in the corner. | RYAN: "It doesn't look things up. It predicts the most likely next words. Likely isn't the same as true. And nobody checked." |
+| 20–26 | Ryan pulls the DOCS book off the shelf, sits down and types the fix himself, keystroke by keystroke: `cart.applyCoupon(code)`. A test runner ticks ✓. Sticky note (save frame): `AI writes likely. Developers check true. Read the docs → write it → test it.` | RYAN *(typing)*: "Read the docs. Write it. Test it." BOTLEY *(small voice)*: "…You typed all that?" RYAN: "Every line." |
+| 26–30 | Uncle Raj, coupon in hand, turns back to Botley. Botley's reels start spinning again. Ryan lunges. | UNCLE RAJ: "Botley, what's my profit this year?" BOTLEY *(proud)*: "Easy! Forty b—" RYAN: "NO." |
 
-**Accuracy:** hallucination explained as next-token prediction without grounding; mitigations: retrieval/context (docs), citations, tests. `cart.applyCoupon` is fictional app code, labelled as such.
+**Accuracy:** hallucination explained as next-token prediction that nobody checked against the docs or tests. `cart.applyCoupon` is fictional app code, labelled as such. **Stance:** the episode doesn't sneer at people who use AI; it shows why someone who understands the code has to own it.
 
 ---
 

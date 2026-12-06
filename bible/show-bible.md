@@ -11,6 +11,23 @@ Why a street: every topic gets a *place* (interviews in Room 200, security at Th
 
 ---
 
+## 0. Brand stance: hand-coded, never vibe-coded
+
+RyanSingh.co builds software the old-fashioned way: **Ryan writes and understands every line**. The show reflects that, and it must also stay true.
+
+**On screen**
+- Ryan never pastes AI-generated code and never asks an AI to "build it". When code appears, he types it, reads the docs and runs the tests.
+- AI is still a content pillar, but we cover it as **understanding and scrutiny**: how it works, where it fails, how to check it. We don't use it as a shortcut.
+- The vibe-coders in the show are **Uncle Raj and Botley**, and it always ends with Ryan fixing the code properly by hand. We laugh at the shortcut, never at the viewer.
+- Recurring line (optional end tag or bio): **"Hand-coded. Never vibe-coded."**
+
+**Keeping the claim honest**
+- "Hand-coded" describes **the software Ryan builds**: client and product code. It's a claim only Ryan can make, so it must stay true of his work.
+- The **videos themselves** are made with an AI-assisted pipeline: Claude drafts the scripts and the animation code, and ElevenLabs generates the voices. We never claim the episodes are made without AI. That would be a misleading claim and against Instagram's AI-labelling guidance. Disclose this in the bio or a pinned post, e.g. "Cartoons produced with AI-assisted tools. Code written by hand."
+- **Code shown on screen** (the snippets in the scripts) is drafted by Claude. Before an episode ships, Ryan reviews and rewrites each snippet himself and runs it, so "every line on screen was checked by a human developer" is true.
+
+---
+
 ## 1. Visual rules (non-negotiable)
 
 | Rule | Spec |
