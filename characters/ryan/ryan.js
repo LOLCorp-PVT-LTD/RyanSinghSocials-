@@ -44,7 +44,11 @@ function mouth(e){
     default: return `<path d="M-34,130 L-4,138 L34,126" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M-24,148 L18,147" stroke="${SKIN_SH}" stroke-width="4"/>`;
   }
 }
-function head(e='neutral'){
+function talkMouth(l){
+  const h=[0,10,22][l]||0;
+  return `<polygon points="-28,128 28,126 ${20},${130+h} ${-20},${132+h}" fill="#5A1E22" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
+}
+function head(e='neutral',talk=0){
   return `
   <!-- ears -->
   <polygon points="-104,10 -124,4 -130,40 -118,78 -98,80" fill="${SKIN}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
@@ -57,7 +61,7 @@ function head(e='neutral'){
   <!-- nose -->
   <path d="M-4,20 L-10,82 L-20,92 L-4,100 L14,96 L20,88" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
   <polygon points="4,22 18,86 6,96" fill="${SKIN_SH}"/>
-  ${eyes(e)}${brows(e)}${mouth(e)}
+  ${eyes(e)}${brows(e)}${talk>0?talkMouth(talk):mouth(e)}
   <!-- rimless glasses with thin top bar -->
   <g fill="#E8F2F7" fill-opacity=".18" stroke="#D7DCE3" stroke-width="3" stroke-linejoin="round">
     <polygon points="-96,-6 -12,-8 -14,42 -86,46"/>
@@ -105,4 +109,4 @@ function body(){
   <rect x="182" y="450" width="14" height="14" fill="#8C8A6A" stroke="${INK}" stroke-width="3"/>
   `;
 }
-if(typeof module!=='undefined') module.exports={head,body};
+if(typeof module!=='undefined') module.exports={head,body,talkMouth};

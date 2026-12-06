@@ -1,3 +1,5 @@
 node_modules/
 *.png
 !report-page/*.png
+production/*/build/
+production/*/vo/media.jsonl
