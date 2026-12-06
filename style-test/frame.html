@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#000}
+svg{display:block}
+.ink{fill:none;stroke:#141018;stroke-linejoin:round;stroke-linecap:round}
+.cap{font-family:'Inter Display';font-weight:900;letter-spacing:-1px}
+</style></head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <!-- line boil: displacement re-seeded every 2 frames ("on twos") -->
+  <filter id="boil" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence id="turb" type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="paper" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.09 0"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+  <filter id="brush"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.06" numOctaves="3" seed="3" result="b"/>
+    <feDisplacementMap in="SourceGraphic" in2="b" scale="22"/></filter>
+</defs>
+
+<!-- ===== PAINTED BACKGROUND: server room, dramatic low angle ===== -->
+<g filter="url(#brush)">
+  <rect width="1080" height="1920" fill="#2b2350"/>
+  <!-- back wall panels in perspective -->
+  <polygon points="0,0 1080,0 1080,1180 0,1260" fill="#3a2f6b"/>
+  <polygon points="140,120 420,160 420,1150 140,1190" fill="#2f2759"/>
+  <polygon points="660,170 940,130 940,1140 660,1160" fill="#2f2759"/>
+  <!-- blinking rack lights -->
+  <g fill="#7bf2c4"><rect x="180" y="260" width="26" height="12"/><rect x="180" y="330" width="26" height="12"/><rect x="230" y="400" width="26" height="12"/><rect x="700" y="300" width="26" height="12"/></g>
+  <g fill="#ff5a5f"><rect x="230" y="260" width="26" height="12"/><rect x="760" y="380" width="26" height="12"/><rect x="700" y="460" width="26" height="12"/></g>
+  <!-- floor -->
+  <polygon points="0,1260 1080,1180 1080,1920 0,1920" fill="#1d1838"/>
+  <polygon points="0,1500 1080,1400 1080,1430 0,1540" fill="#241e46"/>
+  <!-- light pool -->
+  <ellipse cx="560" cy="1560" rx="520" ry="140" fill="#3b3170" opacity=".8"/>
+</g>
+
+<!-- ===== CHARACTER: SERVO the sarcastic server ===== -->
+<g id="servo" transform="translate(600,560) rotate(4)">
+  <g filter="url(#boil)">
+  <!-- body: tall angular cabinet, slight lean -->
+  <polygon points="0,0 330,-30 360,880 20,900" fill="#c9cdd8"/>
+  <polygon points="330,-30 390,20 405,860 360,880" fill="#8d93a6"/>
+  <polygon points="0,0 330,-30 390,20 70,50" fill="#e3e6ee"/>
+  <!-- shadow block (single flat shadow tone) -->
+  <polygon points="20,560 352,540 360,880 20,900" fill="#a9afbf"/>
+  <!-- face plate -->
+  <polygon points="40,90 300,70 310,380 50,400" fill="#1b1d2b"/>
+  <!-- half-lidded sarcastic eyes -->
+  <polygon points="80,190 165,180 168,262 84,270" fill="#7bf2c4"/>
+  <polygon points="195,176 280,168 284,250 198,258" fill="#7bf2c4"/>
+  <polygon points="78,172 170,158 170,215 80,222" fill="#1b1d2b"/>
+  <polygon points="193,168 286,148 288,198 196,210" fill="#1b1d2b"/>
+  <rect x="118" y="230" width="20" height="26" fill="#141018"/>
+  <rect x="232" y="222" width="20" height="26" fill="#141018"/>
+  <!-- smirk -->
+  <path d="M110,320 L200,330 L262,296" class="ink" stroke="#7bf2c4" stroke-width="12"/>
+  <!-- drive bays -->
+  <g fill="#5b6075"><polygon points="50,450 320,432 322,470 52,488"/><polygon points="52,510 322,492 324,530 54,548"/></g>
+  <circle cx="290" cy="451" r="9" fill="#ff5a5f"/><circle cx="292" cy="511" r="9" fill="#7bf2c4"/>
+  <!-- skinny arms: crossed -->
+  <path d="M10,560 L-110,640 L120,690" class="ink" stroke-width="16"/>
+  <path d="M370,560 L470,650 L230,700" class="ink" stroke-width="16"/>
+  <!-- legs -->
+  <path d="M90,900 L70,1050 L20,1058" class="ink" stroke-width="16"/>
+  <path d="M300,890 L330,1040 L390,1050" class="ink" stroke-width="16"/>
+  <!-- ink outlines, varied weight -->
+  <polygon points="0,0 330,-30 390,20 405,860 360,880 20,900" class="ink" stroke-width="11"/>
+  <path d="M330,-30 L360,880 M0,0 L70,50 L390,20" class="ink" stroke-width="6"/>
+  <polygon points="40,90 300,70 310,380 50,400" class="ink" stroke-width="7"/>
+  <!-- eyebrow tick (one raised) -->
+  <path d="M190,130 L290,105" class="ink" stroke-width="14"/>
+  </g>
+</g>
+
+<!-- ===== CHARACTER: DEV (stressed developer), foreground, big perspective ===== -->
+<g id="dev" transform="translate(90,820)">
+  <g filter="url(#boil)">
+  <!-- torso: hoodie, inverted trapezoid -->
+  <polygon points="-20,520 400,470 360,1100 30,1110" fill="#ff7a2f"/>
+  <polygon points="200,500 400,470 360,1100 230,1105" fill="#d85a17"/>
+  <!-- hood -->
+  <polygon points="40,470 340,440 300,540 90,560" fill="#d85a17"/>
+  <!-- neck -->
+  <polygon points="150,430 240,422 236,500 154,506" fill="#f2b48a"/>
+  <!-- head: tall angular hexagon -->
+  <polygon points="60,60 300,20 360,170 330,420 120,450 40,250" fill="#f6c39c"/>
+  <polygon points="250,30 300,20 360,170 330,420 270,430 290,200" fill="#e3a57b"/>
+  <!-- spiky hair block -->
+  <polygon points="30,110 40,10 110,40 140,-40 200,10 260,-60 290,0 360,-10 350,140 300,80 230,110 160,70 90,120" fill="#1f1b2e"/>
+  <!-- huge panicked eyes -->
+  <ellipse cx="135" cy="230" rx="62" ry="78" fill="#fff"/>
+  <ellipse cx="268" cy="220" rx="52" ry="70" fill="#fff"/>
+  <circle cx="150" cy="240" r="13" fill="#141018"/>
+  <circle cx="278" cy="232" r="11" fill="#141018"/>
+  <!-- angled worried brows -->
+  <polygon points="60,140 190,170 186,188 58,160" fill="#141018"/>
+  <polygon points="220,170 330,128 336,148 226,190" fill="#141018"/>
+  <!-- grimace mouth -->
+  <polygon points="140,350 300,330 290,385 150,398" fill="#fff"/>
+  <path d="M140,350 L300,330 L290,385 L150,398 Z M176,346 L182,394 M214,342 L218,392 M252,336 L254,388 M144,372 L296,358" class="ink" stroke-width="6"/>
+  <!-- sweat drop -->
+  <path d="M370,150 Q390,190 380,210 Q362,222 356,200 Q356,180 370,150Z" fill="#9fe6ff"/>
+  <path d="M370,150 Q390,190 380,210 Q362,222 356,200 Q356,180 370,150Z" class="ink" stroke-width="5"/>
+  <!-- arms up in panic, angular elbows -->
+  <path d="M10,560 L-60,420 L-20,250" class="ink" stroke-width="64" stroke="#ff7a2f"/>
+  <path d="M10,560 L-60,420 L-20,250" class="ink" stroke-width="80" style="stroke:#141018;opacity:0"/>
+  <polygon points="-60,250 10,240 20,170 -10,150 -70,180" fill="#f6c39c"/>
+  <!-- ink outlines -->
+  <polygon points="60,60 300,20 360,170 330,420 120,450 40,250" class="ink" stroke-width="12"/>
+  <polygon points="30,110 40,10 110,40 140,-40 200,10 260,-60 290,0 360,-10 350,140 300,80 230,110 160,70 90,120" class="ink" stroke-width="9"/>
+  <ellipse cx="135" cy="230" rx="62" ry="78" class="ink" stroke-width="8"/>
+  <ellipse cx="268" cy="220" rx="52" ry="70" class="ink" stroke-width="8"/>
+  <polygon points="-20,520 400,470 360,1100 30,1110" class="ink" stroke-width="12"/>
+  <polygon points="40,470 340,440 300,540 90,560" class="ink" stroke-width="8"/>
+  <polygon points="-60,250 10,240 20,170 -10,150 -70,180" class="ink" stroke-width="8"/>
+  <path d="M-25,560 L-100,420 L-60,250 M45,560 L-20,430 L20,260" class="ink" stroke-width="10"/>
+  </g>
+</g>
+
+<!-- speed/impact lines behind dev -->
+<g filter="url(#boil)" class="ink" stroke-width="8">
+  <path d="M40,700 L-10,640"/><path d="M80,640 L50,560"/><path d="M500,700 L560,640"/>
+</g>
+
+<!-- caption (burned-in, safe zone) -->
+<g transform="translate(540,300)" text-anchor="middle">
+  <text class="cap" font-size="86" fill="#141018" stroke="#141018" stroke-width="22" stroke-linejoin="round">IT WORKED ON</text>
+  <text class="cap" font-size="86" fill="#fff">IT WORKED ON</text>
+  <text class="cap" y="100" font-size="86" fill="#141018" stroke="#141018" stroke-width="22" stroke-linejoin="round">MY MACHINE.</text>
+  <text class="cap" y="100" font-size="86" fill="#ffd23f">MY MACHINE.</text>
+</g>
+
+<!-- paper grain over everything -->
+<rect width="1080" height="1920" fill="#fff" filter="url(#paper)"/>
+</svg>
+<script>
+window.setFrame=f=>{document.getElementById('turb').setAttribute('seed',1+Math.floor(f/2)%6);}
+</script>
+</body></html>

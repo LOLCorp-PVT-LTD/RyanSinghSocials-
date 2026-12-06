@@ -1,0 +1,2124 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ryan Breaks Prod</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE work document for approval, with the show's own cartoon voice in the frame
+   IDEA a studio production binder: ink-outlined cel panels on paper, Byte Lane night band
+   PICTURE the real style-test frame (boiling line loop) as a 9:16 panel
+   COLOUR paper #F3E9D2, ink #141018, night violet #3A2F6B, Ryan orange #FF7A2F, mint #7BF2C4
+   TYPE Archivo Black display + Inter text + JetBrains Mono code
+   LAYOUT laptop: violet band, title + decisions left, phone-shaped panel right; phone: title, panel, decisions */
+:root{color-scheme:light dark;--bg:light-dark(#F3E9D2,#17131f);--ink:light-dark(#141018,#F3E9D2);--panel:light-dark(#fffaf0,#221c2e);--line:light-dark(#141018,#F3E9D2);--soft:light-dark(#e6d9bd,#2d2540);--acc:#FF7A2F;--night:#3A2F6B;--mint:#7BF2C4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:20px;margin:1.6em 0 .4em}
+a{color:inherit;text-decoration-color:var(--acc);text-decoration-thickness:2px}
+code{font-family:"JetBrains Mono",monospace;font-size:.9em;background:var(--soft);padding:1px 4px;overflow-wrap:anywhere}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--night);color:#F3E9D2}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:"a b" "c b";column-gap:clamp(24px,4vw,56px);align-items:start}
+.hero .wrap>div:first-child{grid-area:a}.qs{grid-area:c}.pic{grid-area:b}
+.hero p.lede{font-size:18px;max-width:60ch}
+.frame{border:4px solid #141018;background:#141018;box-shadow:10px 10px 0 var(--acc);aspect-ratio:9/16;max-height:640px;justify-self:center;width:100%;max-width:360px}
+.frame video,.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.cap{font-size:13px;margin-top:14px;max-width:360px;justify-self:center;color:#d9cdf5}
+.qs{counter-reset:q;display:grid;gap:12px;margin-top:22px}
+.q{background:#F3E9D2;color:#141018;border:3px solid #141018;box-shadow:5px 5px 0 #141018;padding:12px 16px}
+.q b{display:block}
+.q span{font-size:15px}
+nav.scroll{display:flex;gap:8px;padding:10px max(5vw,16px);background:var(--bg);border-bottom:3px solid var(--line)}
+nav a{flex:none;font-weight:600;font-size:15px;padding:8px 12px;border:2px solid var(--line);text-decoration:none;background:var(--panel)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section{border-bottom:3px solid var(--line)}
+.doc{max-width:1000px}
+.doc p,.doc li{max-width:75ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--panel);border:2px solid var(--line);margin:8px 0 18px}
+th{text-align:left;background:var(--ink);color:var(--bg);padding:8px;font-weight:600}
+td{padding:7px 8px;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+blockquote{margin:8px 0;padding:8px 14px;border-left:5px solid var(--acc);background:var(--panel)}
+hr{border:0;border-top:2px dashed color-mix(in srgb,var(--ink) 40%,transparent);margin:32px 0}
+.note{font-size:14px;background:var(--panel);border:2px solid var(--line);padding:10px 14px;max-width:75ch}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "c"}.frame{max-width:240px}}
+@media(prefers-reduced-motion:reduce){.frame video{display:none}.frame img{display:block!important}}
+</style></head><body>
+<header class="band hero"><div class="wrap">
+<div>
+<h1>Ryan Breaks Prod: Stage One v0.2, for your approval</h1>
+<p class="lede">An original hand-drawn cartoon about tech, now with <b>seven 30-second episodes a week</b> for Instagram, Threads and LinkedIn. The lead is <b>Ryan, a British-Indian Londoner developer</b>. The cast and the world of Byte Lane are original but trend-aware. Nothing has been animated, voiced or scheduled yet. Still open:</p></div>
+<div class="qs">
+<div class="q"><b>1. Title and cast</b><span>"Ryan Breaks Prod", with Ben, Nani, Dash, Baz, Glitch, Botley, Uncle Raj, Zara and Ms. Grill, are working names. Keep them or swap any?</span></div>
+<div class="q"><b>2. Ryan's voice</b><span>Library pick: Adam (British Asian, young). Or clone your own voice from a few minutes of clean recording, since Ryan is you.</span></div>
+<div class="q"><b>3. Buffer's free plan</b><span>It holds 10 scheduled posts at a time, and a week is now 21+. Schedule in batches every 2–3 days, or upgrade?</span></div>
+<div class="q"><b>4. Video hosting</b><span>Buffer needs a public URL for each MP4. Where may I upload them?</span></div>
+</div>
+<div class="pic" style="display:grid"><div class="frame"><video src="boil.mp4" autoplay muted loop playsinline poster="style-frame.webp"></video><img src="style-frame.webp" alt="Style test: Ryan panicking beside Ben the server in the Basement, caption It worked on my machine" style="display:none"></div>
+<p class="cap">Style test, 1080×1920: the line redraws every 2 frames, flat cel colour, paper grain. Fixes still to make in production: Ryan reads as angry rather than panicked, Ben's eyelids sit wrong, and the brush filter shifts the rack lights.</p></div>
+</div></header>
+<nav class="scroll"><a href="#decide">Decisions</a><a href="#week">Week 01: 7 scripts</a><a href="#copy">Platform copy</a><a href="#research">Research</a><a href="#creators">Creator database</a><a href="#topics">30 topics</a><a href="#cast">Show bible</a><a href="#make">Production</a><a href="#skills">Skills map</a></nav>
+<section id="decide" class="band"><div class="wrap doc"><h2>Weekly schedule and posting times</h2>
+<div class="scroll"><table><tr><th>Day</th><th>Series</th><th>Episode</th><th>Instagram Reel</th><th>LinkedIn</th><th>Threads</th></tr>
+<tr><td>Mon</td><td>Interview Academy</td><td>0.1 + 0.2</td><td>7:00 PM</td><td>8:15 AM</td><td>12:30 PM</td></tr>
+<tr><td>Tue</td><td>Design School</td><td>Make them ALL pop</td><td>7:00 PM</td><td>8:15 AM</td><td>12:30 PM</td></tr>
+<tr><td>Wed</td><td>Firewall Files</td><td>If a site can email you your password</td><td>7:00 PM</td><td>8:15 AM</td><td>12:30 PM</td></tr>
+<tr><td>Thu</td><td>AI &amp; Growth</td><td>The AI invented a function</td><td>7:00 PM</td><td>8:15 AM</td><td>12:30 PM</td></tr>
+<tr><td>Fri</td><td>Friday Deploy</td><td>It works on my machine</td><td>7:00 PM</td><td>8:15 AM</td><td>12:30 PM</td></tr>
+<tr><td>Sat</td><td>Weekend Bants</td><td>Just one small change</td><td>2:30 PM</td><td>12:00 PM</td><td>10:00 AM</td></tr>
+<tr><td>Sun</td><td>Dash Explains</td><td>What happens when you type a URL</td><td>12:30 PM</td><td>12:00 PM</td><td>10:00 AM</td></tr></table></div>
+<p class="note">All times are IST. On IPL match days the Reel moves to 6:00 PM. From week 3 these times will be replaced by our own Insights data. Sources are in Research §4.</p></div></section>
+<section id="week" class="band"><div class="wrap doc"><h2>Week 01: seven scripts</h2><p><em>v0.2: lead renamed Ryan (British-Indian Londoner), cast renamed, Saturday and Sunday episodes added.</em></p>
+<p>Pace: dialogue timed at ~150 wpm plus action beats. Every script is 30.0 s on the frame clock; spoken words ≤ 70 so acting and holds have room.
+Hook score = studio-script rubric (Specific / Tension / Viewer / Fast / True, 0–2 each). Keep ≥ 7.
+Gates run on every script: Generic · Structureless · Interchangeable · Viral (studio-script <code>script-rules.md</code>). All five pass after the edits noted.</p>
+<hr />
+<h2>EP01 · MON · INTERVIEW ACADEMY — "0.1 + 0.2"</h2>
+<p><strong>Category:</strong> Technical interview prep (JavaScript / floating point) · <strong>Label:</strong> Evergreen · <strong>Experiment:</strong> hook type = <em>challenge</em>; CTA = comment your answer.</p>
+<h3>Five hooks</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Approach</th>
+<th>Hook (on-screen ≤ 6 words / spoken)</th>
+<th>Score</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Curiosity gap</td>
+<td>"Your computer can't add 0.1 and 0.2."</td>
+<td>7</td>
+<td>Strong but widely known phrasing</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Relatable</td>
+<td>Ryan, sweating: "Easy. True." <em>BZZZT</em></td>
+<td>6</td>
+<td>Needs context to land</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td><strong>Challenge</strong></td>
+<td>Ms. Grill slams a card: <strong>"True or false. Three seconds."</strong> card: <code>0.1 + 0.2 === 0.3</code></td>
+<td><strong>9</strong></td>
+<td>Viewer plays along → rewatch + comments</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Unexpected visual</td>
+<td>A calculator prints a receipt: <code>0.30000000000000004</code></td>
+<td>7</td>
+<td>Great visual, weaker loop</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Consequence</td>
+<td>"This one line breaks shopping-cart totals."</td>
+<td>6</td>
+<td>Risks vague claim</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Chosen: C.</strong> Challenge hooks open a loop the viewer must close themselves (hook-anatomy: "does it open a loop?" yes; "is the payoff implied?" yes). The card is readable muted. Specific 2 · Tension 2 · Viewer 2 · Fast 2 · True 1→2 after body pays it off.</p>
+<h3>Script</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Picture</th>
+<th>Sound / dialogue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.0–3.0</td>
+<td><strong>Frame 1:</strong> extreme low angle, Ms. Grill's hand SLAMS a card onto the table: <code>0.1 + 0.2 === 0.3</code>. Lamp swings. Countdown 3·2·1 on the wall clock.</td>
+<td>GRILL <em>(cold, precise)</em>: "True or false. Three seconds." Clock ticks ×3.</td>
+</tr>
+<tr>
+<td>3.0–8.0</td>
+<td>Ryan leans back, smug half-lids, finger-guns. Cut: red buzzer slams. Grill's glasses glint. Ryan's hair spikes droop one by one.</td>
+<td>RYAN <em>(smug)</em>: "True, obviously. Easy one." BZZZT. GRILL: "False."</td>
+</tr>
+<tr>
+<td>8.0–20.0</td>
+<td>Grill flips the whiteboard. <code>0.1</code> turns into binary that never ends <code>0.000110011001100…</code> and runs off the board, out the door. Split panel: <code>1/3 = 0.3333…</code> in decimal. Then a receipt machine prints <code>0.30000000000000004</code>, the receipt unrolling over Ryan's head.</td>
+<td>GRILL: "Computers store numbers in binary. And 0.1 in binary never ends, like one-third in decimal. So JavaScript keeps the closest value it can." RYAN <em>(muffled under receipt)</em>: "…oh no."</td>
+</tr>
+<tr>
+<td>20.0–26.0</td>
+<td>Sticky note slaps onto the whiteboard (save frame): <code>Math.abs(a - b) &lt; Number.EPSILON</code> / <code>Money? Use integers (pence / paise).</code></td>
+<td>RYAN: "So how do I compare them?" GRILL: "Check the difference is tiny. And for money, count whole pence. Or paise."</td>
+</tr>
+<tr>
+<td>26.0–30.0</td>
+<td>Grill writes on clipboard. Ryan, deadpan, counts on his fingers. Card on table flips back to frame 1 (loop).</td>
+<td>GRILL: "We were testing if you know how numbers really work." RYAN <em>[whispers]</em>: "Nah. Calculating my salary in pence now, innit." GRILL: "Interesting. Next."</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Interview checklist:</strong> question ✓ · what's tested (IEEE-754 floating point, comparisons) ✓ · correct answer (false; 0.30000000000000004) ✓ · visual demo ✓ · extra insight: <code>Number.EPSILON</code> only suits values near 1 — for bigger numbers scale the tolerance; same behaviour in Python, Java (double) ✓ (in caption + pinned comment).
+<strong>Accuracy check:</strong> <code>0.1 + 0.2</code> → <code>0.30000000000000004</code>; <code>Math.abs(0.1+0.2-0.3)</code> ≈ 5.55e-17 &lt; <code>Number.EPSILON</code> (2.22e-16) → true. ✓</p>
+<hr />
+<h2>EP02 · TUE · DESIGN SCHOOL — "Make them ALL pop"</h2>
+<p><strong>Category:</strong> UI/UX (visual hierarchy, choice overload) × business · <strong>Label:</strong> Evergreen · <strong>Experiment:</strong> hook type = <em>relatable client quote</em>; Trial Reel A/B with hook C.</p>
+<h3>Five hooks</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Approach</th>
+<th>Hook</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Curiosity</td>
+<td>"Three buttons. Zero clicks."</td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td><strong>Relatable</strong></td>
+<td>Uncle Raj bangs the desk: <strong>"Make ALL the buttons pop!"</strong> — homepage with 3 identical screaming red buttons</td>
+<td><strong>9</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td>Challenge</td>
+<td>"Spot the mistake. Three seconds."</td>
+<td>8 (→ Trial Reel variant)</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Unexpected visual</td>
+<td>Tiny cursor-customers freeze in front of the page, then walk out</td>
+<td>7</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Consequence</td>
+<td>"Every 'important' button you add steals clicks from the one that matters."</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Chosen: B</strong>, because the line is something designers and agency owners have literally heard (self-recognition trigger → sends to colleagues). C runs as an Instagram <strong>Trial Reel</strong> to non-followers to compare.</p>
+<h3>Script</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Picture</th>
+<th>Sound / dialogue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3</td>
+<td>Uncle Raj fills the frame, fist slamming the desk; behind him a giant screen: Raj's Bakes homepage with three identical red buttons: ORDER NOW / OUR STORY / FRANCHISE.</td>
+<td>UNCLE RAJ <em>(booming)</em>: "Make ALL the buttons POP!"</td>
+</tr>
+<tr>
+<td>3–8</td>
+<td>Zara winces like the page physically hurts, cursor-beret drooping. Tiny cursor-people walk up to the page… and freeze, heads swivelling between buttons.</td>
+<td>ZARA <em>(pained)</em>: "Uncle Raj. When everything shouts…"</td>
+</tr>
+<tr>
+<td>8–20</td>
+<td>Zara grabs the buttons like physical objects. ORDER NOW stays filled and big; OUR STORY becomes an outline; FRANCHISE shrinks to a text link. Before/after split with a wipe. The cursor-people now march straight to ORDER NOW.</td>
+<td>ZARA: "…nobody hears anything. Equal choices make people stop and think. Give the page one hero. Make the rest quieter."</td>
+</tr>
+<tr>
+<td>20–26</td>
+<td>Sticky note (save frame): <code>1 screen = 1 primary action. Filled → outline → text link.</code></td>
+<td>UNCLE RAJ <em>(suspicious)</em>: "Quieter… sells more?" ZARA: "Clearer sells more."</td>
+</tr>
+<tr>
+<td>26–30</td>
+<td>Uncle Raj tries to make Zara's scarf "pop"; Zara slaps his hand away.</td>
+<td>ZARA: "Touch nothing."</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Accuracy note:</strong> no invented conversion numbers. Principle = visual hierarchy + choice overload (more equally weighted options → slower decisions, Hick's law). Stated as a design principle, not a guaranteed % uplift.</p>
+<hr />
+<h2>EP03 · WED · FIREWALL FILES — "If a site can email you your password"</h2>
+<p><strong>Category:</strong> Cybersecurity (password hashing, salting) · <strong>Label:</strong> Evergreen + always-relevant · <strong>Experiment:</strong> hook type = <em>warning</em>; CTA = <strong>send</strong> ("send this to the friend who uses one password everywhere") — tests sends per reach.</p>
+<h3>Five hooks</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Approach</th>
+<th>Hook</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td><strong>Warning</strong></td>
+<td>Ryan reads an email: <strong>"Your password is: ryan123"</strong> → Baz's alarm: <em>"If a website can email you your password — that's a red flag."</em></td>
+<td><strong>9</strong></td>
+</tr>
+<tr>
+<td>B</td>
+<td>Curiosity</td>
+<td>"Hackers stole the database. Got nothing."</td>
+<td>8</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Challenge</td>
+<td>"Where does a website keep your password? Wrong. Nowhere."</td>
+<td>7</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Unexpected visual</td>
+<td>Glitch opens the stolen PASSWORDS drawer — it's full of gibberish</td>
+<td>8</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Problem</td>
+<td>"Reusing one password = one breach, every account."</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Chosen: A</strong> (warning hooks name a concrete scene + a stake; the email is readable muted). D's visual is reused at 8 s as the re-hook.</p>
+<h3>Script</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Picture</th>
+<th>Sound / dialogue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3</td>
+<td>Close-up phone in Ryan's hand: email "Forgot password? Your password is: ryan123". Red light sweeps; Baz's flashlight hits the screen.</td>
+<td>BAZ <em>(gruff)</em>: "If a site can email you your password… that's a red flag."</td>
+</tr>
+<tr>
+<td>3–8</td>
+<td>The Firewall. Night. Glitch slips into the vault of a <em>different</em> site (Byte Lane Bank, fictional) and yanks Nani' PASSWORDS drawer.</td>
+<td>GLITCH <em>[giggles]</em>: "Every password in the city."</td>
+</tr>
+<tr>
+<td>8–20</td>
+<td>Drawer opens: rows of gibberish (<code>$2b$12$…</code>). Glitch's eyes go wide. Nani explains: a password goes into a one-way blender (the hash) with a pinch of salt that is different for every user; at login the typed password is blended again and compared. Two users with "ryan123" → two totally different hashes. Glitch cranks a "guess machine" — it grinds painfully slowly.</td>
+<td>NANI <em>(calm)</em>: "We never kept the password. Only a one-way scramble of it, salted differently for everyone. At login, we scramble what you type and compare." GLITCH <em>(cranking, wheezing)</em>: "Slow… slowww…" NANI: "Good hashes are slow on purpose."</td>
+</tr>
+<tr>
+<td>20–26</td>
+<td>Sticky note (save frame): <code>Good sites store salted hashes (bcrypt / Argon2). Emailed your real password? Change it. Never reuse it.</code></td>
+<td>BAZ: "If a site can send your real password back, it's stored readable. Change it. And never reuse it."</td>
+</tr>
+<tr>
+<td>26–30</td>
+<td>Glitch slinks off with the useless drawer; Ryan frantically typing new passwords.</td>
+<td>RYAN <em>[panicked]</em>: "Nah nah nah. I used ryan123 for EVERYTHING." BAZ: "…Logged." <em>(Ben cameo from the doorway)</em></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Safety:</strong> fictional systems only, no attack procedure shown, ends on prevention. <strong>Accuracy:</strong> emailing the original password implies plaintext or reversible storage; bcrypt/Argon2 are deliberately slow, salted password hashes.</p>
+<hr />
+<h2>EP04 · THU · AI &amp; GROWTH — "The AI invented a function"</h2>
+<p><strong>Category:</strong> AI (LLM hallucination, grounding) · <strong>Label:</strong> Trending (AI coding agents dominate late-2026 developer discussion: see research report) · <strong>Experiment:</strong> hook type = <em>unexpected visual</em>.</p>
+<h3>Five hooks</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Approach</th>
+<th>Hook</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Curiosity</td>
+<td>"The AI wasn't lying. It was guessing."</td>
+<td>8</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td><strong>Unexpected visual</strong></td>
+<td>Botley proudly hands Ryan code; the whole building crashes. On screen: <strong><code>cart.applyDiscountMagic()</code> — is not a function</strong></td>
+<td><strong>9</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td>Challenge</td>
+<td>"Real function or AI invention? You decide."</td>
+<td>8 (series idea: <em>Real or Hallucinated?</em>)</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Relatable</td>
+<td>"POV: you trusted the AI's code on deadline day."</td>
+<td>7</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Myth vs reality</td>
+<td>"Myth: AI looks things up. Reality: it predicts."</td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Chosen: B</strong> (the red error is instantly readable to every developer; the absurd function name is the joke). C becomes a recurring Thursday format if B performs.</p>
+<h3>Script</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Picture</th>
+<th>Sound / dialogue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3</td>
+<td>Botley slides a glowing code card across: <code>cart.applyDiscountMagic()</code>. Ryan hits Enter. The whole of Floor 404 drops a storey. Red error fills the screen.</td>
+<td>BOTLEY <em>(chirpy, proud)</em>: "Done! Totally real function!" SFX: crash.</td>
+</tr>
+<tr>
+<td>3–8</td>
+<td>Ryan, covered in ceiling dust, slowly turns to Botley. Uncle Raj at the door with a coupon.</td>
+<td>RYAN <em>(flat)</em>: "Botley. That function doesn't exist." BOTLEY <em>[gasps]</em>: "It sounded like it should!"</td>
+</tr>
+<tr>
+<td>8–20</td>
+<td>Inside Botley's screen: a word-slot machine. Each reel picks the likeliest next word: <code>cart.</code> <code>apply</code> <code>Discount</code> <code>Magic</code>. A dusty bookshelf labelled DOCS sits unopened in the corner.</td>
+<td>RYAN: "Language models don't look things up. They predict the most likely next words. Likely isn't the same as true, unless you give them the real docs."</td>
+</tr>
+<tr>
+<td>20–26</td>
+<td>Ryan shoves the DOCS book into Botley's slot. New code card: <code>cart.applyCoupon(code)</code> with a small ✓ from a test runner. Sticky note (save frame): <code>AI writes likely. You check true. Give docs → ask for sources → run the tests.</code></td>
+<td>BOTLEY <em>(humbled)</em>: "applyCoupon. From page 12." RYAN: "Thank you."</td>
+</tr>
+<tr>
+<td>26–30</td>
+<td>Uncle Raj walks in, coupon in hand, asks Botley something; Botley's reels start spinning again. Ryan lunges.</td>
+<td>UNCLE RAJ: "Botley, what's my profit this year?" BOTLEY <em>(proud)</em>: "Easy! Forty b—" RYAN: "NO."</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Accuracy:</strong> hallucination explained as next-token prediction without grounding; mitigations: retrieval/context (docs), citations, tests. <code>cart.applyCoupon</code> is fictional app code, labelled as such.</p>
+<hr />
+<h2>EP05 · FRI · FRIDAY DEPLOY — "It works on my machine"</h2>
+<p><strong>Category:</strong> Developer humour × DevOps (containers) · <strong>Label:</strong> Evergreen meme + educational payoff · <strong>Experiment:</strong> hook type = <em>relatable meme quote</em>; CTA = none (loop ending).</p>
+<h3>Five hooks</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Approach</th>
+<th>Hook</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td><strong>Relatable</strong></td>
+<td>Ryan, arms up, panicked: <strong>"IT WORKED ON MY MACHINE."</strong> (style-test frame)</td>
+<td><strong>9</strong></td>
+</tr>
+<tr>
+<td>B</td>
+<td>Curiosity</td>
+<td>"Why 'it works on my machine' stopped being an excuse."</td>
+<td>7</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Unexpected visual</td>
+<td>Ryan stuffing his entire PC into a shipping box</td>
+<td>8</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Story drop</td>
+<td>"Friday. 5:59 pm. Deploy button."</td>
+<td>8</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Challenge</td>
+<td>"Your code works locally and dies in production. Why?"</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Chosen: A</strong>: the most-quoted developer line there is (self-recognition at 0 s); C is used as the 8 s re-hook.</p>
+<h3>Script</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Picture</th>
+<th>Sound / dialogue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3</td>
+<td>The Basement. Ben's screen flashes red, fans screaming. Ryan bursts in, arms up. Caption: IT WORKED ON MY MACHINE.</td>
+<td>RYAN <em>[panicked]</em>: "Bruv. It worked on my machine!"</td>
+</tr>
+<tr>
+<td>3–8</td>
+<td>Ben, unimpressed, arms crossed, LEDs blink with each word. Wall clock: FRI 5:59 PM.</td>
+<td>BEN <em>(droll)</em>: "You have Node 22. I have Node 18. And a different everything."</td>
+</tr>
+<tr>
+<td>8–20</td>
+<td>Ryan, pupils tiny, sprints off and returns dragging his whole desk, PC and plant into a giant shipping crate. Ben sighs. Dash zips in, opens a slim container instead: inside, a tiny version of Ryan's app, its runtime and its libraries, labelled IMAGE.</td>
+<td>RYAN: "Then I'll ship my machine!" BEN: "[sighs] Close. Ship a container. Your app, its runtime, its libraries, packed into one image that runs the same everywhere."</td>
+</tr>
+<tr>
+<td>20–26</td>
+<td>Sticky note on the crate (save frame): <code>Dockerfile: FROM node:22 · COPY . . · RUN npm ci · CMD ["node","app.js"]</code>. The container slides into Ben; Ben's screen turns mint.</td>
+<td>RYAN <em>(realisation)</em>: "Same image. Same result." BEN: "Same image."</td>
+</tr>
+<tr>
+<td>26–30</td>
+<td>Clock flips to 6:00 PM. Ryan reaches for the deploy button; Ben's arm blocks it. Hold.</td>
+<td>BEN: "Still not deploying on a Friday." Beat. "Logged."</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Accuracy:</strong> containers package app + dependencies + runtime and share the host kernel (we don't claim "a whole computer"). The Dockerfile is a valid minimal Node example.</p>
+<hr />
+<h2>EP06 · SAT · WEEKEND BANTS — "Just one small change"</h2>
+<p><strong>Category:</strong> Developer humour × careers (scope creep, change requests) · <strong>Label:</strong> Evergreen · <strong>Experiment:</strong> weekend slot (Sat 2:30 PM IST, the cartoon/comedy window in Klipor's India data); hook type = <em>relatable quote</em>, but from the client side this time.</p>
+<h3>Five hooks</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Approach</th>
+<th>Hook</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Relatable</td>
+<td>Uncle Raj, on WhatsApp: <strong>"Beta, just ONE small change."</strong> Phone buzzes 47 times.</td>
+<td><strong>9</strong></td>
+</tr>
+<tr>
+<td>B</td>
+<td>Curiosity</td>
+<td>"The most expensive sentence in freelancing."</td>
+<td>8</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Unexpected visual</td>
+<td>A tiny "small change" brick added to a tower; the whole website wobbles</td>
+<td>8</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Story drop</td>
+<td>"Saturday. 11 pm. Final version. v7_FINAL_final2."</td>
+<td>7</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Challenge</td>
+<td>"Spot the scope creep. Three seconds."</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Chosen: A.</strong> Every freelancer and agency dev has had this message, often from family, which suits a British-Indian lead and an Indian audience (self-recognition, then sent to friends). B is used as the 8 s re-hook text.</p>
+<h3>Script</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Picture</th>
+<th>Sound / dialogue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3</td>
+<td><strong>Frame 1:</strong> Ryan on the sofa, Saturday, controller in hand. His phone vibrates across the table, WhatsApp bubbles stacking: <em>Uncle Raj: Beta, just ONE small change 🙏</em>.</td>
+<td>UNCLE RAJ <em>(VO, booming, cheerful)</em>: "Beta! Just ONE small change!" SFX: buzz ×5.</td>
+</tr>
+<tr>
+<td>3–8</td>
+<td>Ryan's laptop is open on Floor 404 (weekend lighting). The Raj's Bakes site sits on a giant Jenga-like tower of blocks: HOME, MENU, ORDER.</td>
+<td>RYAN <em>(weary)</em>: "It's Saturday, Uncle." RAJ: "Two minutes only!"</td>
+</tr>
+<tr>
+<td>8–20</td>
+<td>Each "small change" is a new block shoved into the tower: <em>add a chatbot</em>, <em>make logo bigger</em>, <em>also Hindi version</em>, <em>online payment</em>, <em>loyalty points</em>. The tower creaks and leans. Text card: <strong>"The most expensive sentence in tech."</strong> Ben peeks in, deadpan. Zara appears holding a clipboard labelled SCOPE.</td>
+<td>RYAN: "Every 'small change' touches design, code, testing, and something that was working." ZARA: "That's scope creep. Write down what's included, and price anything new as new."</td>
+</tr>
+<tr>
+<td>20–26</td>
+<td>Sticky note (save frame): <code>Scope it: what's in, what's out. New request = new estimate. Change in writing.</code></td>
+<td>RYAN <em>(typing, confident)</em>: "Happy to, Uncle. That's a new piece of work, I'll send a quote."</td>
+</tr>
+<tr>
+<td>26–30</td>
+<td>Pause. Phone buzzes once: <em>Uncle Raj: Ok beta. Family discount? 🙏</em>. Ryan face-plants into a cushion. Ben: "Logged."</td>
+<td>RYAN <em>[muffled groan]</em>: "Nahhh."</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Accuracy / tone:</strong> standard freelancing practice (written scope, change requests re-estimated). No invented statistics. Uncle Raj is affectionate, never mocked for his accent; the joke is the situation.</p>
+<hr />
+<h2>EP07 · SUN · DASH EXPLAINS — "What happens when you type a URL"</h2>
+<p><strong>Category:</strong> How the internet works / interview staple (DNS → TCP/TLS → HTTP → render) · <strong>Label:</strong> Evergreen · <strong>Experiment:</strong> Sunday is the weakest day for tech in Klipor's India data, so we test a story-led explainer with a loop ending at 12:30 PM IST.</p>
+<h3>Five hooks</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Approach</th>
+<th>Hook</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td><strong>Question about an everyday thing</strong></td>
+<td>Ryan types <code>rajsbakes.com</code>, hits Enter: <strong>"What actually happens in the next second?"</strong> Dash's helmet fills the frame, engine revving.</td>
+<td><strong>9</strong></td>
+</tr>
+<tr>
+<td>B</td>
+<td>Challenge</td>
+<td>"Interview question: explain this in 30 seconds."</td>
+<td>8</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Unexpected visual</td>
+<td>A courier on a bike with an envelope races down a glowing cable</td>
+<td>8</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Curiosity</td>
+<td>"Your browser makes about four trips before you see a single pixel."</td>
+<td>7 (needs care: the count varies; not used)</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Myth vs reality</td>
+<td>"Myth: the website is 'on the internet'. Reality: it's on someone's computer."</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Chosen: A.</strong> An everyday-object question (the dominant pattern for explainer reach in our research); Dash's ride gives the 12 s middle a single traveling shot. B becomes the caption's first line for interview-prep viewers.</p>
+<h3>Script</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Picture</th>
+<th>Sound / dialogue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3</td>
+<td><strong>Frame 1:</strong> extreme close-up of Ryan's finger slamming Enter on <code>rajsbakes.com</code>. Smash cut to Dash on the start line, envelope in his teeth.</td>
+<td>RYAN: "What actually happens… now?" DASH <em>(London, hyped)</em>: "Hold tight."</td>
+</tr>
+<tr>
+<td>3–8</td>
+<td>Dash pedals to the <strong>DNS phone-book tower</strong> on The Wire, flicks to "R", and gets an address on a tag: <code>203.0.113.7</code> (a documentation-only IP).</td>
+<td>DASH: "First, the address. Names are for people. Computers need numbers. That's DNS."</td>
+</tr>
+<tr>
+<td>8–20</td>
+<td>He races to the Raj's Bakes server (Ben's cousin), knocks: a handshake (two fists bump), then a padlock clicks onto the envelope (TLS). He hands over <code>GET /</code> and receives a box marked HTML; he zooms back, and side-boxes (CSS, JS, images) chase after him.</td>
+<td>DASH: "Knock knock: connect. Agree a secret code so nobody can read it: that's the padlock, HTTPS. Then ask: 'Homepage, please.' Get HTML back… and go back for the CSS, the JavaScript, the pics."</td>
+</tr>
+<tr>
+<td>20–26</td>
+<td>Ryan's browser assembles the page piece by piece like flat-pack furniture. Sticky note (save frame): <code>URL → DNS (address) → connect + TLS (padlock) → HTTP request → HTML → CSS/JS/images → render.</code></td>
+<td>RYAN <em>(impressed)</em>: "All that in under a second?" DASH: "On a good day."</td>
+</tr>
+<tr>
+<td>26–30</td>
+<td>The page finishes. Uncle Raj's photo loads last, massive. Ryan hits Enter again; Dash groans and pedals off. Loop.</td>
+<td>DASH <em>[sighs]</em>: "Again? Bruv."</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Accuracy:</strong> simplified but correct order for a first visit (DNS lookup, possibly cached; TCP + TLS handshake, or QUIC with HTTP/3; HTTP request; parse HTML; fetch sub-resources; render). The IP is from the reserved documentation range (RFC 5737), so no real host is shown. The caption notes caching and HTTP/3 as the "extra mile" for interviews.</p>
+<hr />
+<h2>Week variety check (studio-script rules)</h2>
+<ul>
+<li>Hook types: Challenge → Relatable quote → Warning → Unexpected visual → Relatable meme → Relatable quote (client side, Sat) → Everyday question (Sun). EP05 and EP06 are both relatable, but one is a meme line and one is a client message with a different visual; flagged and accepted for the weekend humour slot.</li>
+<li>Types: Teach, Teach, Teach, Teach/Opinion, Story. Never the same type three times running in the strict sense; all carry a teach payoff by brand design (flagged — deliberate).</li>
+<li>Offer proximity: 0 for all five. No self-promotion in week 1 ✓</li>
+</ul></div></section>
+<section id="copy" class="band"><div class="wrap doc"><h2>Copy for each platform</h2><p>Rules applied (platform-fluency, repurpose-engine, research report §5):
+- <strong>Instagram:</strong> the Reel carries the story. The caption's first line is a second hook. The CTA asks for a <strong>send</strong> or a <strong>save</strong>, never a comment-gate bait. Hashtags: 3–5 for search only.
+- <strong>Threads:</strong> never post the Reel link alone. Write a native text post (100–250 characters) that opens a question or takes a stance. The video goes in a self-reply. Reply to every answer within 90 minutes.
+- <strong>LinkedIn:</strong> upload the video natively with a text post of 900–1,200 characters. The first 150 characters must land before "see more". No external link in the body. No more than 3 hashtags.
+- <strong>Offer proximity 0:</strong> no agency or service pitch anywhere.</p>
+<hr />
+<h2>EP01 · MON · "0.1 + 0.2"</h2>
+<p><strong>Instagram</strong>
+- Cover text: <code>TRUE OR FALSE?</code> + card <code>0.1 + 0.2 === 0.3</code>
+- Caption:</p>
+<blockquote>
+<p>True or false: 0.1 + 0.2 === 0.3 in JavaScript? Answer before the buzzer. 🛎️</p>
+<p>It's false. 0.1 has no exact binary form, the same way 1/3 has no exact decimal form, so you get 0.30000000000000004.
+Compare with a tolerance. For money, store whole pence or paise (integers).</p>
+<p>Save this for your next interview. Interview Academy, every Monday.</p>
+<h1>javascript #codinginterview #webdevelopment #programming</h1>
+<ul>
+<li>Pinned comment: "Bonus: Number.EPSILON only works for values near 1. For bigger numbers, scale the tolerance. Python and Java doubles behave the same way."</li>
+</ul>
+</blockquote>
+<p><strong>Threads</strong> (native)</p>
+<blockquote>
+<p>Interview question I'd ask every junior: what does 0.1 + 0.2 === 0.3 return in JavaScript, and why?</p>
+<p>No googling. Answer below 👇</p>
+</blockquote>
+<p>Self-reply 30 minutes later: the Reel and a one-line explanation.</p>
+<p><strong>LinkedIn</strong></p>
+<blockquote>
+<p>An interview question that catches strong developers: is 0.1 + 0.2 === 0.3 true in JavaScript?</p>
+<p>It's false. The result is 0.30000000000000004.</p>
+<p>Why: computers store numbers in binary, and 0.1 has no finite binary form, the same way 1/3 has no finite decimal form. The language keeps the nearest value it can.</p>
+<p>What the interviewer is really testing:
+→ that you know floating point is approximate
+→ that you never compare floats with ===
+→ that you never store money as floats (use integer minor units like paise or cents)</p>
+<p>We turned it into a 30-second cartoon from Room 200. Ms. Grill does not accept "obviously" as an answer.</p>
+<p>What's the trickiest "simple" question you've been asked in an interview?</p>
+<h1>javascript #softwareengineering #interviews</h1>
+</blockquote>
+<hr />
+<h2>EP02 · TUE · "Make them ALL pop"</h2>
+<p><strong>Instagram</strong>
+- Cover text: <code>MAKE THEM ALL POP!</code>
+- Caption:</p>
+<blockquote>
+<p>Every client has said it once. 😩</p>
+<p>When every button shouts, nobody clicks. Give each screen one hero action: filled → outline → text link.</p>
+<p>Send this to the designer who's heard "can you make it pop?" this week.</p>
+<h1>uidesign #uxdesign #webdesign #designtips</h1>
+<ul>
+<li>Trial Reel: same cut with hook C ("Spot the mistake. Three seconds."), shown to non-followers only.</li>
+</ul>
+</blockquote>
+<p><strong>Threads</strong></p>
+<blockquote>
+<p>Designers: what's the client request you've heard so many times you could recite it in your sleep?</p>
+<p>Mine's "make ALL the buttons pop." 🫠</p>
+</blockquote>
+<p><strong>LinkedIn</strong></p>
+<blockquote>
+<p>"Make ALL the buttons pop."</p>
+<p>If you build websites for businesses, you've heard this. It feels like it should increase clicks. Usually it does the opposite.</p>
+<p>When three actions look equally important, visitors have to stop and decide, and some leave instead. Hierarchy removes that decision:
+→ one primary action per screen (filled)
+→ secondary actions quieter (outline)
+→ everything else as text links</p>
+<p>It's not about making things smaller. It's about making the next step obvious.</p>
+<p>Our cartoon designer Zara explains it to Uncle Raj in 30 seconds. He takes it about as well as real clients do.</p>
+<p>How do you push back on "make it pop"?</p>
+<h1>uxdesign #webdesign #productdesign</h1>
+</blockquote>
+<hr />
+<h2>EP03 · WED · "If a site can email you your password"</h2>
+<p><strong>Instagram</strong>
+- Cover text: <code>YOUR PASSWORD IS: ryan123</code> 🚩
+- Caption:</p>
+<blockquote>
+<p>If a website can email you your actual password, that's a red flag. 🚩</p>
+<p>Good sites never store your password. They store a salted, slow, one-way hash (bcrypt or Argon2) and compare scrambles at login.
+If a site sent you your real password: change it, and don't reuse it anywhere.</p>
+<p>Send this to the friend who uses one password for everything.</p>
+<h1>cybersecurity #passwords #infosec #techtips</h1>
+<ul>
+<li>Pinned comment: "All systems in this episode are fictional. Firewall Files is about defence. Use a password manager and turn on 2FA."</li>
+</ul>
+</blockquote>
+<p><strong>Threads</strong></p>
+<blockquote>
+<p>Hot take: "forgot password → here's your password" emails should be treated like a fire alarm.</p>
+<p>If a site can send it back, it can read it. Change it, and don't reuse it anywhere.</p>
+</blockquote>
+<p><strong>LinkedIn</strong></p>
+<blockquote>
+<p>If a website can email you your existing password, it is storing it in a readable form.</p>
+<p>Properly built systems never keep the password itself. They keep a one-way hash:
+→ salted (a unique random value per user, so identical passwords produce different hashes)
+→ deliberately slow (bcrypt, scrypt, Argon2), so guessing at scale is expensive
+→ compared at login by hashing what you type, never by decrypting</p>
+<p>For builders: if your "forgot password" flow sends the old password, fix the storage first, then switch to reset links.
+For everyone else: if you've received one, change that password and don't reuse it.</p>
+<p>This week's cartoon: Glitch breaks into a (fictional) vault and finds nothing useful.</p>
+<h1>cybersecurity #softwareengineering #security</h1>
+</blockquote>
+<hr />
+<h2>EP04 · THU · "The AI invented a function"</h2>
+<p><strong>Instagram</strong>
+- Cover text: <code>applyDiscountMagic() is not a function</code>
+- Caption:</p>
+<blockquote>
+<p>The AI wasn't lying. It was guessing. 🤖</p>
+<p>Language models predict the most likely next words. Likely isn't the same as true.
+Give it the docs → ask for sources → run the tests.</p>
+<p>Save this before you paste your next AI answer into production.</p>
+<h1>ai #coding #chatgpt #programming</h1>
+</blockquote>
+<p><strong>Threads</strong></p>
+<blockquote>
+<p>AI Threads question: what's the first thing you check when an AI hands you code?</p>
+<p>Mine: does the function it called actually exist. 😅</p>
+</blockquote>
+<p><em>(This question format was observed on @thepracticaldev. Our wording is our own, and it's tied to the episode.)</em></p>
+<p><strong>LinkedIn</strong></p>
+<blockquote>
+<p>An AI assistant once gave me cart.applyDiscountMagic(). Confident, well formatted, and completely made up.</p>
+<p>That's not the model lying. Language models generate the most likely next words. A plausible function name is "likely". Whether it exists in your codebase is a different question, and one the model can't answer without your code or docs.</p>
+<p>What reduces this in practice:
+→ give the model the real docs or files (grounding)
+→ ask it to cite where each API comes from
+→ run tests before trusting anything</p>
+<p>AI writes likely. You check true.</p>
+<p>Our robot Botley learns this the hard way in 30 seconds.</p>
+<h1>ai #softwaredevelopment #engineering</h1>
+</blockquote>
+<p><em>(The first line is framed as the cartoon's scenario. Before posting, Ryan should edit it into a real first-person experience or phrase it as "Our robot Botley once…", so nothing claims an experience that didn't happen.)</em></p>
+<hr />
+<h2>EP05 · FRI · "It works on my machine"</h2>
+<p><strong>Instagram</strong>
+- Cover text: <code>IT WORKED ON MY MACHINE</code>
+- Caption:</p>
+<blockquote>
+<p>Every developer has said it at least once. 🫠</p>
+<p>Fix: ship a container, not your laptop. Your app, its runtime and its libraries in one image that runs the same everywhere.</p>
+<p>Tag the teammate who deploys on Fridays. Actually, send it to them. 👀</p>
+<h1>docker #devops #programmerhumor #developers</h1>
+</blockquote>
+<p><strong>Threads</strong></p>
+<blockquote>
+<p>Confession thread: what's the worst "it works on my machine" you've ever caused?</p>
+<p>Wrong Node version counts. Deploying at 5:59 PM on a Friday counts double.</p>
+</blockquote>
+<p><strong>LinkedIn</strong></p>
+<blockquote>
+<p>"It works on my machine" is a statement about environments, not code.</p>
+<p>Your laptop has a specific runtime version, OS libraries and config. Production has different ones. The bug lives in the difference.</p>
+<p>Containers close that gap by packaging the app with its runtime and dependencies into one image. The image that passed your tests is the one that runs in production.</p>
+<p>A minimal Node example:
+FROM node:22
+COPY . .
+RUN npm ci
+CMD ["node","app.js"]</p>
+<p>Still not deploying on a Friday, though.</p>
+<h1>devops #docker #softwareengineering</h1>
+</blockquote>
+<hr />
+<h2>EP06 · SAT · "Just one small change"</h2>
+<p><strong>Instagram</strong> (Sat 2:30 PM IST)
+- Cover text: <code>BETA, JUST ONE SMALL CHANGE 🙏</code>
+- Caption:</p>
+<blockquote>
+<p>Every developer has an Uncle Raj. 📱</p>
+<p>Scope creep is when "small changes" keep landing on a fixed job. Write down what's in, what's out, and quote anything new as new.</p>
+<p>Send this to the dev who's fixing a family website for free this weekend.</p>
+<h1>freelancing #webdeveloper #developerlife #programmerhumor</h1>
+</blockquote>
+<p><strong>Threads</strong> (Sat 10:00 AM IST)</p>
+<blockquote>
+<p>Weekend confession: what's the "small change" request that ate your entire Saturday?</p>
+<p>Family requests count double. 🙏</p>
+</blockquote>
+<p><strong>LinkedIn</strong> (Sat 12:00 PM IST)</p>
+<blockquote>
+<p>"Just one small change" is the most expensive sentence in client work.</p>
+<p>Each change touches design, code, testing, and sometimes something that already worked. One at a time they look free. Together they're a second project.</p>
+<p>What keeps it fair for both sides:
+→ a written scope: what's included and what isn't
+→ new requests get a new estimate before work starts
+→ changes agreed in writing, not in a voice note</p>
+<p>This weekend's cartoon: Ryan vs Uncle Raj's 47 WhatsApp messages.</p>
+<p>How do you handle change requests without souring the relationship?</p>
+<h1>freelancing #projectmanagement #softwaredevelopment</h1>
+</blockquote>
+<hr />
+<h2>EP07 · SUN · "What happens when you type a URL"</h2>
+<p><strong>Instagram</strong> (Sun 12:30 PM IST)
+- Cover text: <code>WHAT HAPPENS WHEN YOU PRESS ENTER?</code>
+- Caption:</p>
+<blockquote>
+<p>Classic interview question, explained by a London bike courier. 🚲</p>
+<p>URL → DNS finds the address → connect + TLS (the padlock) → HTTP request → HTML → CSS/JS/images → the page renders.</p>
+<p>Interview extra mile: mention DNS caching and HTTP/3 (QUIC).
+Save this one for interview week.</p>
+<h1>webdevelopment #networking #codinginterview #howtheinternetworks</h1>
+<ul>
+<li>Pinned comment: "The IP in the video is from a range reserved for documentation, so it doesn't point at any real site."</li>
+</ul>
+</blockquote>
+<p><strong>Threads</strong> (Sun 10:00 AM IST)</p>
+<blockquote>
+<p>Sunday question for the devs: in an interview, how deep do you go on "what happens when you type a URL"?</p>
+<p>I stop at render. Some people start at the keyboard interrupt. 😅</p>
+</blockquote>
+<p><strong>LinkedIn</strong> (Sun 12:00 PM IST)</p>
+<blockquote>
+<p>"What happens when you type a URL and press Enter?" is still one of the best interview questions, because there's no single right depth.</p>
+<p>The core path:
+→ DNS turns the name into an address (often from cache)
+→ the browser connects and negotiates TLS, which is where the padlock comes from
+→ it sends an HTTP request and gets HTML back
+→ it fetches CSS, JavaScript and images, then renders the page</p>
+<p>Good candidates give that path in 30 seconds. Great ones then pick one step and go deep: caching, HTTP/3, rendering.</p>
+<p>Our courier Dash does the trip in this week's cartoon.</p>
+<h1>webdevelopment #softwareengineering #interviews</h1>
+</blockquote>
+<hr />
+<h2>Weekend Threads rituals (in addition to the episode posts)</h2>
+<ul>
+<li><strong>SAT evening:</strong> "What broke this week?" Community ritual. Reply to everyone.</li>
+<li><strong>SUN evening:</strong> a "this or that" poll ("Monorepo or polyrepo?") plus a teaser frame of Monday's card.</li>
+</ul></div></section>
+<section id="research" class="band"><div class="wrap doc"><h2>Research report</h2><p>Prepared 2026-12-06 · Platforms in scope: <strong>Instagram (primary), Threads, LinkedIn</strong>.</p>
+<p><strong>Evidence rules used.</strong> Every metric below was read from a platform page or a published study by the Nimble Web Search Agent (2 runs, 62 + 121 sources). I did not re-verify each number independently, so treat them as <em>reported</em>. Where a field wasn't visible (Reel duration, first frame, exact LinkedIn dates, Threads views), it is marked <strong>Unknown</strong>. <strong>Observation</strong> and <strong>interpretation</strong> are labelled separately. Reddit, Hacker News and GitHub were used only to find topics, never as performance evidence.</p>
+<hr />
+<h2>1. What the market looks like (observations)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Observation</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O1</td>
+<td>Explainer accounts that use a <strong>named, numbered series</strong> reach far beyond their follower count. @tech.explain1 "Retro Engineering Ep 1/2": 734K and 844K plays, against 734K followers.</td>
+<td>IG profile snapshot</td>
+</tr>
+<tr>
+<td>O2</td>
+<td><strong>Question hooks about everyday objects</strong> are the default for top tech explainers: "Can you put an AI model on a PS4?" 329K; "Can you hack an HDMI cable?" 502K.</td>
+<td>@tech.explain1</td>
+</tr>
+<tr>
+<td>O3</td>
+<td><strong>Comment-to-DM gates</strong> ("Comment 'X' and I'll DM you…") are used in nearly every niche and pump comments: @symonebeez got 11,028 comments on 200K plays. But they don't create reach by themselves: @devops__community got 6,188 plays on 106K followers.</td>
+<td>IG snapshots</td>
+</tr>
+<tr>
+<td>O4</td>
+<td><strong>Send-to-a-friend</strong> hooks are appearing in the India tech niche: @geeksecurity_ "Share with your streak paglu friend" got 81.8K plays and 4,915 likes on 22.9K followers.</td>
+<td>IG snapshot</td>
+</tr>
+<tr>
+<td>O5</td>
+<td><strong>Niche in-jokes</strong> outperform account size: @helpmeexitvi "pretty niche content please relate" (Kubernetes) got 110K plays on 37.6K followers.</td>
+<td>IG snapshot</td>
+</tr>
+<tr>
+<td>O6</td>
+<td><strong>Quick, concrete tool tips</strong> reach well past their audience: @ikramrana.ai VS Code port forwarding got 163K plays on 35K followers.</td>
+<td>IG snapshot</td>
+</tr>
+<tr>
+<td>O7</td>
+<td><strong>Character-driven cartoon tech accounts:</strong> none were found in either research run on Instagram, Threads or LinkedIn. The closest are animated or motion-graphics explainers (@futurewithfawzi 126K, @tech_wizzdom 532K, @coder.journey "teach programming using illustration" 34K) and stickman DevOps explainers.</td>
+<td>Both runs</td>
+</tr>
+<tr>
+<td>O8</td>
+<td>Threads tech accounts that work are <strong>conversational</strong>: @thepracticaldev posts near-daily "Tech Threads, what's…?" questions plus a weekly "What was your win?" ritual. @nixcraft's satirical take (115 likes) beat its straight news post (76 likes).</td>
+<td>Threads profiles</td>
+</tr>
+<tr>
+<td>O9</td>
+<td>LinkedIn high-engagement developer posts in the sample are <strong>text with a diagram</strong>. Alex Xu's "Most people are still mixing them up" (MCP/RAG/agents) got 8,703 likes. No native-video examples surfaced. LinkedIn shows no view counts.</td>
+<td>MagicPost study, LinkedIn topic page</td>
+</tr>
+<tr>
+<td>O10</td>
+<td>Late-2026 developer conversation is dominated by <strong>AI agents and coding assistants</strong> (GitHub trending, Hacker News: AI 49/163 front-page stories in Nov 2026). Career and layoff anxiety is the rising theme.</td>
+<td>Topic discovery only</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Interpretation.</strong> The market has plenty of talking heads, list Reels and comment-gate funnels, but no recurring cartoon cast. Our defensible gap is <strong>characters and places people recognise before they read the account name</strong>, built on the same mechanics that are already proven: named series, question/challenge hooks, niche in-jokes, send prompts. We should <em>not</em> copy the comment-gate pattern. It inflates comments, Mosseri says comments aren't a top signal, and it reads as a funnel, which conflicts with "not an agency advert".</p>
+<hr />
+<h2>2. Hook analysis by category</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>What we observed working (hook line, plays)</th>
+<th>Pattern</th>
+<th>Our adaptation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coding tips</td>
+<td>"How cool is this? Let me know if you used to make border gradients the old way" (35.8K, @aniakubow)</td>
+<td>Result first + nostalgia question</td>
+<td>Show the broken result at frame 1, fix it on screen</td>
+</tr>
+<tr>
+<td>Interview prep</td>
+<td>"10 DSA + System Design Questions You MUST Prepare…" (281 comments, @jaiaroracodes); "Can you explain all 8 of these terms without googling?" (@techwithprateek)</td>
+<td>Counted list / self-test challenge</td>
+<td><strong>Challenge</strong> hook: "True or false. Three seconds." (EP01)</td>
+</tr>
+<tr>
+<td>UI/UX</td>
+<td>"Stop adding pagination dots to your carousels" (288K, @zanderwhitehurst)</td>
+<td>Stop-doing contrarian</td>
+<td>Client quote + before/after (EP02)</td>
+</tr>
+<tr>
+<td>Cybersecurity</td>
+<td>"Your car is collecting an alarming amount of information about you" (194K); "Protect your personal photos part 2" (299K, @cybersecuritygirl)</td>
+<td>Second-person warning / series part</td>
+<td>Warning with a concrete, true stake; ends on prevention (EP03)</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>"If you can understand a parrot, you can understand AI" (@nextbysophie); "The AI engineering roadmap I'd give you…" (140K, @jam.with.ai)</td>
+<td>Analogy / authority roadmap</td>
+<td>Absurd visual error + analogy (EP04)</td>
+</tr>
+<tr>
+<td>Internet / how it works</td>
+<td>"Why did we need 3 color cables? Welcome to Retro Engineering, Ep 2" (844K)</td>
+<td>Question + named series</td>
+<td>The Wire episodes, numbered</td>
+</tr>
+<tr>
+<td>System design</td>
+<td>"If I had to learn system design from scratch, here's where I'd start" (99K, @arjay_the_dev)</td>
+<td>If-I-had-to</td>
+<td>Nani "if you only learn one index…"</td>
+</tr>
+<tr>
+<td>Business / SaaS</td>
+<td>"Claude is eating the world!" (282K, @ishansharma7390)</td>
+<td>Bold news statement</td>
+<td>Uncle Raj reacts to the real trend, then gets corrected</td>
+</tr>
+<tr>
+<td>Careers</td>
+<td>"Your best work is under NDA, so your portfolio leads with the side project…" (11.6K, @ux.aneta)</td>
+<td>Specific pain</td>
+<td>Ryan career dilemmas</td>
+</tr>
+<tr>
+<td>DevOps</td>
+<td>"Most DevOps engineers rely entirely on managed services like EKS. But what happens…" (8.9K)</td>
+<td>Contrarian what-if</td>
+<td>"Friday Deploy" disasters</td>
+</tr>
+<tr>
+<td>Dev humour</td>
+<td>"This is pretty niche content please relate" (110K); "A frase mais cara da TI" (59K)</td>
+<td>Niche in-joke / curiosity</td>
+<td>"It worked on my machine" (EP05)</td>
+</tr>
+<tr>
+<td>Dev tools</td>
+<td>"Share a local dev server from VS Code as a live public link in seconds" (163K)</td>
+<td>Concrete quick win</td>
+<td>One-trick episodes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pattern library (what we'll rotate; never the same formula twice in a row):</strong>
+1. <strong>Challenge:</strong> "True or false. Three seconds." / "Spot the mistake."
+2. <strong>Relatable quote:</strong> a line the viewer has literally heard ("Make ALL the buttons pop", "It worked on my machine").
+3. <strong>Warning with a concrete stake:</strong> a specific scene + a true consequence. No vague fear.
+4. <strong>Unexpected visual:</strong> an error or disaster readable with the sound off at frame 1.
+5. <strong>Question about an everyday thing:</strong> "Why does…?" / "What happens when…?"
+6. <strong>Analogy:</strong> "If you understand a librarian, you understand indexes."
+7. <strong>Myth vs reality:</strong> "Myth: AI looks things up. Reality: it predicts."
+8. <strong>Niche in-joke:</strong> rewards insiders, gets sent to teammates.
+9. <strong>Named series stamp:</strong> gives viewers a reason to follow (added after 3 s, never in the hook).</p>
+<p>Muted-viewing rule (CreatorsJet 2026 taxonomy): every hook has three layers that work without sound (opening frame, ≤6-word on-screen text, first spoken line). Overused openers to avoid: "Watch till the end", "Stop scrolling", "Did you know?" (Insense).</p>
+<p>Full creator list with links and metrics: <code>research/industry-intelligence.csv</code> (46 entries).</p>
+<hr />
+<h2>3. Platform playbooks</h2>
+<h3>Instagram (primary growth)</h3>
+<ul>
+<li><strong>Signals (Mosseri, 2025–26):</strong> watch time, likes per reach, sends per reach. Sends matter more for reaching non-followers. Comments are "not the most important part of value by a long shot" (Oct 2026). Originality is rewarded: 75% of US recommendations come from original posts. Watermarked re-uploads get less distribution. <strong>Skip rate</strong> (views skipped in the first 3 s) is now in Insights.</li>
+<li><strong>What we do:</strong> 30 s Reels with no watermark. Frame 1 is mid-disaster. A takeaway sticky note at ~22 s is the save frame. Loop endings. A send CTA on episodes that suit it. 3–5 hashtags, for search only.</li>
+<li><strong>Trial Reels:</strong> testing several is fine, but Mosseri warns against re-posting the <em>same</em> Reel as a trial repeatedly. We'll test hook variants (different first 3 s), at most 1–2 per week. Compare skip rate, then watch time, then sends.</li>
+</ul>
+<h3>Threads (community)</h3>
+<ul>
+<li><strong>Data:</strong> the Tech/AI/Dev niche has the highest median ER of the listed niches at 5.24% (SociaVault, 18K accounts). Question posts +62% vs baseline, hot takes +55%, link posts −37%, promotional −54%. Replia (12K posts) puts open-ended questions at an 8.4% median, says replies in the first 30–90 min are the strongest signal, the ideal length is 100–250 characters, and engagement bait gets 62% less reach. Studies disagree on the denominator, so we'll treat all of this as direction only.</li>
+<li><strong>What we do:</strong> a native question or hot take every weekday tied to the episode, with the video in a self-reply. Reply to everyone fast. A weekend ritual if daily posting is approved.</li>
+<li><strong>Gap:</strong> no India-specific Threads timing study exists.</li>
+</ul>
+<h3>LinkedIn (professional authority)</h3>
+<ul>
+<li><strong>Data:</strong> document carousels rank #1 for engagement in every study reviewed (Socialinsider 7.0% ER). Native video ranks #2, with 30–90 s and captions best (most people watch muted). Studies disagree on video's trend (+36% vs −36% YoY). External links in the body cut reach 40–70%. Hashtags have no measurable benefit. Engagement bait and pods were penalised by the March 2026 "Authenticity Update". The first 60 minutes decide whether a post spreads.</li>
+<li><strong>What we do:</strong> native 30 s video plus a 900–1,200-character text post with a professional angle (what this means for engineers or founders). From week 3, a <strong>weekly carousel experiment</strong> (6 frames from the episode as a PDF document).</li>
+</ul>
+<hr />
+<h2>4. Posting times (IST) with sources</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Proposed slot</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instagram Reel</td>
+<td><strong>Mon–Fri 7:00 PM IST</strong>, shifted to <strong>6:00 PM</strong> on IPL match days and moved ±1–2 h around festivals</td>
+<td>FluxNote India: Reels 12–1 PM and 7–9 PM IST weekdays; Klipor India: educational 8:30 PM, Mon–Wed peak, Sunday worst for tech; Buffer 9.6M posts: Wed best day, evenings strongest</td>
+</tr>
+<tr>
+<td>LinkedIn</td>
+<td><strong>Mon–Fri 8:15 AM IST</strong></td>
+<td>MagicPost India (220,220 posts, IST): best hour 8 AM; Mon 9 AM and Wed 8 AM top slots</td>
+</tr>
+<tr>
+<td>Threads</td>
+<td><strong>Mon–Fri 12:30 PM IST</strong> (episode question); weekend 10:00 AM</td>
+<td>SociaVault/Replia: 8–10 AM and 6–8 PM local, midday for tips/questions. No IST study found</td>
+</tr>
+<tr>
+<td>Weekend Reels</td>
+<td><strong>Sat 2:30 PM, Sun 12:30 PM IST</strong></td>
+<td>Klipor India: cartoon/comedy peaks Sat–Sun 2–3 PM, Saturday is best for cartoon/comedy, Sunday is the weakest day for tech. That's why Saturday carries humour and Sunday a story-led explainer</td>
+</tr>
+<tr>
+<td>Weekend LinkedIn</td>
+<td><strong>Sat/Sun 12:00 PM IST</strong></td>
+<td>MagicPost India: best weekend slot is Sunday noon (score 79/100). LinkedIn weekends are weaker, so we treat them as an experiment</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are starting points. Mosseri says scheduling doesn't hurt reach, and guides warn generic "best times" go stale. From week 3 we replace them with our own Insights active hours.</p>
+<hr />
+<h2>5. Week 01 experiments</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Ep</th>
+<th>Variable tested</th>
+<th>Metric to read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EP01</td>
+<td>Challenge hook + "answer before the buzzer"</td>
+<td>Comments per reach, rewatch rate</td>
+</tr>
+<tr>
+<td>EP02</td>
+<td>Trial Reel A/B: client-quote hook vs "Spot the mistake"</td>
+<td>Skip rate, then watch time</td>
+</tr>
+<tr>
+<td>EP03</td>
+<td>Explicit <strong>send</strong> CTA</td>
+<td>Sends per reach vs week average</td>
+</tr>
+<tr>
+<td>EP04</td>
+<td>Unexpected-visual hook (error at frame 1)</td>
+<td>Skip rate</td>
+</tr>
+<tr>
+<td>EP05</td>
+<td>No CTA, loop ending</td>
+<td>Average watch time &gt; 100% (replays)</td>
+</tr>
+<tr>
+<td>EP06</td>
+<td>Weekend humour slot (Sat 2:30 PM)</td>
+<td>Reach and sends vs the weekday average</td>
+</tr>
+<tr>
+<td>EP07</td>
+<td>Sunday story-led explainer</td>
+<td>Saves per reach; whether Sunday is worth a full episode</td>
+</tr>
+</tbody>
+</table></div>
+<p>Weekly report: one file per platform (<code>our-performance-*.csv</code>), never combined.</p>
+<hr />
+<h2>6. Limitations (stated plainly)</h2>
+<ol>
+<li><strong>No Instagram analytics access by script.</strong> Treg isn't connected, so the outliers and insta-audit skills couldn't run. Competitor numbers come from page snapshots taken by the research agent.</li>
+<li>Reel <strong>durations and first frames were not visible</strong> for most posts. The hook analysis is based on caption/hook text, not frame analysis.</li>
+<li><strong>Topic scores are editorial judgement.</strong> Nothing measured our own audience's demand yet.</li>
+<li><strong>Threads and LinkedIn studies are vendor-published</strong> and partly contradict each other. They're cited as direction, not fact.</li>
+<li>Several large accounts were found only through ranking aggregators (Feedspot), without post data. They're excluded from the pattern analysis.</li>
+</ol></div></section>
+<section id="creators" class="band"><div class="wrap"><h2>Industry Intelligence database: 46 entries</h2>
+<p class="note">Instagram, Threads and LinkedIn only. All figures are page snapshots reported by the research agent on 2026-12-06 and have not been re-checked one by one. Unknown means the platform did not show the value. Our own performance lives in three separate files, one per platform.</p>
+<div class="scroll"><table><tr><th>Creator</th><th>Platform</th><th>Category</th><th>Hook</th><th>Type</th><th>Plays</th><th>Likes</th><th>Comments</th><th>Followers</th><th>Plays/foll.</th><th>Date</th><th>Post</th></tr><tr><td>@tech.explain1</td><td>Instagram</td><td>tech explained</td><td>Why did we need 3 color cables? Welcome to Retro Engineering, Episode 2.</td><td>question + named series</td><td class=n>843842</td><td class=n>48042</td><td class=n>137</td><td class=n>733798</td><td class=n>1.15</td><td>2026-12-01</td><td><a href="https://www.instagram.com/p/DgamiQIJkLu">open</a></td></tr><tr><td>@tech.explain1</td><td>Instagram</td><td>tech explained</td><td>Did the first TV remote have no batteries? Welcome to Retro Engineering, Episode 1.</td><td>question + named series</td><td class=n>734434</td><td class=n>42201</td><td class=n>390</td><td class=n>733798</td><td class=n>1.00</td><td>2026-11-18</td><td><a href="https://www.instagram.com/p/Df5KJlmJH1A">open</a></td></tr><tr><td>@tech.explain1</td><td>Instagram</td><td>AI</td><td>Can you put an AI model on a PS4?</td><td>question</td><td class=n>328632</td><td class=n>11124</td><td class=n>83</td><td class=n>733798</td><td class=n>0.45</td><td>2026-12-04</td><td><a href="https://www.instagram.com/p/DgiQiRFg6cu">open</a></td></tr><tr><td>@zanderwhitehurst</td><td>Instagram</td><td>UI/UX</td><td>Comment UI for my form spacing system</td><td>comment-to-DM lead magnet</td><td class=n>610129</td><td class=n>18961</td><td class=n>546</td><td class=n>749424</td><td class=n>0.81</td><td>2026-10-29</td><td><a href="https://www.instagram.com/p/DfFFnkBOllG">open</a></td></tr><tr><td>@zanderwhitehurst</td><td>Instagram</td><td>UI/UX</td><td>Stop adding pagination dots to your carousels</td><td>contrarian / stop-doing</td><td class=n>288261</td><td class=n>4821</td><td class=n>40</td><td class=n>749424</td><td class=n>0.38</td><td>2026-10-26</td><td><a href="https://www.instagram.com/p/De9hNO7O0pI">open</a></td></tr><tr><td>@marina_uiux</td><td>Instagram</td><td>UI/UX</td><td>Creative idea for your next web design project</td><td>quick win</td><td class=n>91853</td><td class=n>1958</td><td class=n>33</td><td class=n>251329</td><td class=n>0.37</td><td>2026-11-27</td><td><a href="https://www.instagram.com/p/DgQMPk_IN0g">open</a></td></tr><tr><td>@ux.aneta</td><td>Instagram</td><td>careers/design</td><td>Your best work is under NDA, so your portfolio leads with the side project you built in a weekend.</td><td>relatable pain</td><td class=n>11619</td><td class=n>286</td><td class=n>24</td><td class=n>97235</td><td class=n>0.12</td><td>2026-11-26</td><td><a href="https://www.instagram.com/p/DgNLr1HoqR5">open</a></td></tr><tr><td>@cybersecuritygirl</td><td>Instagram</td><td>cybersecurity</td><td>Protect your personal photos part 2.</td><td>series part / protective</td><td class=n>298656</td><td class=n>9950</td><td class=n>68</td><td class=n>2215212</td><td class=n>0.13</td><td>2026-11-28</td><td><a href="https://www.instagram.com/p/DgSkp5Qh3VE">open</a></td></tr><tr><td>@cybersecuritygirl</td><td>Instagram</td><td>cybersecurity</td><td>Your car is collecting an alarming amount of information about you.</td><td>fear/warning</td><td class=n>193729</td><td class=n>1426</td><td class=n>98</td><td class=n>2215212</td><td class=n>0.09</td><td>2026-12-02</td><td><a href="https://www.instagram.com/p/Dgbk_9zBym-">open</a></td></tr><tr><td>@cybersecuritygirl</td><td>Instagram</td><td>cybersecurity</td><td>The NSA just issued an urgent warning about the future state of encryption.</td><td>news-jack / authority warning</td><td class=n>124260</td><td class=n>3170</td><td class=n>51</td><td class=n>2215212</td><td class=n>0.06</td><td>2026-12-04</td><td><a href="https://www.instagram.com/p/DghIHdphMX9">open</a></td></tr><tr><td>@vairamuthu_ocnettu</td><td>Instagram</td><td>cybersecurity</td><td>Gta 6 !</td><td>pop-culture news-jack</td><td class=n>539063</td><td class=n>38670</td><td class=n>82</td><td class=n>153167</td><td class=n>3.52</td><td>2026-12-03</td><td><a href="https://www.instagram.com/p/DgfqFPJPC5i">open</a></td></tr><tr><td>@geeksecurity_</td><td>Instagram</td><td>cybersecurity</td><td>Send this to the friend who pastes their whole code file into ChatGPT when it breaks</td><td>send-to-a-friend</td><td class=n>16879</td><td class=n>37</td><td class=n>Unknown</td><td class=n>22902</td><td class=n>0.74</td><td>2026-12-01</td><td><a href="https://www.instagram.com/p/DgaJD8wSC8A">open</a></td></tr><tr><td>@geeksecurity_</td><td>Instagram</td><td>dev humour</td><td>Share with your streak paglu friend</td><td>send-to-a-friend (Hinglish)</td><td class=n>81810</td><td class=n>4915</td><td class=n>214</td><td class=n>22902</td><td class=n>3.57</td><td>2026-12-03</td><td><a href="https://www.instagram.com/p/Dgel86xzALM">open</a></td></tr><tr><td>@jam.with.ai</td><td>Instagram</td><td>AI</td><td>The AI engineering roadmap I&#x27;d give you as an AI Engineering Manager: 10 videos, in this order</td><td>roadmap / authority</td><td class=n>140477</td><td class=n>1567</td><td class=n>1014</td><td class=n>435304</td><td class=n>0.32</td><td>2026-12-04</td><td><a href="https://www.instagram.com/p/DgiJEnYMYmt">open</a></td></tr><tr><td>@jam.with.ai</td><td>Instagram</td><td>AI</td><td>I asked Claude to run through my open source projects and collect every topic they use. It came to 244 concepts</td><td>story + number</td><td class=n>162330</td><td class=n>3179</td><td class=n>3701</td><td class=n>435304</td><td class=n>0.37</td><td>2026-12-01</td><td><a href="https://www.instagram.com/p/Dgaa2m5gCBN">open</a></td></tr><tr><td>@nextbysophie</td><td>Instagram</td><td>AI</td><td>If you can understand a parrot, you can understand AI</td><td>analogy</td><td class=n>7520</td><td class=n>162</td><td class=n>Unknown</td><td class=n>29201</td><td class=n>0.26</td><td>2026-12-01</td><td><a href="https://www.instagram.com/p/DgYqlpAxkG_">open</a></td></tr><tr><td>@arjay_the_dev</td><td>Instagram</td><td>system design</td><td>If I had to learn system design from scratch, here&#x27;s where I&#x27;d start.</td><td>if-I-had-to roadmap</td><td class=n>99297</td><td class=n>2151</td><td class=n>215</td><td class=n>273301</td><td class=n>0.36</td><td>2026-11-30</td><td><a href="https://www.instagram.com/p/DgX1iSRpcu6">open</a></td></tr><tr><td>@arjay_the_dev</td><td>Instagram</td><td>security/crypto</td><td>What is RSA-2048, and why are developers being told to move to post-quantum cryptography now?</td><td>question + news</td><td class=n>130872</td><td class=n>2888</td><td class=n>51</td><td class=n>273301</td><td class=n>0.48</td><td>2026-12-04</td><td><a href="https://www.instagram.com/p/DgiawghCiOq">open</a></td></tr><tr><td>@datawithsai</td><td>Instagram</td><td>AI/ML</td><td>Let&#x27;s learn machine learning algorithms using a casino. This is Episode 2 of my Vegas series.</td><td>named analogy series</td><td class=n>7527</td><td class=n>94</td><td class=n>3</td><td class=n>62725</td><td class=n>0.12</td><td>2026-12-02</td><td><a href="https://www.instagram.com/p/DgbkX2ANfnR">open</a></td></tr><tr><td>@ishansharma7390</td><td>Instagram</td><td>AI/business</td><td>Claude is eating the world!</td><td>bold statement / news</td><td class=n>282327</td><td class=n>6059</td><td class=n>80</td><td class=n>1262470</td><td class=n>0.22</td><td>2026-11-25</td><td><a href="https://www.instagram.com/p/DgKPlSZoF8L">open</a></td></tr><tr><td>@helpmeexitvi</td><td>Instagram</td><td>dev humour</td><td>This is pretty niche content please relate</td><td>niche relatable</td><td class=n>109991</td><td class=n>4197</td><td class=n>50</td><td class=n>37626</td><td class=n>2.92</td><td>2026-12-04</td><td><a href="https://www.instagram.com/p/DgiudMHADWG">open</a></td></tr><tr><td>@helpmeexitvi</td><td>Instagram</td><td>careers</td><td>I really feel for the 200k-250k tech workers estimated to have been laid off in 2026.</td><td>empathy + number</td><td class=n>83801</td><td class=n>2535</td><td class=n>118</td><td class=n>37626</td><td class=n>2.23</td><td>2026-11-21</td><td><a href="https://www.instagram.com/p/Df_B0zJgWob">open</a></td></tr><tr><td>@stackovermemes</td><td>Instagram</td><td>dev humour</td><td>Follow @stackovermemes for more</td><td>meme</td><td class=n>36288</td><td class=n>1866</td><td class=n>44</td><td class=n>98458</td><td class=n>0.37</td><td>2026-11-04</td><td><a href="https://www.instagram.com/p/DfUnljHpPB6">open</a></td></tr><tr><td>@omatutoprogramador</td><td>Instagram</td><td>dev humour</td><td>A frase mais cara da TI (The most expensive phrase in IT)</td><td>curiosity</td><td class=n>59446</td><td class=n>3278</td><td class=n>147</td><td class=n>137053</td><td class=n>0.43</td><td>2026-12-01</td><td><a href="https://www.instagram.com/p/DgacLBmpDCO">open</a></td></tr><tr><td>@symonebeez</td><td>Instagram</td><td>careers</td><td>Comment &#x27;APPRENTICE&#x27; I&#x27;ll send the links to these job opportunities</td><td>comment-to-DM lead magnet</td><td class=n>200552</td><td class=n>8309</td><td class=n>11028</td><td class=n>471808</td><td class=n>0.43</td><td>2026-11-23</td><td><a href="https://www.instagram.com/p/DgGYoxIATcW">open</a></td></tr><tr><td>@itsmorgansanner</td><td>Instagram</td><td>careers</td><td>The 40 hour work week is a scam.</td><td>contrarian</td><td class=n>4493</td><td class=n>160</td><td class=n>2</td><td class=n>294291</td><td class=n>0.02</td><td>2026-12-04</td><td><a href="https://www.instagram.com/p/DgiMc9zq7Iq">open</a></td></tr><tr><td>@devops__community</td><td>Instagram</td><td>DevOps</td><td>COMMENT &#x27;DEVOPS&#x27; TO START YOUR CAREER SWITCH!</td><td>comment-to-DM</td><td class=n>6188</td><td class=n>40</td><td class=n>30</td><td class=n>106541</td><td class=n>0.06</td><td>2026-12-03</td><td><a href="https://www.instagram.com/p/DgfEo_yytIH">open</a></td></tr><tr><td>@techworld_with_nana</td><td>Instagram</td><td>DevOps</td><td>Most DevOps engineers rely entirely on managed services like EKS. But what happens when compliance requires se…</td><td>contrarian / what-if</td><td class=n>8875</td><td class=n>178</td><td class=n>14</td><td class=n>53513</td><td class=n>0.17</td><td>2026-10-26</td><td><a href="https://www.instagram.com/p/De9m_wij3ob">open</a></td></tr><tr><td>@ikramrana.ai</td><td>Instagram</td><td>dev tools</td><td>Share a local development server from VS Code as a live public link in seconds using port forwarding.</td><td>quick win / tool tip</td><td class=n>163315</td><td class=n>3350</td><td class=n>483</td><td class=n>35165</td><td class=n>4.64</td><td>2026-11-29</td><td><a href="https://www.instagram.com/p/DgUGuObBIZz">open</a></td></tr><tr><td>@aniakubow</td><td>Instagram</td><td>programming</td><td>How cool is this? Let me know if you used to make border gradients the old way.</td><td>show result + question</td><td class=n>35766</td><td class=n>1056</td><td class=n>18</td><td class=n>129923</td><td class=n>0.28</td><td>2026-11-30</td><td><a href="https://www.instagram.com/p/DgXwgN6RJa6">open</a></td></tr><tr><td>@hustleuphoney</td><td>Instagram</td><td>data/interview</td><td>50+ Data Engineering project ideas!</td><td>counted list</td><td class=n>49571</td><td class=n>673</td><td class=n>1174</td><td class=n>49068</td><td class=n>1.01</td><td>2026-11-28</td><td><a href="https://www.instagram.com/p/DgS8smiyQ56">open</a></td></tr><tr><td>@futurewithfawzi</td><td>Instagram</td><td>AI/security</td><td>No the world isn&#x27;t ending</td><td>myth-busting / calm-down</td><td class=n>95102</td><td class=n>1690</td><td class=n>80</td><td class=n>126084</td><td class=n>0.75</td><td>2026-12-04</td><td><a href="https://www.instagram.com/p/Dgi55r5oe4r">open</a></td></tr><tr><td>@speedify</td><td>Instagram</td><td>tech explained</td><td>Linux is bigger than the 17M-line Riemann Hypothesis proof.</td><td>surprising comparison</td><td class=n>61021</td><td class=n>1414</td><td class=n>37</td><td class=n>109632</td><td class=n>0.56</td><td>2026-11-27</td><td><a href="https://www.instagram.com/p/DgQhd2aB23D">open</a></td></tr><tr><td>@lewismenelaws</td><td>Instagram</td><td>AI</td><td>AI model iceberg</td><td>iceberg list</td><td class=n>528032</td><td class=n>24649</td><td class=n>99</td><td class=n>184570</td><td class=n>2.86</td><td>2026-10-23</td><td>Unknown</td></tr><tr><td>@alenn.design</td><td>Instagram</td><td>UI/UX</td><td>Burger shop wireframe-to-UI</td><td>transformation</td><td class=n>2300000</td><td class=n>Unknown</td><td class=n>Unknown</td><td class=n>Unknown</td><td class=n>Unknown</td><td>Unknown</td><td>Unknown</td></tr><tr><td>@nixcraft</td><td>Threads</td><td>security humour</td><td>CEO of a major CDN and reverse proxy: &#x27;I was recently briefed on an AI driven cryptographic breakthrough…&#x27; — Fear-as-a-Service</td><td>satirical hot take</td><td class=n>Unknown</td><td class=n>115</td><td class=n>1</td><td class=n>27100</td><td class=n>Unknown</td><td>2026-12-04 (shown &#x27;2d&#x27;)</td><td><a href="https://www.threads.com/@nixcraft/post/Dgg94XziXCH">open</a></td></tr><tr><td>@nixcraft</td><td>Threads</td><td>DevOps/security</td><td>OpenSSH added support for composite ML-DSA 87 / ECDSA p384…</td><td>news</td><td class=n>Unknown</td><td class=n>76</td><td class=n>6</td><td class=n>27100</td><td class=n>Unknown</td><td>2026-12-06 (shown &#x27;5h&#x27;)</td><td><a href="https://www.threads.com/@nixcraft/post/DgmyhDWiDp9">open</a></td></tr><tr><td>@nixcraft</td><td>Threads</td><td>security humour</td><td>There is always one user who successfully reports the phishing simulation… only to report the &#x27;Congratulations, you passed&#x27; email as well.</td><td>relatable joke</td><td class=n>Unknown</td><td class=n>24</td><td class=n>2</td><td class=n>27100</td><td class=n>Unknown</td><td>2026-12-05 (shown &#x27;1d&#x27;)</td><td><a href="https://www.threads.com/@nixcraft/post/DgjUWN5iDf4">open</a></td></tr><tr><td>@thepracticaldev</td><td>Threads</td><td>community</td><td>Tech Threads, what&#x27;s a side project you built just for yourself that ended up being more useful than you expected?</td><td>open question + topic tag</td><td class=n>Unknown</td><td class=n>1</td><td class=n>5</td><td class=n>10500</td><td class=n>Unknown</td><td>2026-12-04 (shown &#x27;2d&#x27;)</td><td><a href="https://www.threads.com/@thepracticaldev/post/DgiDJ8jILvF">open</a></td></tr><tr><td>@thepracticaldev</td><td>Threads</td><td>AI</td><td>AI Threads, what&#x27;s the first thing you check when reviewing code an AI wrote?</td><td>open question + topic tag</td><td class=n>Unknown</td><td class=n>Unknown</td><td class=n>Unknown</td><td class=n>10500</td><td class=n>Unknown</td><td>2026-12-03 (shown &#x27;3d&#x27;)</td><td><a href="https://www.threads.com/@thepracticaldev/post/DgfVGTGG4u2">open</a></td></tr><tr><td>@thepracticaldev</td><td>Threads</td><td>community</td><td>Happy Friday! What was your win this week?!</td><td>weekly ritual</td><td class=n>Unknown</td><td class=n>Unknown</td><td class=n>Unknown</td><td class=n>10500</td><td class=n>Unknown</td><td>2026-12-05 (shown &#x27;1d&#x27;)</td><td><a href="https://www.threads.com/@thepracticaldev/post/Dgio2-Qj-xX">open</a></td></tr><tr><td>@mosseri</td><td>Threads</td><td>platform</td><td>No, Instagram doesn&#x27;t listen through your microphone to show you ads.</td><td>myth-busting one-liner</td><td class=n>Unknown</td><td class=n>2800</td><td class=n>989</td><td class=n>1000000</td><td class=n>Unknown</td><td>2026-11-24</td><td><a href="https://www.threads.com/@mosseri/post/DgIeirwgEn-">open</a></td></tr><tr><td>Alex Xu (ByteByteGo)</td><td>LinkedIn</td><td>AI/system design</td><td>Everyone is talking about MCP, RAG, and AI Agents. Most people are still mixing them up.</td><td>contrarian clarifier</td><td class=n>Unknown</td><td class=n>8703</td><td class=n>Unknown</td><td class=n>1000000</td><td class=n>Unknown</td><td>Unknown</td><td><a href="https://www.linkedin.com/embed/feed/update/urn:li:activity:7427754721752588288">open</a></td></tr><tr><td>Charlie Hills</td><td>LinkedIn</td><td>AI</td><td>Anthropic won&#x27;t send you this list (links below).</td><td>resource list</td><td class=n>Unknown</td><td class=n>2695</td><td class=n>384</td><td class=n>261000</td><td class=n>Unknown</td><td>Unknown</td><td>Unknown</td></tr><tr><td>Addy Osmani</td><td>LinkedIn</td><td>AI/engineering</td><td>A free ~64 page guide to engineering reliable AI agents!</td><td>free resource</td><td class=n>Unknown</td><td class=n>1784 reactions</td><td class=n>Unknown</td><td class=n>317938</td><td class=n>Unknown</td><td>Unknown</td><td><a href="https://www.linkedin.com/posts/addyosmani_the-new-software-development-lifecycle-with-activity-7472535945221783552-jk84">open</a></td></tr><tr><td>Henry Shi</td><td>LinkedIn</td><td>AI/dev tools</td><td>I tried EVERY major AI Coding tool so you don&#x27;t have to.</td><td>I-tried-so-you-don&#x27;t</td><td class=n>Unknown</td><td class=n>3115 reactions</td><td class=n>330</td><td class=n>81698</td><td class=n>Unknown</td><td>~1y before 2026-12 (relative label)</td><td>Unknown</td></tr></table></div></div></section>
+<section id="topics" class="band"><div class="wrap doc"><h2>30 ranked topics</h2><p>Scoring: Demand 25 · Shareability 20 · Educational 15 · Animation potential 15 · Audience relevance 15 · Competition opportunity 10.</p>
+<p><strong>How to read these scores honestly:</strong> with no Instagram analytics access (Treg not connected) and no account history, <em>Demand</em> is judged from qualitative evidence only: recurring interview questions in public prep material, late-2026 developer trend roundups (Hacker News, GitHub trending summaries), and how often the topic appears in the creator examples in the research report. <em>Competition opportunity</em> = how rarely the topic is told as character comedy (we found no cartoon-style tech account in our research sample doing these). These are editorial judgements, not measured metrics, and get replaced by our own data from week 3.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Topic</th>
+<th>Day / pillar</th>
+<th>Label</th>
+<th>Dem</th>
+<th>Shr</th>
+<th>Edu</th>
+<th>Ani</th>
+<th>Rel</th>
+<th>Comp</th>
+<th><strong>Total</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>"It works on my machine" → containers</td>
+<td>FRI humour × DevOps</td>
+<td>Evergreen</td>
+<td>23</td>
+<td>19</td>
+<td>12</td>
+<td>15</td>
+<td>14</td>
+<td>8</td>
+<td><strong>91</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.1 + 0.2 === 0.3 ?</td>
+<td>MON interview</td>
+<td>Evergreen</td>
+<td>22</td>
+<td>17</td>
+<td>14</td>
+<td>13</td>
+<td>14</td>
+<td>7</td>
+<td><strong>87</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Password hashing: "If a site emails your password…"</td>
+<td>WED security</td>
+<td>Evergreen</td>
+<td>20</td>
+<td>19</td>
+<td>14</td>
+<td>13</td>
+<td>13</td>
+<td>8</td>
+<td><strong>87</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>AI hallucinated a function (grounding/RAG)</td>
+<td>THU AI</td>
+<td>Trending</td>
+<td>22</td>
+<td>17</td>
+<td>13</td>
+<td>14</td>
+<td>13</td>
+<td>7</td>
+<td><strong>86</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>"Make ALL the buttons pop" (visual hierarchy)</td>
+<td>TUE design</td>
+<td>Evergreen</td>
+<td>18</td>
+<td>18</td>
+<td>13</td>
+<td>14</td>
+<td>13</td>
+<td>9</td>
+<td><strong>85</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>What happens when you type a URL (DNS → TLS → HTTP)</td>
+<td>MON interview / WED</td>
+<td>Evergreen</td>
+<td>23</td>
+<td>14</td>
+<td>15</td>
+<td>14</td>
+<td>13</td>
+<td>5</td>
+<td>84</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Database indexing (librarian finds 1 row in 1M)</td>
+<td>WED / TUE</td>
+<td>Evergreen</td>
+<td>19</td>
+<td>15</td>
+<td>15</td>
+<td>15</td>
+<td>12</td>
+<td>8</td>
+<td>84</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Phishing: the fake "your parcel is held" message</td>
+<td>WED security</td>
+<td>Evergreen</td>
+<td>20</td>
+<td>19</td>
+<td>12</td>
+<td>13</td>
+<td>12</td>
+<td>6</td>
+<td>82</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Scope creep: "just one small change"</td>
+<td>FRI / careers</td>
+<td>Evergreen</td>
+<td>19</td>
+<td>19</td>
+<td>10</td>
+<td>14</td>
+<td>13</td>
+<td>7</td>
+<td>82</td>
+</tr>
+<tr>
+<td>10</td>
+<td>AI agents vs chatbots (what an agent actually is)</td>
+<td>THU AI</td>
+<td>Trending</td>
+<td>22</td>
+<td>14</td>
+<td>13</td>
+<td>12</td>
+<td>13</td>
+<td>6</td>
+<td>80</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>var</code> vs <code>let</code> in a loop with setTimeout</td>
+<td>MON interview</td>
+<td>Evergreen</td>
+<td>19</td>
+<td>14</td>
+<td>14</td>
+<td>12</td>
+<td>13</td>
+<td>7</td>
+<td>79</td>
+</tr>
+<tr>
+<td>12</td>
+<td>SQL injection on a fictional login → parameterised queries</td>
+<td>WED security</td>
+<td>Evergreen</td>
+<td>20</td>
+<td>14</td>
+<td>14</td>
+<td>13</td>
+<td>12</td>
+<td>5</td>
+<td>78</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Event loop: why setTimeout(0) runs last</td>
+<td>MON interview</td>
+<td>Evergreen</td>
+<td>19</td>
+<td>13</td>
+<td>15</td>
+<td>14</td>
+<td>12</td>
+<td>5</td>
+<td>78</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Authentication vs authorisation (bouncer vs VIP list)</td>
+<td>WED security</td>
+<td>Evergreen</td>
+<td>18</td>
+<td>14</td>
+<td>14</td>
+<td>14</td>
+<td>12</td>
+<td>6</td>
+<td>78</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Website loads slowly → customers leave (Core Web Vitals)</td>
+<td>THU business</td>
+<td>Evergreen</td>
+<td>17</td>
+<td>16</td>
+<td>12</td>
+<td>13</td>
+<td>13</td>
+<td>7</td>
+<td>78</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Caching (the fridge vs the supermarket)</td>
+<td>WED / interview</td>
+<td>Evergreen</td>
+<td>18</td>
+<td>13</td>
+<td>14</td>
+<td>14</td>
+<td>12</td>
+<td>6</td>
+<td>77</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Load balancer (one waiter vs five)</td>
+<td>WED / interview</td>
+<td>Evergreen</td>
+<td>18</td>
+<td>13</td>
+<td>14</td>
+<td>14</td>
+<td>12</td>
+<td>6</td>
+<td>77</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Git: <code>git reset --hard</code> disaster vs <code>git reflog</code> rescue</td>
+<td>TUE tools</td>
+<td>Evergreen</td>
+<td>17</td>
+<td>16</td>
+<td>13</td>
+<td>13</td>
+<td>12</td>
+<td>6</td>
+<td>77</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Freelance pricing: hourly vs fixed vs value</td>
+<td>THU / careers</td>
+<td>Evergreen</td>
+<td>18</td>
+<td>16</td>
+<td>12</td>
+<td>11</td>
+<td>13</td>
+<td>6</td>
+<td>76</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Prompt injection against an AI support bot (fictional)</td>
+<td>THU AI × security</td>
+<td>Emerging</td>
+<td>17</td>
+<td>15</td>
+<td>13</td>
+<td>13</td>
+<td>12</td>
+<td>6</td>
+<td>76</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Cold outreach: the 3-line email that gets replies</td>
+<td>THU sales</td>
+<td>Evergreen</td>
+<td>17</td>
+<td>16</td>
+<td>12</td>
+<td>11</td>
+<td>13</td>
+<td>6</td>
+<td>75</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Accessibility: colour contrast fails</td>
+<td>TUE design</td>
+<td>Underserved</td>
+<td>14</td>
+<td>14</td>
+<td>14</td>
+<td>13</td>
+<td>12</td>
+<td>8</td>
+<td>75</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Behavioural: "Tell me about a failure" (STAR)</td>
+<td>MON interview</td>
+<td>Evergreen</td>
+<td>18</td>
+<td>15</td>
+<td>13</td>
+<td>10</td>
+<td>13</td>
+<td>6</td>
+<td>75</td>
+</tr>
+<tr>
+<td>24</td>
+<td>JWT is encoded, not encrypted</td>
+<td>WED security</td>
+<td>Underserved</td>
+<td>15</td>
+<td>13</td>
+<td>14</td>
+<td>12</td>
+<td>12</td>
+<td>8</td>
+<td>74</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Chrome DevTools: throttle network to find the real bug</td>
+<td>TUE tools</td>
+<td>Evergreen</td>
+<td>15</td>
+<td>14</td>
+<td>13</td>
+<td>12</td>
+<td>12</td>
+<td>7</td>
+<td>73</td>
+</tr>
+<tr>
+<td>26</td>
+<td>SQL vs NoSQL (filing cabinet vs bag of notes)</td>
+<td>WED / interview</td>
+<td>Evergreen</td>
+<td>18</td>
+<td>12</td>
+<td>13</td>
+<td>13</td>
+<td>11</td>
+<td>5</td>
+<td>72</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Recurring revenue vs one-off projects (agency)</td>
+<td>THU business</td>
+<td>Evergreen</td>
+<td>15</td>
+<td>14</td>
+<td>12</td>
+<td>11</td>
+<td>12</td>
+<td>7</td>
+<td>71</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Kubernetes in 30 s (the restaurant manager)</td>
+<td>WED DevOps</td>
+<td>Evergreen</td>
+<td>17</td>
+<td>11</td>
+<td>13</td>
+<td>13</td>
+<td>11</td>
+<td>5</td>
+<td>70</td>
+</tr>
+<tr>
+<td>29</td>
+<td>CDN: why Netflix starts instantly</td>
+<td>WED how-it-works</td>
+<td>Evergreen</td>
+<td>16</td>
+<td>12</td>
+<td>13</td>
+<td>13</td>
+<td>11</td>
+<td>5</td>
+<td>70</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Lead form with 11 fields → nobody fills it</td>
+<td>THU growth × design</td>
+<td>Underserved</td>
+<td>14</td>
+<td>13</td>
+<td>12</td>
+<td>13</td>
+<td>12</td>
+<td>6</td>
+<td>70</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Selected for week 01:</strong> ranks 1–5 (one per weekday slot, all five pillars of the schedule covered).
+<strong>Banked for weeks 02–04:</strong> 6, 7, 8, 9, 10, 11, 12, 14, 15 (each still fits its day slot).</p></div></section>
+<section id="cast" class="band"><div class="wrap doc"><h2>Show bible</h2><p><strong>Series title (working, swappable):</strong> <em>Ryan Breaks Prod</em>. Every episode Ryan breaks something, and we all learn how it actually works.
+<strong>World:</strong> <em>Byte Lane</em>, a London-flavoured street that lives inside the computer. Every part of tech is a place on the lane and every system is a character.
+<strong>Account:</strong> @ryan.singh.co (Instagram, Threads) · Ryan Singh (LinkedIn)
+<strong>Logline:</strong> Ryan, a British-Indian Londoner developer, survives one 30-second disaster at a time, with help (and a lot of sarcasm) from the server, the database and the robot who actually run the internet.</p>
+<p>Why a street: every topic gets a <em>place</em> (interviews in Room 200, security at The Firewall), so the audience learns the map and recognises the show before it reads the account name.</p>
+<p><strong>Why no famous or trending characters:</strong> existing characters are copyrighted. Using them would break our "never copy" rule, and Instagram cuts recommendations for unoriginal content. So the cast is original but <strong>trend-aware</strong>: episodes riff on real current moments, slang and meme formats (POV, "tell me without telling me"), never on someone else's characters.</p>
+<hr />
+<h2>1. Visual rules (non-negotiable)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Spec</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Line</td>
+<td>Black ink <code>#141018</code>, variable weight: 11–13 px silhouettes, 6–8 px interior, 4–5 px detail (at 1080×1920). Line <strong>boils</strong> on twos: displacement re-seeded every 2 frames, 6 seed loop, scale 4–6. Never perfectly straight; never vector-clean.</td>
+</tr>
+<tr>
+<td>Shapes</td>
+<td>Angular, geometric, readable silhouette. Heads are hexagons, trapezoids, rectangles, never circles. No blobs, no puffy limbs, no rounded-rect mascots.</td>
+</tr>
+<tr>
+<td>Colour</td>
+<td>Flat cel fills. <strong>One</strong> shadow tone per material (no gradients, ever). Backgrounds are painted with a dry-brush displacement, one value darker/cooler than characters.</td>
+</tr>
+<tr>
+<td>Eyes &amp; brows</td>
+<td>Big, expressive, carry 70% of the acting. Brows are filled black polygons that change shape per expression.</td>
+</tr>
+<tr>
+<td>Texture</td>
+<td>Paper grain overlay at 9% on every frame.</td>
+</tr>
+<tr>
+<td>Timing</td>
+<td>24 fps, characters animated on twos (12 drawings/s), fast actions on ones. Anticipation → action → overshoot → settle on every major move. Smears on whip actions. Holds of 6–12 frames on punchlines.</td>
+</tr>
+<tr>
+<td>Camera</td>
+<td>Painted backgrounds as layers; trucks, pans, snap-zooms, dutch angles on panic, low angles for authority. Cuts on action.</td>
+</tr>
+<tr>
+<td>Type</td>
+<td>Burned-in captions: Inter Display Black, white/yellow fill, 22 px black stroke, max 4 words a line, centre safe zone (y 260–1500). In-world signs hand-lettered.</td>
+</tr>
+<tr>
+<td>Banned</td>
+<td>Rounded corporate mascots, SaaS illustration, gradients, 3D, anime/chibi, stock icons, floating vector shapes, any existing show's characters.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Palette (brand):
+<code>#141018</code> ink · <code>#FF7A2F</code> Ryan orange · <code>#FFD23F</code> caption yellow · <code>#7BF2C4</code> terminal mint · <code>#FF5A5F</code> alarm red · <code>#3A2F6B</code> Byte Lane night violet · <code>#F3E9D2</code> paper.</p>
+<hr />
+<h2>2. Cast</h2>
+<p>Voice IDs are ElevenLabs library voices. This is the <strong>shortlist to audition before production</strong>. You can play every preview on ElevenLabs for free; generating our own lines costs credits. All dialogue uses the most expressive model with emotion/audio tags (<code>[sighs]</code>, <code>[panicked]</code>, <code>[whispers]</code>, <code>[laughs]</code>) and one emotion note per line. A line that sounds flat or robotic is rewritten and regenerated, never shipped.</p>
+<h3>RYAN — the developer (lead)</h3>
+<ul>
+<li><strong>Role:</strong> our viewer, and the face of RyanSingh.co. A British-Indian Londoner, junior-to-mid dev, competent but always one deploy away from disaster. Learns something every episode.</li>
+<li><strong>Voice &amp; attitude:</strong> quick, warm, very London. Light slang, used sparingly so it lands ("bruv", "innit", "allow it", "nah, that's long"). His voice cracks upward when he panics. Desi touches at home (chai mug on the desk, calls from Mum at the worst moment).</li>
+<li><strong>Silhouette:</strong> tall hexagon head, spiky black hair block (5 spikes) with a neat fade, trimmed stubble shown as a hatched jaw shape, orange hoodie as an inverted trapezoid, skinny angular arms, white trainers.</li>
+<li><strong>Palette:</strong> skin <code>#D9A27A</code> / shadow <code>#B98260</code>, hoodie <code>#FF7A2F</code> / <code>#D85A17</code>, hair <code>#1F1B2E</code>.</li>
+<li><strong>Expressions (standard set):</strong> panic (tiny pupils, brows up and in), smug (half lids, one brow), realisation (huge eyes, mouth in an O), deadpan, grimace (teeth bar). Style-test fix: panic must read as fear, not anger (brows <em>up</em>, not down).</li>
+<li><strong>Movement:</strong> jittery, over-anticipates, big takes (whole body squashes on surprise).</li>
+<li><strong>Voice shortlist:</strong>
+  1. <em>Adam – British Asian professional</em>, young, en-british, <code>RvkTdIwoi5JhIEEpMJ9q</code> (recommended: the closest library match to a British-Indian Londoner)
+  2. <em>Rehan – British Asian, slightly nasal London accent</em>, <code>1VYNA7f0sCZNLTCSsygG</code> (more comic and laid-back, but older)
+  3. <em>Ali – Everyday British (London) Male</em>, young, <code>dqdOhmL2BvMSx2KtSAtN</code> (London, but not Asian-coded)
+  4. <strong>Custom option:</strong> ElevenLabs Voice Design ("young British-Indian man from London, quick, warm, cheeky, voice cracks when panicking"). It needs a 100+ character sample line from you, and costs one preview round.
+  5. <strong>Best option if you want it:</strong> clone <strong>your own voice</strong>, since Ryan is you. That needs a few minutes of clean recording from you.</li>
+<li><strong>Catchphrase:</strong> "Nah. Nah nah nah."</li>
+</ul>
+<h3>BEN — the server (named after Big Ben)</h3>
+<ul>
+<li><strong>Role:</strong> runs production in The Basement. A tall, leaning server tower with a clock-face status dial. Has seen everything. Dry one-liners; secretly loves Ryan.</li>
+<li><strong>Silhouette:</strong> leaning steel tower, black face-plate screen with mint pixel eyes behind heavy lids, a round status dial on top like a clock face, drive-bay "teeth", stick limbs.</li>
+<li><strong>Palette:</strong> steel <code>#C9CDD8</code> / <code>#8D93A6</code>, screen <code>#1B1D2B</code>, eyes <code>#7BF2C4</code>, status LEDs red/mint.</li>
+<li><strong>Movement:</strong> slow and heavy; LEDs blink as he speaks; the dial chimes when he's annoyed.</li>
+<li><strong>Voice:</strong> <em>Cat – Droll and Dry</em> <code>54Cze5LrTSyLgbO6Fhlc</code>.</li>
+<li><strong>Catchphrase:</strong> "Logged."</li>
+</ul>
+<h3>NANI — the database</h3>
+<ul>
+<li><strong>Role:</strong> Ryan's grandmother-figure filing cabinet. Remembers <em>everything</em>, forgets nothing, judges everyone. Explains structure, indexes and transactions. Panics only when someone writes without a transaction.</li>
+<li><strong>Silhouette:</strong> tall walnut filing cabinet, drawers as a striped torso, round glasses on a rectangle face, a shawl in a dupatta-like drape, long thin arms holding index cards.</li>
+<li><strong>Palette:</strong> walnut <code>#8B5A3C</code> / <code>#6B4029</code>, brass handles <code>#E0B24A</code>, shawl <code>#C2185B</code>.</li>
+<li><strong>Movement:</strong> slow; drawers slide open when she thinks; snaps a drawer shut as a punchline.</li>
+<li><strong>Voice:</strong> <em>Jyothi – Warm, Clear Indian English</em>, middle-aged, <code>QCzL5yD6UcwZgNMhRj6G</code> (the library has no elderly Indian female voice; Voice Design can age her up).</li>
+<li><strong>Catchphrase:</strong> "Beta, I remember <em>everything</em>."</li>
+</ul>
+<h3>DASH — the courier</h3>
+<ul>
+<li><strong>Role:</strong> a fast-talking London bike courier who carries requests and responses along The Wire. Explains HTTP, APIs, DNS and CDNs.</li>
+<li><strong>Silhouette:</strong> tiny triangle body, giant curly-brace <code>{ }</code> helmet, envelope satchel, speed lines always.</li>
+<li><strong>Palette:</strong> helmet <code>#3D7BFF</code>, satchel <code>#FFD23F</code>.</li>
+<li><strong>Movement:</strong> smears, never fully stops, vibrates while waiting (a timeout means he falls asleep).</li>
+<li><strong>Voice:</strong> <em>Harry – London, 20s</em> (cockney label) <code>kOVqQImaJYcrUxZmjqgl</code>.</li>
+</ul>
+<h3>BAZ — the bouncer at The Firewall</h3>
+<ul>
+<li><strong>Role:</strong> guards The Firewall like a nightclub door. "Not on the list, not coming in." Suspicious of everyone, including Ryan. Cybersecurity episodes.</li>
+<li><strong>Silhouette:</strong> block torso, square jaw, black bomber jacket, earpiece, a clipboard "allow list", a torch that doubles as a magnifier.</li>
+<li><strong>Palette:</strong> bomber <code>#24305E</code>, badge <code>#E0B24A</code>.</li>
+<li><strong>Voice:</strong> <em>Vinnie – Original London bloke</em> <code>TjO2L33VfWYPVuCxsbC4</code>.</li>
+<li><strong>Catchphrase:</strong> "Not on the list."</li>
+</ul>
+<h3>GLITCH — the (fictional) attacker</h3>
+<ul>
+<li><strong>Role:</strong> a small gremlin in an oversized hoodie. Only ever attacks fictional systems on Byte Lane (Raj's Bakes, Byte Lane Bank). Always loses to the correct defence by the end.</li>
+<li><strong>Silhouette:</strong> jagged hoodie outline, two glowing slit eyes, no visible face.</li>
+<li><strong>Palette:</strong> hoodie <code>#2B2B2B</code>, eyes <code>#B6FF3B</code>.</li>
+<li><strong>Voice:</strong> <em>Callum – Husky Trickster</em> <code>N2lVS1w4EtoT3dr4eOWO</code>.</li>
+<li><strong>Rule:</strong> never shows a working exploit against anything real; every Glitch episode ends on prevention.</li>
+</ul>
+<h3>BOTLEY — the AI robot</h3>
+<ul>
+<li><strong>Role:</strong> an eager, brilliant, overconfident AI assistant. Speaks in whatever slang is trending this week, often slightly wrong. Sometimes hallucinates with total confidence. AI episodes.</li>
+<li><strong>Silhouette:</strong> CRT-monitor head on a thin swivel neck, antenna, accordion arms, one wheel.</li>
+<li><strong>Palette:</strong> cream <code>#EDE3C8</code>, screen glow <code>#7BF2C4</code>.</li>
+<li><strong>Voice:</strong> <em>Dr. Von Fusion</em> <code>yjJ45q8TVCrtMhEKurxY</code> (quirky and warm, deliberately NOT robotic).</li>
+</ul>
+<h3>UNCLE RAJ — the business owner</h3>
+<ul>
+<li><strong>Role:</strong> the loud, lovable owner of <em>Raj's Bakes</em>, a fictional bakery chain going digital. Has an opinion on everything, a WhatsApp forward for every situation, and a nephew (Ryan) to fix his website for free. Business, marketing, lead-gen and UX episodes.</li>
+<li><strong>Silhouette:</strong> huge inverted-triangle torso, tiny head, gold tie over a sweater vest, tiny legs, phone always in hand.</li>
+<li><strong>Palette:</strong> suit <code>#5B2A86</code>, tie <code>#E0B24A</code>.</li>
+<li><strong>Voice:</strong> <em>Taimur – Warm, Engaging Storyteller</em> (British South Asian, middle-aged) <code>sztyzfvpn3rw5OCMzV6U</code>.</li>
+<li><strong>Catchphrase:</strong> "Beta, just make it pop."</li>
+</ul>
+<h3>ZARA — the designer</h3>
+<ul>
+<li><strong>Role:</strong> a UI/UX designer who feels spacing errors physically, like a stubbed toe. Before/after episodes. Zero patience for Uncle Raj.</li>
+<li><strong>Silhouette:</strong> very long thin body, a beret shaped like a mouse cursor, rectangular glasses, a scarf that's a colour-swatch strip.</li>
+<li><strong>Palette:</strong> black turtleneck <code>#1F1B2E</code>, multicolour swatch scarf.</li>
+<li><strong>Voice:</strong> <em>Ameya – Energetic, Indian Social Media</em> <code>ykb88DAudn0qYahWNIXF</code>.</li>
+</ul>
+<h3>MS. GRILL — the technical interviewer</h3>
+<ul>
+<li><strong>Role:</strong> strict, fair, unreadable. Runs Room 200 and hosts Interview Academy.</li>
+<li><strong>Silhouette:</strong> tall rectangle head, cat-eye glasses that glint, tight bun, clipboard always.</li>
+<li><strong>Palette:</strong> blazer <code>#1E4D4A</code>, glasses <code>#141018</code>.</li>
+<li><strong>Voice:</strong> <em>Jessica Anne Bogart – Character and Animation</em> <code>flHkNRp1BlvT73UL6gyz</code>.</li>
+<li><strong>Catchphrase:</strong> "Interesting. Wrong, but interesting."</li>
+</ul>
+<hr />
+<h2>3. Locations (recurring sets)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Used for</th>
+<th>Look</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Floor 404</strong> — Ryan's office</td>
+<td>Dev, tools, humour</td>
+<td>Cramped desk, three monitors, sticky notes, a dying plant named Prod.</td>
+</tr>
+<tr>
+<td><strong>The Basement</strong> — server room</td>
+<td>DevOps, deploys</td>
+<td>Violet night, rack lights, cables like vines (style test).</td>
+</tr>
+<tr>
+<td><strong>Room 200</strong> — interview room</td>
+<td>Monday Interview Academy</td>
+<td>Stark table, single hanging lamp, whiteboard, clock that ticks loudly.</td>
+</tr>
+<tr>
+<td><strong>Kern &amp; Co</strong> — design studio</td>
+<td>Design</td>
+<td>Grid on the walls, giant swatches, a ruler-shaped door.</td>
+</tr>
+<tr>
+<td><strong>The Firewall</strong> — security control room</td>
+<td>Wednesday security</td>
+<td>Wall of monitors, literal brick wall gate, Baz's desk.</td>
+</tr>
+<tr>
+<td><strong>Raj's Bakes</strong> — fictional business</td>
+<td>Business, marketing, UX</td>
+<td>Bakery storefront + its awful website on a giant screen.</td>
+</tr>
+<tr>
+<td><strong>The Wire</strong> — the internet</td>
+<td>Sunday "Dash Explains"</td>
+<td>Neon cable highways, DNS phone-book tower, CDN warehouses.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Recurring conventions (the brand's grammar)</h2>
+<ul>
+<li><strong>Cold open on disaster.</strong> Frame 1 is always mid-action, never an establishing shot or logo.</li>
+<li><strong>The "Logged." sting</strong> — Ben's dry tag line closes Friday episodes.</li>
+<li><strong>Room 200 buzzer</strong> — wrong answers get the red buzzer + Ms. Grill's glasses glint.</li>
+<li><strong>The takeaway card</strong> — at ~22 s the payoff appears as a hand-lettered sticky note (the save-worthy frame).</li>
+<li><strong>Loop endings</strong> where possible: the last frame visually rhymes with the first.</li>
+<li><strong>Series stamps</strong> in the top-left corner after 3 s (never in the hook): <code>INTERVIEW ACADEMY</code>, <code>DESIGN SCHOOL</code>, <code>FIREWALL FILES</code>, <code>AI &amp; GROWTH</code>, <code>FRIDAY DEPLOY</code>, <code>WEEKEND BANTS</code> (Sat), <code>DASH EXPLAINS</code> (Sun).</li>
+</ul></div></section>
+<section id="make" class="band"><div class="wrap doc"><h2>Production workflow</h2><h2>Weekly cycle</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Step</th>
+<th>Skills / tools</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thu (week −1)</td>
+<td>Research batch: trends, competitors, our metrics</td>
+<td>Nimble agent, trend-radar, hook-anatomy, content-autopsy</td>
+<td>Database rows, ranked topics</td>
+</tr>
+<tr>
+<td>Fri</td>
+<td>5 scripts, 5 hooks each, gates</td>
+<td>studio-script, hook-anatomy, video-formats</td>
+<td><code>episodes/week-NN-scripts.md</code></td>
+</tr>
+<tr>
+<td>Sat</td>
+<td>Approval of scripts (Ryan)</td>
+<td></td>
+<td>Locked scripts</td>
+</tr>
+<tr>
+<td>Sat</td>
+<td>Voice: one ElevenLabs take per line, emotion-tagged; replace flat lines</td>
+<td>ElevenLabs Creative (credits quoted first)</td>
+<td><code>production/epNN/vo/*.mp3</code></td>
+</tr>
+<tr>
+<td>Sun</td>
+<td>Storyboard, animatic timed to VO, then full animation</td>
+<td>Frame-pure HTML/SVG rig + boil (social-ad / explainer-video method)</td>
+<td><code>epNN/index.html</code></td>
+</tr>
+<tr>
+<td>Sun</td>
+<td>Render, SFX, music, mix to −14 LUFS, burned-in captions + .srt</td>
+<td>Playwright, ffmpeg, ElevenLabs SFX, audio-acquisition</td>
+<td><code>epNN.mp4</code>, <code>.srt</code>, cover</td>
+</tr>
+<tr>
+<td>Sun</td>
+<td>QC gate (below), then schedule</td>
+<td>Buffer MCP</td>
+<td>Scheduled posts</td>
+</tr>
+<tr>
+<td>Daily</td>
+<td>Reply to comments/replies within 90 min of posting</td>
+<td>read-the-room</td>
+<td></td>
+</tr>
+<tr>
+<td>Mon</td>
+<td>Per-platform reports (separate)</td>
+<td>content-autopsy</td>
+<td><code>our-performance-*.csv</code> + report</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Animation method</h2>
+<ul>
+<li>Each character is an SVG rig (head, brows, eyes, mouth set, torso, limbs) drawn as angular polygons with variable-width ink paths.</li>
+<li><strong>Line boil:</strong> <code>feTurbulence</code> re-seeded every 2 frames (6-seed loop), displacement scale 4–6. Dry-brush filter on backgrounds; paper grain at 9%.</li>
+<li><strong>Timing:</strong> 24 fps. Poses held on twos. Anticipation → action → overshoot → settle. Smears on whip moves. 6–12-frame holds on punchlines.</li>
+<li><strong>Mouths:</strong> visemes driven by the voice track's amplitude and word timings (ElevenLabs alignment or a forced-alignment pass), snapped to twos.</li>
+<li><strong>Every frame is a pure function of time.</strong> <code>verify.py</code>-style checks screenshot keyframes before the full render.</li>
+</ul>
+<h2>Voice (ElevenLabs): no robotic reads</h2>
+<ul>
+<li>Use the most expressive model. Every line carries one emotion note plus audio tags (<code>[sighs]</code>, <code>[panicked]</code>, <code>[whispers]</code>, <code>[laughs]</code>).</li>
+<li>Write for the ear: contractions, fragments, interruptions ("Easy! Forty b—"/"NO.").</li>
+<li>One generation per line. If a line sounds flat, rewrite the text or the tag rather than blindly regenerate (each generation costs credits).</li>
+<li>Lines are cut tight in the edit; 2–4 frames of overlap for interruptions.</li>
+<li>Estimated use: about 3.5–4.5K characters a week for 7 episodes (about 15–19K a month), within the 40K monthly Starter allowance, leaving room for retakes.</li>
+</ul>
+<h2>QC gate (nothing is scheduled until all pass)</h2>
+<ol>
+<li>Exactly 30.0 s, 1080×1920, 24 fps, H.264 + AAC, loudness −14 LUFS ±1.</li>
+<li>Frame 1 is mid-action. Hook text ≤ 6 words, inside the safe zone (y 260–1500), readable muted.</li>
+<li>Captions match the VO word for word. No typos in code.</li>
+<li>Accuracy note checked, and code runs (where applicable).</li>
+<li>Style: no gradients, no rounded mascots, line boil visible, palette respected.</li>
+<li>Safety: fictional systems only. Security episodes end on prevention.</li>
+<li>No watermark. Original audio, or licensed audio documented.</li>
+</ol>
+<h2>Publishing (Buffer)</h2>
+<ul>
+<li>Channels: Instagram ryan.singh.co, Threads ryan.singh.co, LinkedIn Ryan Singh.</li>
+<li>Times in IST (see the research report §4). 7 episodes × 3 channels = 21 posts a week, plus weekend Threads rituals. The free plan holds only 10 scheduled posts at a time, so we'd need rolling batches every 2–3 days or a paid plan.</li>
+<li>Reels need the MP4 at a public URL that Buffer can fetch. Hosting is still to be decided (see the approval questions).</li>
+</ul></div></section>
+<section id="skills" class="band"><div class="wrap doc"><h2>Skills map</h2><p>Status as of 2026-12-06. "Read" means the SKILL.md (and listed references) were read in full this session.
+"Executed" means its workflow or scripts were actually run, not just consulted.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Pack</th>
+<th>Purpose here</th>
+<th>Workflow step</th>
+<th>Read</th>
+<th>Executed</th>
+<th>Limits / missing dependencies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hook-anatomy</td>
+<td>scrollmark</td>
+<td>Hook patterns + 3-question strength test</td>
+<td>Hook research, hook ranking</td>
+<td>Yes (+ IG, LinkedIn refs)</td>
+<td>Yes — applied to every proposed hook</td>
+<td>No Threads reference exists in any pack</td>
+</tr>
+<tr>
+<td>platform-fluency</td>
+<td>scrollmark</td>
+<td>IG / LinkedIn signals, native vs cross-post</td>
+<td>Platform plans</td>
+<td>Yes (+ IG, LinkedIn refs)</td>
+<td>Yes — used for distribution plan</td>
+<td>Refs dated 2026-03-17; no Threads file</td>
+</tr>
+<tr>
+<td>trend-radar</td>
+<td>scrollmark</td>
+<td>Trend lifecycle stage + template extraction</td>
+<td>Topic scoring (Trending/Emerging labels)</td>
+<td>Yes</td>
+<td>Yes — lifecycle labels on topics</td>
+<td>—</td>
+</tr>
+<tr>
+<td>content-autopsy</td>
+<td>scrollmark</td>
+<td>Post-mortems, metric layers</td>
+<td>Weekly report, Database B</td>
+<td>Yes</td>
+<td>Not yet — no published posts</td>
+<td>Needs our own analytics</td>
+</tr>
+<tr>
+<td>repurpose-engine</td>
+<td>scrollmark</td>
+<td>One idea → native executions</td>
+<td>IG Reel → Threads / LinkedIn</td>
+<td>Yes</td>
+<td>Yes — distribution drafts</td>
+<td>—</td>
+</tr>
+<tr>
+<td>read-the-room</td>
+<td>scrollmark</td>
+<td>Comment/reply tone</td>
+<td>Community management</td>
+<td>Skimmed</td>
+<td>Not yet</td>
+<td>Needs live comments</td>
+</tr>
+<tr>
+<td>voice-matching</td>
+<td>scrollmark</td>
+<td>Consistent brand voice</td>
+<td>Captions</td>
+<td>Skimmed</td>
+<td>Partly — brand voice defined in bible</td>
+<td>No creator recordings (brand is cartoon-voiced)</td>
+</tr>
+<tr>
+<td>video-formats</td>
+<td>scrollmark</td>
+<td>Scene grammars (Explainer, Boil)</td>
+<td>Storyboards</td>
+<td>Yes (+ boil, explainer)</td>
+<td>Yes — Explainer grammar adapted to character comedy</td>
+<td><code>gen_boil</code> needs pip engine; we use our own boil method</td>
+</tr>
+<tr>
+<td>brand-kit</td>
+<td>scrollmark</td>
+<td>Lock captions/cards/palette in files</td>
+<td>Style bible</td>
+<td>Yes</td>
+<td>Yes — bible written to files</td>
+<td><code>video-studio styles</code> engine not installed; values hand-written</td>
+</tr>
+<tr>
+<td>video-production</td>
+<td>scrollmark</td>
+<td>Pipeline order + QC gates</td>
+<td>Production stage</td>
+<td>Yes</td>
+<td>Partly — QC rules adopted</td>
+<td>Engine (<code>build_props</code>, <code>render</code>) not installed; Remotion licence not needed for our path</td>
+</tr>
+<tr>
+<td>agent-interview</td>
+<td>scrollmark</td>
+<td>Decision questions</td>
+<td>Approval questions</td>
+<td>Skimmed</td>
+<td>Yes — approval questions</td>
+<td>—</td>
+</tr>
+<tr>
+<td>audio-acquisition</td>
+<td>scrollmark</td>
+<td>Voice, music, SFX, loudness</td>
+<td>Stage 2 audio</td>
+<td>Size-checked</td>
+<td>Not yet</td>
+<td>ElevenLabs MCP is connected (voices/SFX)</td>
+</tr>
+<tr>
+<td>studio-script</td>
+<td>Melvynx</td>
+<td>Hook formulas (22), script rules, hook score, gates, humanize</td>
+<td>Scripts + hooks</td>
+<td>Yes (+ hooks, script-rules, viral-research)</td>
+<td>Yes — hook score 0-10 + quality gates run on all scripts</td>
+<td><code>voice.md</code>/<code>swipe.md</code> didn't exist → created as <code>bible/voice.md</code>; viral mode needs yt-dlp (YT only) or Treg for IG</td>
+</tr>
+<tr>
+<td>insta-audit</td>
+<td>Melvynx</td>
+<td>Our IG analytics</td>
+<td>Database B</td>
+<td>Size-checked</td>
+<td>Not yet</td>
+<td>Needs Treg account (paid for others' data; free for own)</td>
+</tr>
+<tr>
+<td>outliers</td>
+<td>Melvynx</td>
+<td>Competitor outlier reels (3x median)</td>
+<td>Hook research</td>
+<td>Size-checked</td>
+<td><strong>No</strong> — blocked</td>
+<td>Needs Treg; without it IG view counts are not readable by script</td>
+</tr>
+<tr>
+<td>publish</td>
+<td>Melvynx</td>
+<td>Publish via Treg</td>
+<td>Distribution</td>
+<td>Size-checked</td>
+<td>No</td>
+<td>We publish via <strong>Buffer MCP</strong> instead</td>
+</tr>
+<tr>
+<td>social-ad</td>
+<td>Neel Shah</td>
+<td>Frame-pure HTML film, 1080x1920, captions, score, verify.py, MP4 export</td>
+<td>Stage 2 render engine</td>
+<td>Read first ~120 lines + grep</td>
+<td>Partly — its frame-pure HTML method used in style test</td>
+<td>No character animation; we add our own rig/boil layer</td>
+</tr>
+<tr>
+<td>explainer-video</td>
+<td>Neel Shah</td>
+<td>Same engine, explainer pacing</td>
+<td>Stage 2</td>
+<td>Size-checked</td>
+<td>No</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>short-editing / youtube-editing / clips / broll / steal</td>
+<td>Melvynx</td>
+<td>Talking-head editing</td>
+<td>—</td>
+<td>No</td>
+<td>—</td>
+<td>Not relevant: no camera footage in this brand</td>
+</tr>
+<tr>
+<td>editor-* (10)</td>
+<td>scrollmark</td>
+<td>Scrollmark editor</td>
+<td>—</td>
+<td>No</td>
+<td>—</td>
+<td>Need Scrollmark editor; not used</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Tools outside the skills</h2>
+<ul>
+<li><strong>Nimble Web Search Agent</strong> — multi-source research runs (2 runs this batch).</li>
+<li><strong>WebSearch</strong> — spot verification of algorithm/posting-time claims.</li>
+<li><strong>Buffer MCP</strong> — scheduling. Org "My organization": Instagram (ryan.singh.co, business), LinkedIn (Ryan Singh), Threads (ryan.singh.co). Plan limit: <strong>10 scheduled posts at a time, 3 channels.</strong></li>
+<li><strong>Chromium + Playwright + ffmpeg + ImageMagick + Node 22</strong> — available. Blender, Inkscape, potrace, yt-dlp, GPU: not available.</li>
+<li><strong>ElevenLabs MCP</strong> — voices, SFX, music (spends user credits — quote first).</li>
+</ul></div></section>
+<footer class="band"><div class="wrap"><p class="note">Prepared for RyanSingh.co, 6 December 2026 (v0.2). Stage One only: production and scheduling start after approval.</p></div></footer>
+</body></html>

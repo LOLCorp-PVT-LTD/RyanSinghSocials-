@@ -1,0 +1,204 @@
+# Week 01 — seven proposed episodes (Stage One draft v0.2, awaiting approval)
+
+*v0.2: lead renamed Ryan (British-Indian Londoner), cast renamed, Saturday and Sunday episodes added.*
+
+Pace: dialogue timed at ~150 wpm plus action beats. Every script is 30.0 s on the frame clock; spoken words ≤ 70 so acting and holds have room.
+Hook score = studio-script rubric (Specific / Tension / Viewer / Fast / True, 0–2 each). Keep ≥ 7.
+Gates run on every script: Generic · Structureless · Interchangeable · Viral (studio-script `script-rules.md`). All five pass after the edits noted.
+
+---
+
+## EP01 · MON · INTERVIEW ACADEMY — "0.1 + 0.2"
+**Category:** Technical interview prep (JavaScript / floating point) · **Label:** Evergreen · **Experiment:** hook type = *challenge*; CTA = comment your answer.
+
+### Five hooks
+| # | Approach | Hook (on-screen ≤ 6 words / spoken) | Score | Note |
+|---|---|---|---|---|
+| A | Curiosity gap | "Your computer can't add 0.1 and 0.2." | 7 | Strong but widely known phrasing |
+| B | Relatable | Ryan, sweating: "Easy. True." *BZZZT* | 6 | Needs context to land |
+| **C** | **Challenge** | Ms. Grill slams a card: **"True or false. Three seconds."** card: `0.1 + 0.2 === 0.3` | **9** | Viewer plays along → rewatch + comments |
+| D | Unexpected visual | A calculator prints a receipt: `0.30000000000000004` | 7 | Great visual, weaker loop |
+| E | Consequence | "This one line breaks shopping-cart totals." | 6 | Risks vague claim |
+
+**Chosen: C.** Challenge hooks open a loop the viewer must close themselves (hook-anatomy: "does it open a loop?" yes; "is the payoff implied?" yes). The card is readable muted. Specific 2 · Tension 2 · Viewer 2 · Fast 2 · True 1→2 after body pays it off.
+
+### Script
+| Time | Picture | Sound / dialogue |
+|---|---|---|
+| 0.0–3.0 | **Frame 1:** extreme low angle, Ms. Grill's hand SLAMS a card onto the table: `0.1 + 0.2 === 0.3`. Lamp swings. Countdown 3·2·1 on the wall clock. | GRILL *(cold, precise)*: "True or false. Three seconds." Clock ticks ×3. |
+| 3.0–8.0 | Ryan leans back, smug half-lids, finger-guns. Cut: red buzzer slams. Grill's glasses glint. Ryan's hair spikes droop one by one. | RYAN *(smug)*: "True, obviously. Easy one." BZZZT. GRILL: "False." |
+| 8.0–20.0 | Grill flips the whiteboard. `0.1` turns into binary that never ends `0.000110011001100…` and runs off the board, out the door. Split panel: `1/3 = 0.3333…` in decimal. Then a receipt machine prints `0.30000000000000004`, the receipt unrolling over Ryan's head. | GRILL: "Computers store numbers in binary. And 0.1 in binary never ends, like one-third in decimal. So JavaScript keeps the closest value it can." RYAN *(muffled under receipt)*: "…oh no." |
+| 20.0–26.0 | Sticky note slaps onto the whiteboard (save frame): `Math.abs(a - b) < Number.EPSILON` / `Money? Use integers (pence / paise).` | RYAN: "So how do I compare them?" GRILL: "Check the difference is tiny. And for money, count whole pence. Or paise." |
+| 26.0–30.0 | Grill writes on clipboard. Ryan, deadpan, counts on his fingers. Card on table flips back to frame 1 (loop). | GRILL: "We were testing if you know how numbers really work." RYAN *[whispers]*: "Nah. Calculating my salary in pence now, innit." GRILL: "Interesting. Next." |
+
+**Interview checklist:** question ✓ · what's tested (IEEE-754 floating point, comparisons) ✓ · correct answer (false; 0.30000000000000004) ✓ · visual demo ✓ · extra insight: `Number.EPSILON` only suits values near 1 — for bigger numbers scale the tolerance; same behaviour in Python, Java (double) ✓ (in caption + pinned comment).
+**Accuracy check:** `0.1 + 0.2` → `0.30000000000000004`; `Math.abs(0.1+0.2-0.3)` ≈ 5.55e-17 < `Number.EPSILON` (2.22e-16) → true. ✓
+
+---
+
+## EP02 · TUE · DESIGN SCHOOL — "Make them ALL pop"
+**Category:** UI/UX (visual hierarchy, choice overload) × business · **Label:** Evergreen · **Experiment:** hook type = *relatable client quote*; Trial Reel A/B with hook C.
+
+### Five hooks
+| # | Approach | Hook | Score |
+|---|---|---|---|
+| A | Curiosity | "Three buttons. Zero clicks." | 7 |
+| **B** | **Relatable** | Uncle Raj bangs the desk: **"Make ALL the buttons pop!"** — homepage with 3 identical screaming red buttons | **9** |
+| C | Challenge | "Spot the mistake. Three seconds." | 8 (→ Trial Reel variant) |
+| D | Unexpected visual | Tiny cursor-customers freeze in front of the page, then walk out | 7 |
+| E | Consequence | "Every 'important' button you add steals clicks from the one that matters." | 6 |
+
+**Chosen: B**, because the line is something designers and agency owners have literally heard (self-recognition trigger → sends to colleagues). C runs as an Instagram **Trial Reel** to non-followers to compare.
+
+### Script
+| Time | Picture | Sound / dialogue |
+|---|---|---|
+| 0–3 | Uncle Raj fills the frame, fist slamming the desk; behind him a giant screen: Raj's Bakes homepage with three identical red buttons: ORDER NOW / OUR STORY / FRANCHISE. | UNCLE RAJ *(booming)*: "Make ALL the buttons POP!" |
+| 3–8 | Zara winces like the page physically hurts, cursor-beret drooping. Tiny cursor-people walk up to the page… and freeze, heads swivelling between buttons. | ZARA *(pained)*: "Uncle Raj. When everything shouts…" |
+| 8–20 | Zara grabs the buttons like physical objects. ORDER NOW stays filled and big; OUR STORY becomes an outline; FRANCHISE shrinks to a text link. Before/after split with a wipe. The cursor-people now march straight to ORDER NOW. | ZARA: "…nobody hears anything. Equal choices make people stop and think. Give the page one hero. Make the rest quieter." |
+| 20–26 | Sticky note (save frame): `1 screen = 1 primary action. Filled → outline → text link.` | UNCLE RAJ *(suspicious)*: "Quieter… sells more?" ZARA: "Clearer sells more." |
+| 26–30 | Uncle Raj tries to make Zara's scarf "pop"; Zara slaps his hand away. | ZARA: "Touch nothing." |
+
+**Accuracy note:** no invented conversion numbers. Principle = visual hierarchy + choice overload (more equally weighted options → slower decisions, Hick's law). Stated as a design principle, not a guaranteed % uplift.
+
+---
+
+## EP03 · WED · FIREWALL FILES — "If a site can email you your password"
+**Category:** Cybersecurity (password hashing, salting) · **Label:** Evergreen + always-relevant · **Experiment:** hook type = *warning*; CTA = **send** ("send this to the friend who uses one password everywhere") — tests sends per reach.
+
+### Five hooks
+| # | Approach | Hook | Score |
+|---|---|---|---|
+| **A** | **Warning** | Ryan reads an email: **"Your password is: ryan123"** → Baz's alarm: *"If a website can email you your password — that's a red flag."* | **9** |
+| B | Curiosity | "Hackers stole the database. Got nothing." | 8 |
+| C | Challenge | "Where does a website keep your password? Wrong. Nowhere." | 7 |
+| D | Unexpected visual | Glitch opens the stolen PASSWORDS drawer — it's full of gibberish | 8 |
+| E | Problem | "Reusing one password = one breach, every account." | 6 |
+
+**Chosen: A** (warning hooks name a concrete scene + a stake; the email is readable muted). D's visual is reused at 8 s as the re-hook.
+
+### Script
+| Time | Picture | Sound / dialogue |
+|---|---|---|
+| 0–3 | Close-up phone in Ryan's hand: email "Forgot password? Your password is: ryan123". Red light sweeps; Baz's flashlight hits the screen. | BAZ *(gruff)*: "If a site can email you your password… that's a red flag." |
+| 3–8 | The Firewall. Night. Glitch slips into the vault of a *different* site (Byte Lane Bank, fictional) and yanks Nani' PASSWORDS drawer. | GLITCH *[giggles]*: "Every password in the city." |
+| 8–20 | Drawer opens: rows of gibberish (`$2b$12$…`). Glitch's eyes go wide. Nani explains: a password goes into a one-way blender (the hash) with a pinch of salt that is different for every user; at login the typed password is blended again and compared. Two users with "ryan123" → two totally different hashes. Glitch cranks a "guess machine" — it grinds painfully slowly. | NANI *(calm)*: "We never kept the password. Only a one-way scramble of it, salted differently for everyone. At login, we scramble what you type and compare." GLITCH *(cranking, wheezing)*: "Slow… slowww…" NANI: "Good hashes are slow on purpose." |
+| 20–26 | Sticky note (save frame): `Good sites store salted hashes (bcrypt / Argon2). Emailed your real password? Change it. Never reuse it.` | BAZ: "If a site can send your real password back, it's stored readable. Change it. And never reuse it." |
+| 26–30 | Glitch slinks off with the useless drawer; Ryan frantically typing new passwords. | RYAN *[panicked]*: "Nah nah nah. I used ryan123 for EVERYTHING." BAZ: "…Logged." *(Ben cameo from the doorway)* |
+
+**Safety:** fictional systems only, no attack procedure shown, ends on prevention. **Accuracy:** emailing the original password implies plaintext or reversible storage; bcrypt/Argon2 are deliberately slow, salted password hashes.
+
+---
+
+## EP04 · THU · AI & GROWTH — "The AI invented a function"
+**Category:** AI (LLM hallucination, grounding) · **Label:** Trending (AI coding agents dominate late-2026 developer discussion: see research report) · **Experiment:** hook type = *unexpected visual*.
+
+### Five hooks
+| # | Approach | Hook | Score |
+|---|---|---|---|
+| A | Curiosity | "The AI wasn't lying. It was guessing." | 8 |
+| **B** | **Unexpected visual** | Botley proudly hands Ryan code; the whole building crashes. On screen: **`cart.applyDiscountMagic()` — is not a function** | **9** |
+| C | Challenge | "Real function or AI invention? You decide." | 8 (series idea: *Real or Hallucinated?*) |
+| D | Relatable | "POV: you trusted the AI's code on deadline day." | 7 |
+| E | Myth vs reality | "Myth: AI looks things up. Reality: it predicts." | 7 |
+
+**Chosen: B** (the red error is instantly readable to every developer; the absurd function name is the joke). C becomes a recurring Thursday format if B performs.
+
+### Script
+| Time | Picture | Sound / dialogue |
+|---|---|---|
+| 0–3 | Botley slides a glowing code card across: `cart.applyDiscountMagic()`. Ryan hits Enter. The whole of Floor 404 drops a storey. Red error fills the screen. | BOTLEY *(chirpy, proud)*: "Done! Totally real function!" SFX: crash. |
+| 3–8 | Ryan, covered in ceiling dust, slowly turns to Botley. Uncle Raj at the door with a coupon. | RYAN *(flat)*: "Botley. That function doesn't exist." BOTLEY *[gasps]*: "It sounded like it should!" |
+| 8–20 | Inside Botley's screen: a word-slot machine. Each reel picks the likeliest next word: `cart.` `apply` `Discount` `Magic`. A dusty bookshelf labelled DOCS sits unopened in the corner. | RYAN: "Language models don't look things up. They predict the most likely next words. Likely isn't the same as true, unless you give them the real docs." |
+| 20–26 | Ryan shoves the DOCS book into Botley's slot. New code card: `cart.applyCoupon(code)` with a small ✓ from a test runner. Sticky note (save frame): `AI writes likely. You check true. Give docs → ask for sources → run the tests.` | BOTLEY *(humbled)*: "applyCoupon. From page 12." RYAN: "Thank you." |
+| 26–30 | Uncle Raj walks in, coupon in hand, asks Botley something; Botley's reels start spinning again. Ryan lunges. | UNCLE RAJ: "Botley, what's my profit this year?" BOTLEY *(proud)*: "Easy! Forty b—" RYAN: "NO." |
+
+**Accuracy:** hallucination explained as next-token prediction without grounding; mitigations: retrieval/context (docs), citations, tests. `cart.applyCoupon` is fictional app code, labelled as such.
+
+---
+
+## EP05 · FRI · FRIDAY DEPLOY — "It works on my machine"
+**Category:** Developer humour × DevOps (containers) · **Label:** Evergreen meme + educational payoff · **Experiment:** hook type = *relatable meme quote*; CTA = none (loop ending).
+
+### Five hooks
+| # | Approach | Hook | Score |
+|---|---|---|---|
+| **A** | **Relatable** | Ryan, arms up, panicked: **"IT WORKED ON MY MACHINE."** (style-test frame) | **9** |
+| B | Curiosity | "Why 'it works on my machine' stopped being an excuse." | 7 |
+| C | Unexpected visual | Ryan stuffing his entire PC into a shipping box | 8 |
+| D | Story drop | "Friday. 5:59 pm. Deploy button." | 8 |
+| E | Challenge | "Your code works locally and dies in production. Why?" | 6 |
+
+**Chosen: A**: the most-quoted developer line there is (self-recognition at 0 s); C is used as the 8 s re-hook.
+
+### Script
+| Time | Picture | Sound / dialogue |
+|---|---|---|
+| 0–3 | The Basement. Ben's screen flashes red, fans screaming. Ryan bursts in, arms up. Caption: IT WORKED ON MY MACHINE. | RYAN *[panicked]*: "Bruv. It worked on my machine!" |
+| 3–8 | Ben, unimpressed, arms crossed, LEDs blink with each word. Wall clock: FRI 5:59 PM. | BEN *(droll)*: "You have Node 22. I have Node 18. And a different everything." |
+| 8–20 | Ryan, pupils tiny, sprints off and returns dragging his whole desk, PC and plant into a giant shipping crate. Ben sighs. Dash zips in, opens a slim container instead: inside, a tiny version of Ryan's app, its runtime and its libraries, labelled IMAGE. | RYAN: "Then I'll ship my machine!" BEN: "[sighs] Close. Ship a container. Your app, its runtime, its libraries, packed into one image that runs the same everywhere." |
+| 20–26 | Sticky note on the crate (save frame): `Dockerfile: FROM node:22 · COPY . . · RUN npm ci · CMD ["node","app.js"]`. The container slides into Ben; Ben's screen turns mint. | RYAN *(realisation)*: "Same image. Same result." BEN: "Same image." |
+| 26–30 | Clock flips to 6:00 PM. Ryan reaches for the deploy button; Ben's arm blocks it. Hold. | BEN: "Still not deploying on a Friday." Beat. "Logged." |
+
+**Accuracy:** containers package app + dependencies + runtime and share the host kernel (we don't claim "a whole computer"). The Dockerfile is a valid minimal Node example.
+
+---
+
+## EP06 · SAT · WEEKEND BANTS — "Just one small change"
+**Category:** Developer humour × careers (scope creep, change requests) · **Label:** Evergreen · **Experiment:** weekend slot (Sat 2:30 PM IST, the cartoon/comedy window in Klipor's India data); hook type = *relatable quote*, but from the client side this time.
+
+### Five hooks
+| # | Approach | Hook | Score |
+|---|---|---|---|
+| A | Relatable | Uncle Raj, on WhatsApp: **"Beta, just ONE small change."** Phone buzzes 47 times. | **9** |
+| B | Curiosity | "The most expensive sentence in freelancing." | 8 |
+| C | Unexpected visual | A tiny "small change" brick added to a tower; the whole website wobbles | 8 |
+| D | Story drop | "Saturday. 11 pm. Final version. v7_FINAL_final2." | 7 |
+| E | Challenge | "Spot the scope creep. Three seconds." | 6 |
+
+**Chosen: A.** Every freelancer and agency dev has had this message, often from family, which suits a British-Indian lead and an Indian audience (self-recognition, then sent to friends). B is used as the 8 s re-hook text.
+
+### Script
+| Time | Picture | Sound / dialogue |
+|---|---|---|
+| 0–3 | **Frame 1:** Ryan on the sofa, Saturday, controller in hand. His phone vibrates across the table, WhatsApp bubbles stacking: *Uncle Raj: Beta, just ONE small change 🙏*. | UNCLE RAJ *(VO, booming, cheerful)*: "Beta! Just ONE small change!" SFX: buzz ×5. |
+| 3–8 | Ryan's laptop is open on Floor 404 (weekend lighting). The Raj's Bakes site sits on a giant Jenga-like tower of blocks: HOME, MENU, ORDER. | RYAN *(weary)*: "It's Saturday, Uncle." RAJ: "Two minutes only!" |
+| 8–20 | Each "small change" is a new block shoved into the tower: *add a chatbot*, *make logo bigger*, *also Hindi version*, *online payment*, *loyalty points*. The tower creaks and leans. Text card: **"The most expensive sentence in tech."** Ben peeks in, deadpan. Zara appears holding a clipboard labelled SCOPE. | RYAN: "Every 'small change' touches design, code, testing, and something that was working." ZARA: "That's scope creep. Write down what's included, and price anything new as new." |
+| 20–26 | Sticky note (save frame): `Scope it: what's in, what's out. New request = new estimate. Change in writing.` | RYAN *(typing, confident)*: "Happy to, Uncle. That's a new piece of work, I'll send a quote." |
+| 26–30 | Pause. Phone buzzes once: *Uncle Raj: Ok beta. Family discount? 🙏*. Ryan face-plants into a cushion. Ben: "Logged." | RYAN *[muffled groan]*: "Nahhh." |
+
+**Accuracy / tone:** standard freelancing practice (written scope, change requests re-estimated). No invented statistics. Uncle Raj is affectionate, never mocked for his accent; the joke is the situation.
+
+---
+
+## EP07 · SUN · DASH EXPLAINS — "What happens when you type a URL"
+**Category:** How the internet works / interview staple (DNS → TCP/TLS → HTTP → render) · **Label:** Evergreen · **Experiment:** Sunday is the weakest day for tech in Klipor's India data, so we test a story-led explainer with a loop ending at 12:30 PM IST.
+
+### Five hooks
+| # | Approach | Hook | Score |
+|---|---|---|---|
+| **A** | **Question about an everyday thing** | Ryan types `rajsbakes.com`, hits Enter: **"What actually happens in the next second?"** Dash's helmet fills the frame, engine revving. | **9** |
+| B | Challenge | "Interview question: explain this in 30 seconds." | 8 |
+| C | Unexpected visual | A courier on a bike with an envelope races down a glowing cable | 8 |
+| D | Curiosity | "Your browser makes about four trips before you see a single pixel." | 7 (needs care: the count varies; not used) |
+| E | Myth vs reality | "Myth: the website is 'on the internet'. Reality: it's on someone's computer." | 6 |
+
+**Chosen: A.** An everyday-object question (the dominant pattern for explainer reach in our research); Dash's ride gives the 12 s middle a single traveling shot. B becomes the caption's first line for interview-prep viewers.
+
+### Script
+| Time | Picture | Sound / dialogue |
+|---|---|---|
+| 0–3 | **Frame 1:** extreme close-up of Ryan's finger slamming Enter on `rajsbakes.com`. Smash cut to Dash on the start line, envelope in his teeth. | RYAN: "What actually happens… now?" DASH *(London, hyped)*: "Hold tight." |
+| 3–8 | Dash pedals to the **DNS phone-book tower** on The Wire, flicks to "R", and gets an address on a tag: `203.0.113.7` (a documentation-only IP). | DASH: "First, the address. Names are for people. Computers need numbers. That's DNS." |
+| 8–20 | He races to the Raj's Bakes server (Ben's cousin), knocks: a handshake (two fists bump), then a padlock clicks onto the envelope (TLS). He hands over `GET /` and receives a box marked HTML; he zooms back, and side-boxes (CSS, JS, images) chase after him. | DASH: "Knock knock: connect. Agree a secret code so nobody can read it: that's the padlock, HTTPS. Then ask: 'Homepage, please.' Get HTML back… and go back for the CSS, the JavaScript, the pics." |
+| 20–26 | Ryan's browser assembles the page piece by piece like flat-pack furniture. Sticky note (save frame): `URL → DNS (address) → connect + TLS (padlock) → HTTP request → HTML → CSS/JS/images → render.` | RYAN *(impressed)*: "All that in under a second?" DASH: "On a good day." |
+| 26–30 | The page finishes. Uncle Raj's photo loads last, massive. Ryan hits Enter again; Dash groans and pedals off. Loop. | DASH *[sighs]*: "Again? Bruv." |
+
+**Accuracy:** simplified but correct order for a first visit (DNS lookup, possibly cached; TCP + TLS handshake, or QUIC with HTTP/3; HTTP request; parse HTML; fetch sub-resources; render). The IP is from the reserved documentation range (RFC 5737), so no real host is shown. The caption notes caching and HTTP/3 as the "extra mile" for interviews.
+
+---
+
+## Week variety check (studio-script rules)
+- Hook types: Challenge → Relatable quote → Warning → Unexpected visual → Relatable meme → Relatable quote (client side, Sat) → Everyday question (Sun). EP05 and EP06 are both relatable, but one is a meme line and one is a client message with a different visual; flagged and accepted for the weekend humour slot.
+- Types: Teach, Teach, Teach, Teach/Opinion, Story. Never the same type three times running in the strict sense; all carry a teach payoff by brand design (flagged — deliberate).
+- Offer proximity: 0 for all five. No self-promotion in week 1 ✓
