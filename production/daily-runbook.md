@@ -1,6 +1,6 @@
-# Daily runbook (run by the daily scheduled task, ~13:47 IST)
+# Daily runbook (run by the daily scheduled task, ~08:17 UK)
 
-Goal: tomorrow's episode is rendered, hosted and queued on Buffer before tomorrow's first slot (08:15 IST).
+Goal: tomorrow's episode is rendered, hosted and queued on Buffer before tomorrow's first slot (13:00 UK).
 
 ## Steps
 1. **Repo.** Work in `LOLCorp-PVT-LTD/RyanSinghSocials-` on `main`. Commits are authored by `RyanC0des` (`145003153+LOLCorp-PVT-LTD@users.noreply.github.com`). No co-author or session trailers.
@@ -20,14 +20,15 @@ Goal: tomorrow's episode is rendered, hosted and queued on Buffer before tomorro
 6. **Animate.** Copy `production/ep01/index.html` + `render.js`. Reuse the rigs in `characters/`. Build the episode's own set and props. Render stills first and look at them, then do the full render.
 7. **QC gate** (`production/workflow.md`): 30.0 s, 1080×1920, 24 fps, H.264/AAC, −14 LUFS ±1. Hook text ≤ 6 words, readable muted. Captions match VO. Code on screen is correct, with ligatures off. No gradients. Fictional systems only.
 8. **Host.** Copy the MP4, cover and SRT to `media/week-NN/` and push. Use the jsDelivr URL pinned to the commit SHA, and check that it returns 200 `video/mp4`.
-9. **Schedule on Buffer** (org "My organization"), times in IST (+05:30):
+9. **Schedule on Buffer** (org "My organization"). **Target audience: UK + US first, not India** (Ryan, 7 Dec). Buffer's account timezone is Asia/Kolkata, so always write `dueAt` with an explicit UK offset: `+00:00` in winter (GMT), `+01:00` from the last Sunday of March to the last Sunday of October (BST). Each slot is picked to land in UK daytime/evening AND US-East morning/lunch:
 
-   | Channel | ID | Weekday | Sat | Sun |
-   |---|---|---|---|---|
-   | LinkedIn | `6b1593275ead0a865d34aadb` | 08:15 | 12:00 | 12:00 |
-   | Threads | `6b1594065ead0a865d34b13d` | 12:30 | 10:00 | 10:00 |
-   | Instagram reel | `6b1592fb5ead0a865d34a9a3` | 19:00 (18:00 on IPL days) | 14:30 | 12:30 |
+   | Channel | ID | Weekday (UK) | Sat (UK) | Sun (UK) | = US East |
+   |---|---|---|---|---|---|
+   | LinkedIn | `6b1593275ead0a865d34aadb` | 13:00 | 14:00 | 14:00 | 08:00 / 09:00 |
+   | Threads | `6b1594065ead0a865d34b13d` | 15:00 | 15:00 | 15:00 | 10:00 |
+   | Instagram reel | `6b1592fb5ead0a865d34a9a3` | 18:00 | 17:00 | 17:00 | 13:00 / 12:00 |
 
+   - **Writing for a UK/US audience:** UK/US spelling and references, £ or $, English-language hashtags only (no city or India-specific tags), no location tags. Keep the cast as it is (it's the show), but don't add India-only references to captions.
    - **Instagram:** `type: reel`, `shouldShareToFeed: true`, no AI content tag (Ryan's call, 6 Dec; don't set `isAiGenerated`). No `firstComment`, since the free plan rejects it, so put any bonus line in the caption.
    - **Threads:** a 2-item thread. Item 1 is the question (text only). Item 2 is a one-line lead-in plus the video.
    - **LinkedIn:** native video plus 900–1,200 characters, no links, max 3 hashtags.
