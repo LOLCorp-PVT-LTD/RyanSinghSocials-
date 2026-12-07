@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>text{font-variant-ligatures:none;font-feature-settings:'calt' 0,'liga' 0}html,body{margin:0;background:#141018;overflow:hidden}svg{display:block}</style>
+</head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../../characters/ryan/ryan.js"></script>
+<script src="../../characters/baz/baz.js"></script>
+<script src="../../characters/glitch/glitch.js"></script>
+<script src="../../characters/nani/nani.js"></script>
+<script>
+// EP03 "If a site can email you your password" — every frame is a pure function of the frame number.
+const FPS = 24, W = 1080, H = 1920;
+const TL = window.TL;
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const B = TL.beats;
+const C = { INK:'#141018', PAPER:'#F3E9D2', NIGHT:'#1B2238', NIGHT2:'#232B47', RED:'#E8412C', YEL:'#FFD23F', LIME:'#B6FF3B',
+  PINK:'#FF9CC2', GREEN:'#3FBF6F', LAMP:'#FFE9A8', STEEL:'#5A6378', STEEL2:'#3E4558', SKIN:'#C98B62' };
+const MONO = "JetBrains Mono, DejaVu Sans Mono, monospace";
+const SANS = "Inter Display, Inter, sans-serif";
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = x => 1 - Math.pow(1 - x, 3);
+const outBack = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const step2 = t => Math.floor(t * FPS / 2) * 2 / FPS;
+const isTag = w => w.tag || /^\[|\]$/.test(w.text);
+const wordAt = (id, t) => L[id].words.find(w => !isTag(w) && t >= w.start && t <= w.end + 0.02);
+function talk(id, f, t) {
+  if (!L[id] || t < L[id].start || t > L[id].end || !wordAt(id, t)) return 0;
+  return [2, 1, 2, 1, 0, 2][Math.floor(f / 2) % 6];
+}
+function shake(t) {
+  let x = 0, y = 0;
+  for (const [at, amp] of [[0, 16], [B.yank, 14], [B.open + 0.45, 12], [B.sticky, 10], [B.no, 20]]) {
+    const d = t - at; if (d < 0 || d > 0.5) continue;
+    const a = amp * Math.exp(-d * 9);
+    x += a * Math.sin(d * 95); y += a * Math.cos(d * 77);
+  }
+  return [x, y];
+}
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const txt = (x, y, s, size, o = {}) =>
+  `<text x="${x}" y="${y}" font-family="${o.font||SANS}" font-weight="${o.weight||900}" font-size="${size}" fill="${o.fill||C.PAPER}" ${o.stroke!==false?`stroke="${o.stroke||C.INK}" stroke-width="${o.sw||Math.round(size/5)}" paint-order="stroke" stroke-linejoin="round"`:''} text-anchor="${o.anchor||'middle'}" ${o.extra||''}>${s}</text>`;
+const quad = (x, y, w, h, fill, sw = 7, j = 4) =>
+  `<polygon points="${x},${y + j * 0.3} ${x + w},${y} ${x + w + j * 0.4},${y + h} ${x - j * 0.2},${y + h - j * 0.2}" fill="${fill}" stroke="${C.INK}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+
+// deterministic bcrypt-looking strings (decorative; not real hashes)
+const B64 = './ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+function fakeHash(seed, salt) {
+  let s = '', x = seed * 9301 + 49297;
+  for (let i = 0; i < 46; i++) { x = (x * 9301 + 49297) % 233280; s += B64[Math.floor(x / 233280 * 64)]; }
+  return '$2b$12$' + (salt || '') + s.slice((salt || '').length);
+}
+const short = (h, n = 19) => h.slice(0, n) + '…';
+const HA = fakeHash(7, 'x7Q'), HB = fakeHash(31, 'Kp2');
+
+// ---------- characters ----------
+const ryan = (x, y, s, e, tk) => `<g transform="translate(${x},${y}) scale(${s})"><g transform="translate(0,-34)">${body()}</g>${head(e, tk)}</g>`;
+const baz = (x, y, s, e, tk, la = 20, ra = -20, torch = false) =>
+  `<g transform="translate(${x},${y}) scale(${s})">${bazArm(-1, la, torch ? bazTorch() : '')}${bazBody()}${bazArm(1, ra)}${bazHead(e, tk)}</g>`;
+const glitch = (x, y, s, e, la = 20, ra = -20, walk = 0, flip = 1) =>
+  `<g transform="translate(${x},${y}) scale(${s * flip},${s})">${glitchArm(-1, la, true)}${glitchBody(walk)}${glitchArm(1, ra)}${glitchHead(e)}</g>`;
+const nani = (x, y, s, e, tk, drawer = 0, la = 20, ra = -20, prop = '') =>
+  `<g transform="translate(${x},${y}) scale(${s})">${naniArm(-1, la)}${naniBody(drawer)}${naniArm(1, ra, prop)}${naniShawl()}${naniHead(e, tk)}</g>`;
+
+// ---------- sets ----------
+function firewallRoom(wall = C.NIGHT) {
+  let s = `<rect width="${W}" height="${H}" fill="${wall}"/>`;
+  for (let r = 0; r < 16; r++) for (let c = 0; c < 6; c++) {
+    const x = c * 200 - (r % 2) * 100, y = r * 96;
+    s += `<polygon points="${x + 6},${y + 6} ${x + 194},${y + 8} ${x + 192},${y + 90} ${x + 4},${y + 88}" fill="${(r + c) % 3 ? C.NIGHT2 : '#202842'}" stroke="#141A2E" stroke-width="5"/>`;
+  }
+  return s + `<polygon points="0,1480 ${W},1450 ${W},${H} 0,${H}" fill="#151A2C"/>`;
+}
+function beacon(t, x, y) {
+  const a = (t * 260) % 360;
+  return `<g transform="translate(${x},${y})"><g transform="rotate(${a})" opacity=".22"><polygon points="0,0 1900,-260 1900,260" fill="${C.RED}"/></g>
+    <polygon points="-50,10 50,10 40,-60 -40,-60" fill="${C.RED}" stroke="${C.INK}" stroke-width="8"/><polygon points="-70,10 70,10 70,34 -70,34" fill="#3A3346" stroke="${C.INK}" stroke-width="7"/></g>`;
+}
+function phone(t) {
+  const flag = outBack(seg(t, 1.75, 2.0));
+  const pulse = 1 + 0.05 * Math.sin(t * 14);
+  return `<g transform="translate(540,940) rotate(-3)">
+    <polygon points="-300,-470 300,-476 306,470 -296,476" fill="#1C1A22" stroke="${C.INK}" stroke-width="12" stroke-linejoin="round"/>
+    <polygon points="-268,-420 270,-424 274,420 -266,424" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="6"/>
+    <polygon points="-268,-420 270,-424 270,-340 -268,-336" fill="#3A3346"/>
+    ${txt(-240, -366, 'Inbox', 34, {anchor:'start', stroke:false})}
+    ${txt(-236, -270, 'Byte Lane Shop', 38, {anchor:'start', fill:C.INK, stroke:false})}
+    ${txt(-236, -228, 'noreply@shop.example', 28, {anchor:'start', fill:'#6A6478', stroke:false, font:MONO, weight:700})}
+    <path d="M-236,-196 L236,-198" stroke="#C9C0AA" stroke-width="4"/>
+    ${txt(-236, -130, 'Forgot your password?', 40, {anchor:'start', fill:C.INK, stroke:false})}
+    ${txt(-236, -40, 'Hi Ryan! No worries.', 34, {anchor:'start', fill:'#3A3346', stroke:false, weight:700})}
+    ${txt(-236, 20, 'Your password is:', 34, {anchor:'start', fill:'#3A3346', stroke:false, weight:700})}
+    <g transform="translate(0,130) scale(${pulse})"><polygon points="-220,-66 220,-70 226,62 -214,66" fill="#FFE1DA" stroke="${C.RED}" stroke-width="9" stroke-linejoin="round"/>
+    ${txt(0, 26, 'ryan123', 92, {fill:C.INK, stroke:false, font:MONO, weight:800})}</g>
+    ${txt(-236, 290, 'Love, the Shop team', 30, {anchor:'start', fill:'#6A6478', stroke:false, weight:700})}
+    ${flag > 0 ? `<g transform="translate(200,40) rotate(${14 - 14 * flag}) scale(${flag})"><path d="M0,0 L0,-230" stroke="${C.INK}" stroke-width="12"/><polygon points="0,-230 150,-200 0,-150" fill="${C.RED}" stroke="${C.INK}" stroke-width="8" stroke-linejoin="round"/></g>` : ''}
+  </g>
+  <polygon points="300,1380 470,1300 560,1330 620,1420 600,1600 330,1600" fill="${C.SKIN}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+  <polygon points="250,1600 640,1600 660,1920 230,1920" fill="#6E6B45" stroke="${C.INK}" stroke-width="9"/>`;
+}
+function vaultSet(t) {
+  return `${firewallRoom('#161C30')}
+   <g transform="translate(-60,560)"><polygon points="0,-260 180,-330 300,-180 300,180 180,330 0,260" fill="${C.STEEL}" stroke="${C.INK}" stroke-width="12" stroke-linejoin="round"/>
+   <polygon points="60,-150 180,-200 240,-100 240,100 180,200 60,150" fill="${C.STEEL2}" stroke="${C.INK}" stroke-width="8"/></g>
+   <g transform="translate(540,190) rotate(-2)">${quad(-330, -50, 660, 96, C.PAPER, 8)}${txt(0, 18, 'BYTE LANE BANK · VAULT', 44, {fill:C.INK, stroke:false})}</g>
+   ${txt(540, 290, '(fictional, obviously)', 30, {fill:'#9AA3BD', stroke:false, weight:700})}`;
+}
+
+// ---------- scenes ----------
+function sceneHook(t, f) {
+  const bz = outBack(seg(t, 0.15, 0.4));
+  return `<rect width="${W}" height="${H}" fill="#2A1724"/>${phone(t)}${beacon(t, 980, 600)}
+   <g filter="url(#boil)"><g transform="translate(${-260 + 330 * bz},1300) rotate(10)">${baz(0, 0, 0.95, 'alarm', talk('B1', f, t), -40, -110, true)}</g></g>
+   <polygon points="${380 + 30 * Math.sin(t * 3)},960 ${780 + 30 * Math.sin(t * 3)},990 ${700},1320 ${0},1700" fill="${C.LAMP}" opacity=".22"/>
+   ${txt(540, 300, 'THIS EMAIL IS', 104, {sw: 22})}${txt(540, 420, 'A <tspan fill="' + C.RED + '">RED FLAG</tspan>', 112, {sw: 22})}`;
+}
+function sceneVault(t, f) {
+  const sneak = seg(t, B.vault, B.yank - 0.2), gx = 120 + 230 * outCubic(sneak);
+  const dr = outBack(seg(t, B.yank, B.yank + 0.35));
+  const zz = [0, 1, 2].map(i => { const p = ((t * 0.7 + i / 3) % 1); return txt(860 + 60 * p + i * 10, 420 - 140 * p, 'Z', 40 + 30 * p, {fill:'#B9C4E6', extra:`opacity="${(1 - p).toFixed(2)}"`}); }).join('');
+  return `${vaultSet(t)}<g filter="url(#boil)">
+   ${nani(700, 560, 0.82, t < B.yank ? 'asleep' : 'stern', 0, dr * 0.9)}
+   ${glitch(gx, 1040, 1.0, t < B.yank ? 'sly' : 'wide', 20 - 70 * dr, -60 - 30 * dr, sneak < 1 ? t * 9 : 0)}
+   </g>${t < B.yank ? zz : txt(860, 380, '!', 120, {fill:C.YEL})}`;
+}
+function sceneDrawer(t, f) {
+  const k = outCubic(seg(t, B.open, B.open + 0.5));
+  let cards = '';
+  ['ryan', 'raj', 'zara', 'dash', 'ben'].forEach((u, i) => {
+    const y = 720 + i * 140 - 300 * (1 - k), h = fakeHash(i * 13 + 5);
+    cards += `<g transform="translate(540,${y}) rotate(${(i % 2 ? 1.5 : -1.5)})">${quad(-430, -62, 860, 124, C.PAPER, 7)}
+      ${txt(-400, -18, 'USER: ' + u, 30, {anchor:'start', fill:'#6A6478', stroke:false, font:MONO, weight:700})}
+      ${txt(-400, 38, short(h, 30), 38, {anchor:'start', fill:C.INK, stroke:false, font:MONO, weight:800})}</g>`;
+  });
+  const q = outBack(seg(t, L.G2.start + 0.3, L.G2.start + 0.6));
+  return `<rect width="${W}" height="${H}" fill="#2B1A12"/>
+   <polygon points="40,560 1040,540 1060,1420 20,1440" fill="${NN.WAL_SH}" stroke="${C.INK}" stroke-width="12"/>
+   <polygon points="80,600 1000,584 1010,1380 70,1396" fill="#3A2416"/>
+   <g filter="url(#boil)">${cards}
+   <g transform="translate(860,${430 - 20 * Math.sin(t * 6)})">${glitchHead(t < L.G2.start ? 'sly' : 'wide')}</g></g>
+   ${q > 0 ? txt(640, 380, '?!', 150 * q, {fill:C.LIME}) : ''}
+   ${txt(330, 420, 'PASSWORDS', 64, {fill:C.YEL})}`;
+}
+function sceneBaz(t, f) {
+  return `${firewallRoom()}<g filter="url(#boil)">
+   ${baz(620, 640, 1.25, 'squint', talk('B2', f, t), 30, -30, true)}
+   ${glitch(170, 1150, 0.9, 'wide', 120, -120)}</g>`;
+}
+function board(t) {
+  const sa = outBack(seg(t, B.salt - 0.1, B.salt + 0.2)), sc = seg(t, B.scramble, B.scramble + 0.8);
+  const out = outBack(seg(t, B.scramble + 0.6, B.scramble + 0.9)), nb = outBack(seg(t, B.scramble + 1.0, B.scramble + 1.3));
+  const lg = outBack(seg(t, B.login, B.login + 0.3)), lh = outBack(seg(t, B.login + 0.8, B.login + 1.1));
+  const ok = outBack(seg(t, B.compare + 0.3, B.compare + 0.55));
+  const shakeX = t > B.salt && t < B.salt + 0.5 ? 10 * Math.sin(t * 60) : 0;
+  const spin = sc > 0 && sc < 1 ? (t * 900) % 360 : 0;
+  let s = `<polygon points="410,330 1050,322 1056,1330 404,1338" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="10" stroke-linejoin="round"/>
+   ${txt(730, 400, 'HOW GOOD SITES STORE IT', 36, {fill:C.INK, stroke:false})}
+   <g transform="translate(560,480)">${quad(-120, -40, 240, 80, '#FFFFFF', 6)}${txt(0, 16, 'ryan123', 44, {fill:C.INK, stroke:false, font:MONO, weight:800})}</g>`;
+  if (sa > 0) s += `<g transform="translate(${860 + shakeX},480) scale(${sa}) rotate(${shakeX * 2})"><polygon points="-40,-50 40,-50 50,50 -50,50" fill="#FFFFFF" stroke="${C.INK}" stroke-width="6"/><polygon points="-30,-74 30,-74 40,-50 -40,-50" fill="#B9B4C8" stroke="${C.INK}" stroke-width="6"/>${txt(0, 16, 'SALT', 26, {fill:C.INK, stroke:false})}</g>
+     ${txt(730, 496, '+', 70, {fill:C.INK, stroke:false})}${txt(860, 570, 'x7Q (random)', 26, {fill:'#6A6478', stroke:false, font:MONO, weight:700})}`;
+  s += `<g transform="translate(730,690)"><polygon points="-110,-90 110,-90 80,70 -80,70" fill="#DDEBF2" stroke="${C.INK}" stroke-width="8" stroke-linejoin="round"/>
+     <g transform="rotate(${spin})"><path d="M-50,0 L50,0 M0,-30 L0,30" stroke="${C.INK}" stroke-width="10"/></g>
+     <polygon points="-90,70 90,70 100,120 -100,120" fill="#3A3346" stroke="${C.INK}" stroke-width="7"/>${txt(0, 108, 'ONE-WAY', 30, {fill:C.YEL, stroke:false})}</g>`;
+  if (out > 0) s += `<g transform="translate(730,880) scale(${out})">${quad(-300, -38, 600, 76, '#FFFFFF', 6)}${txt(0, 14, short(HA, 21), 36, {fill:C.INK, stroke:false, font:MONO, weight:800})}</g>
+     ${txt(730, 960, 'can’t be turned back', 30, {fill:C.RED, stroke:false})}`;
+  if (nb > 0) s += `<g transform="translate(730,1030) scale(${nb})">${txt(0, 0, 'SAME password, other user:', 28, {fill:'#6A6478', stroke:false})}${txt(0, 44, short(HB, 21), 34, {fill:C.INK, stroke:false, font:MONO, weight:800})}</g>`;
+  if (lg > 0) s += `<g transform="translate(730,1150) scale(${lg})">${quad(-300, -40, 600, 80, C.YEL, 6)}${txt(0, 14, 'LOGIN: ryan123 → scramble', 32, {fill:C.INK, stroke:false})}</g>`;
+  if (lh > 0) s += `<g transform="translate(640,1250) scale(${lh})">${txt(0, 12, short(HA, 21), 34, {fill:C.INK, stroke:false, font:MONO, weight:800})}</g>`;
+  if (ok > 0) s += `<g transform="translate(975,1200) rotate(-12) scale(${ok})"><polygon points="-80,-44 80,-48 84,40 -78,44" fill="${C.GREEN}" stroke="${C.INK}" stroke-width="7"/>${txt(0, 14, 'MATCH', 36, {fill:'#fff', stroke:false})}</g>`;
+  return s;
+}
+function sceneNani(t, f) {
+  const point = t > B.salt - 0.2 ? -120 : -40;
+  return `${firewallRoom()}<g filter="url(#boil)">${board(t)}
+   ${nani(210, 560, 0.62, 'calm', talk('N1', f, t), 0, 20, point)}
+   ${glitch(170, 1240, 0.55, 'sad', 30, -30)}</g>`;
+}
+function sceneCrank(t, f) {
+  const a = (step2(t) * 120) % 360, n = 1 + Math.floor((t - B.crank) / 0.6);
+  const sweat = [0, 1, 2].map(i => { const p = (t * 1.3 + i / 3) % 1; return `<polygon points="${260 + i * 40},${720 + 120 * p} ${272 + i * 40},${744 + 120 * p} ${248 + i * 40},${744 + 120 * p}" fill="#8FD3FF" stroke="${C.INK}" stroke-width="3"/>`; }).join('');
+  return `${firewallRoom()}<g filter="url(#boil)">
+   <g transform="translate(640,820)"><polygon points="-220,-260 220,-270 240,300 -230,310" fill="${C.STEEL}" stroke="${C.INK}" stroke-width="10" stroke-linejoin="round"/>
+    ${txt(0, -190, 'GUESS-O-MATIC', 46, {fill:C.YEL})}
+    <polygon points="-170,-140 170,-144 172,-20 -168,-16" fill="#0E1A12" stroke="${C.INK}" stroke-width="7"/>
+    ${txt(0, -60, 'GUESSES: ' + String(n).padStart(4, '0'), 44, {fill:C.LIME, stroke:false, font:MONO, weight:800})}
+    ${txt(0, 60, 'bcrypt:', 34, {fill:C.PAPER, stroke:false})}${txt(0, 110, 'SLOW ON PURPOSE', 40, {fill:C.YEL, stroke:false})}
+    <g transform="translate(-160,300) rotate(${a})"><path d="M0,0 L0,-110" stroke="${C.INK}" stroke-width="16"/><rect x="-18" y="-140" width="36" height="40" fill="${C.RED}" stroke="${C.INK}" stroke-width="6"/></g></g>
+   ${glitch(150, 940, 0.95, 'strain', -40 + 15 * Math.sin(t * 6), -55 + 12 * Math.sin(t * 6))}${sweat}
+   ${nani(960, 1000, 0.36, 'smug', 0)}</g>`;
+}
+function sceneSticky(t, f) {
+  const p = outBack(seg(t, B.sticky, B.sticky + 0.3));
+  const items = ['Password manager', 'Unique password per site', '2FA on'];
+  let s = '';
+  items.forEach((it, i) => {
+    const k = outBack(seg(t, B.checks[i], B.checks[i] + 0.25));
+    s += `<g transform="translate(-340,${-10 + i * 105})">${k > 0 ? `<g transform="scale(${k})"><path d="M-30,-10 L-8,16 L34,-34" fill="none" stroke="${C.GREEN}" stroke-width="14" stroke-linejoin="round"/></g>` : `<rect x="-30" y="-34" width="56" height="56" fill="none" stroke="${C.INK}" stroke-width="6"/>`}
+      ${txt(60, 6, it, 48, {anchor:'start', fill:C.INK, stroke:false})}</g>`;
+  });
+  return `${firewallRoom()}<g filter="url(#boil)">
+   ${baz(880, 1220, 0.75, 'stern', talk('B3', f, t), 30, -150)}
+   <g transform="translate(540,${740}) rotate(-2) scale(${p})">
+    <polygon points="-440,-330 440,-340 450,380 -430,390" fill="${C.YEL}" stroke="${C.INK}" stroke-width="10" stroke-linejoin="round"/>
+    <polygon points="-120,-360 120,-362 116,-310 -118,-306" fill="#EDE3C8" opacity=".85"/>
+    ${txt(0, -230, 'SITE EMAILED YOUR PASSWORD?', 44, {fill:C.INK, stroke:false})}
+    ${txt(0, -150, 'CHANGE IT TONIGHT.', 62, {fill:C.RED, stroke:false})}
+    <path d="M-380,-100 L380,-104" stroke="${C.INK}" stroke-width="5"/>
+    ${s}
+    ${txt(0, 320, 'Good sites store salted, slow hashes (bcrypt / Argon2)', 30, {fill:'#3A3346', stroke:false, weight:700})}
+   </g></g>`;
+}
+function sceneEnd(t, f) {
+  const typed = 'ryan1234'.slice(0, Math.max(0, Math.min(8, Math.floor((t - (B.typing - 1.6)) / 0.18) + 1)));
+  const no = outBack(seg(t, B.no, B.no + 0.18));
+  const e = t >= B.no ? 'shock' : t > L.R1.end ? 'smug' : 'panic';
+  const arm = seg(t, B.no - 0.35, B.no);
+  const cursor = Math.floor(t * 3) % 2 ? '|' : '';
+  return `${firewallRoom()}<g filter="url(#boil)">
+   ${baz(950, 640, 0.6, 'squint', 0, 20, -20)}
+   ${ryan(540, 640, 1.0, e, talk('R1', f, t))}
+   <g transform="translate(540,1180)"><polygon points="-380,-300 380,-306 384,140 -376,146" fill="#2B2B33" stroke="${C.INK}" stroke-width="12" stroke-linejoin="round"/>
+    <polygon points="-340,-262 340,-266 342,104 -338,108" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="6"/>
+    ${txt(0, -190, 'CHANGE PASSWORD', 44, {fill:C.INK, stroke:false})}
+    ${quad(-280, -120, 560, 110, '#FFFFFF', 6)}
+    ${txt(-250, -46, esc(typed) + cursor, 60, {anchor:'start', fill:C.INK, stroke:false, font:MONO, weight:800})}
+    ${quad(-120, 20, 240, 64, C.GREEN, 6)}${txt(0, 64, 'SAVE', 34, {fill:'#fff', stroke:false})}
+    <polygon points="-440,146 440,140 480,220 -480,226" fill="#3A3346" stroke="${C.INK}" stroke-width="10" stroke-linejoin="round"/>
+    ${no > 0 ? `<g transform="translate(120,-70) rotate(-8) scale(${no})"><polygon points="-150,-110 150,-116 156,100 -146,106" fill="${C.PINK}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>${txt(0, 50, 'NO.', 130, {fill:C.INK, stroke:false})}</g>` : ''}
+   </g>
+   ${arm > 0 ? `<g transform="translate(${1200 - 420 * outCubic(arm)},${1060})"><polygon points="0,-14 600,-14 600,14 0,14" fill="${NN.WAL_SH}" stroke="${C.INK}" stroke-width="7"/><polygon points="-40,-30 10,-26 14,30 -36,36" fill="${NN.FACE}" stroke="${C.INK}" stroke-width="7"/></g>` : ''}</g>`;
+}
+function scene(t, f) {
+  if (t < B.vault) return sceneHook(t, f);
+  if (t < B.open) return sceneVault(t, f);
+  if (t < L.B2.start - 0.05) return sceneDrawer(t, f);
+  if (t < B.nani) return sceneBaz(t, f);
+  if (t < B.crank) return sceneNani(t, f);
+  if (t < B.sticky) return sceneCrank(t, f);
+  if (t < B.ryan) return sceneSticky(t, f);
+  return sceneEnd(t, f);
+}
+// ---------- captions ----------
+const COL = { baz:'#FFFFFF', glitch:C.LIME, nani:C.PINK, ryan:C.YEL };
+const CHUNKS = (() => {
+  const out = [];
+  for (const l of TL.lines) {
+    let cur = null;
+    for (const w of l.words.filter(w => !isTag(w))) {
+      if (!cur) cur = { words: [], start: w.start, speaker: l.speaker };
+      cur.words.push(w); cur.end = w.end;
+      if (cur.words.length >= 3 || /[.?!,]$/.test(w.text)) { out.push(cur); cur = null; }
+    }
+    if (cur) out.push(cur);
+  }
+  return out;
+})();
+function captions(t) {
+  const i = CHUNKS.findIndex((c, k) => t >= c.start - 0.04 && t < (CHUNKS[k + 1] ? Math.min(CHUNKS[k + 1].start - 0.04, c.end + 0.6) : c.end + 0.6));
+  if (i < 0) return '';
+  const c = CHUNKS[i];
+  const pop = outBack(seg(t, c.start - 0.04, c.start + 0.08));
+  const spans = c.words.map(w => `<tspan fill="${t >= w.start ? COL[c.speaker] : '#B9B4C8'}">${esc(w.text.replace(/^\.\.\./, '').toUpperCase())}</tspan>`).join(' ');
+  return `<g transform="translate(540,1560) scale(${0.85 + 0.15 * pop})">${txt(0, 0, spans, 72, {sw: 16})}</g>`;
+}
+const DEFS = `<defs>
+<filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0 0.09  0 0 0 0.09 0"/></filter>
+</defs>`;
+function render(f) {
+  const t = f / FPS;
+  const sc = scene(t, f);
+  const [sx, sy] = shake(t);
+  const label = t < 3 ? `<g transform="translate(540,170)"><polygon points="-230,-40 230,-44 236,14 -228,18" fill="${C.INK}"/>${txt(0, 0, 'PASSWORD SECURITY', 34, {fill:C.YEL, stroke:false})}</g>`
+    : `<g transform="translate(60,110)"><polygon points="0,-40 650,-44 656,14 0,18" fill="${C.INK}"/>${txt(18, 0, 'FIREWALL FILES · EP03 · PASSWORD SECURITY', 28, {fill:C.YEL, stroke:false, anchor:'start'})}</g>`;
+  document.getElementById('s').innerHTML = DEFS +
+    `<g transform="translate(${sx},${sy}) translate(540,960) scale(1.04) translate(-540,-960)">${sc}</g>${label}${captions(t)}<rect width="${W}" height="${H}" filter="url(#grain)"/>`;
+  document.getElementById('turb').setAttribute('seed', 1 + Math.floor(f / 2) % 6);
+}
+window.setFrame = render;
+window.TOTAL = Math.round(TL.duration * FPS);
+</script></body></html>
