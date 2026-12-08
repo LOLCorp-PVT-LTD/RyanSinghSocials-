@@ -15,7 +15,10 @@ Goal: tomorrow's episode is rendered, hosted and queued on Buffer before tomorro
     - The loop stays open until 20 s or later.
     - Use a different hook pattern from yesterday's.
 
-    For new weeks, write 3 hook options per episode, score them, and use the best. Check it isn't "Did you know", "Stop scrolling" or a slow intro.
+    - **Lead with the fear (Ryan, 8 Dec).** The first spoken line and the hook text name what the viewer stands to lose, as a loss to *them*: their account, money, data, job, app, weekend or reputation. Second person, present tense, concrete. E.g. "Your password is already on a hacker's list." / "This one line could empty your shop's till." / "Your AI just shipped a bug to every customer." Pre-written week hooks that open on a joke or a character get rewritten into this shape, and the joke moves to the second beat.
+    - **The fear must be true.** It's a real risk, stated as a risk ("could", "if"), never an invented statistic, a fake breach or incident, a named real company or person, or a claim the episode doesn't back up. The fix arrives by the end, so the viewer leaves safer, not just scared. No real-world tragedies, no health or safety scares, no "you'll be fired" doom about jobs or AI replacing people.
+
+    For new weeks, write 3 hook options per episode, score them (fear stake clear on mute in 1 s, true, specific, different from yesterday's pattern), and use the best. Check it isn't "Did you know", "Stop scrolling" or a slow intro.
 5. **Audio edit.** Copy `production/ep01/build_audio.py` and adapt the LINES/GAP tables. Must end ≤ 29.7 s.
 6. **Animate.** Copy `production/ep01/index.html` + `render.js`. Reuse the rigs in `characters/`. Build the episode's own set and props. Render stills first and look at them, then do the full render.
 7. **QC gate** (`production/workflow.md`): 30.0 s, 1080×1920, 24 fps, H.264/AAC, −14 LUFS ±1. Hook text ≤ 6 words, readable muted. Captions match VO. Code on screen is correct, with ligatures off. No gradients. Fictional systems only.
