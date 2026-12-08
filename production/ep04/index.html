@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>text{font-variant-ligatures:none;font-feature-settings:'calt' 0,'liga' 0}html,body{margin:0;background:#141018;overflow:hidden}svg{display:block}</style>
+</head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../../characters/ryan/ryan.js"></script>
+<script src="../../characters/raj/raj.js"></script>
+<script src="../../characters/botley/botley.js"></script>
+<script>
+// EP04 "Uncle Raj vibe-coded his checkout" — every frame is a pure function of the frame number.
+const FPS = 24, W = 1080, H = 1920;
+const TL = window.TL;
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const B = TL.beats;
+const C = { INK:'#141018', PAPER:'#F3E9D2', NIGHT:'#1B2238', NIGHT2:'#232B47', RED:'#E8412C', YEL:'#FFD23F', LIME:'#B6FF3B',
+  PINK:'#FF9CC2', GREEN:'#3FBF6F', LAMP:'#FFE9A8', STEEL:'#5A6378', STEEL2:'#3E4558', SKIN:'#C98B62' };
+const MONO = "JetBrains Mono, DejaVu Sans Mono, monospace";
+const SANS = "Inter Display, Inter, sans-serif";
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = x => 1 - Math.pow(1 - x, 3);
+const outBack = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const step2 = t => Math.floor(t * FPS / 2) * 2 / FPS;
+const isTag = w => w.tag || /^\[|\]$/.test(w.text);
+const wordAt = (id, t) => L[id].words.find(w => !isTag(w) && t >= w.start && t <= w.end + 0.02);
+function talk(id, f, t) {
+  if (!L[id] || t < L[id].start || t > L[id].end || !wordAt(id, t)) return 0;
+  return [2, 1, 2, 1, 0, 2][Math.floor(f / 2) % 6];
+}
+function shake(t) {
+  let x = 0, y = 0;
+  for (const [at, amp] of [[0, 22], ...B.reels.map(x => [x, 6]), [B.sticky, 8], [B.no, 22]]) {
+    const d = t - at; if (d < 0 || d > 0.5) continue;
+    const a = amp * Math.exp(-d * 9);
+    x += a * Math.sin(d * 95); y += a * Math.cos(d * 77);
+  }
+  return [x, y];
+}
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const txt = (x, y, s, size, o = {}) =>
+  `<text x="${x}" y="${y}" font-family="${o.font||SANS}" font-weight="${o.weight||900}" font-size="${size}" fill="${o.fill||C.PAPER}" ${o.stroke!==false?`stroke="${o.stroke||C.INK}" stroke-width="${o.sw||Math.round(size/5)}" paint-order="stroke" stroke-linejoin="round"`:''} text-anchor="${o.anchor||'middle'}" ${o.extra||''}>${s}</text>`;
+const quad = (x, y, w, h, fill, sw = 7, j = 4) =>
+  `<polygon points="${x},${y + j * 0.3} ${x + w},${y} ${x + w + j * 0.4},${y + h} ${x - j * 0.2},${y + h - j * 0.2}" fill="${fill}" stroke="${C.INK}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+
+// ---------- characters ----------
+const ryan = (x, y, s, e, tk) => `<g transform="translate(${x},${y}) scale(${s})"><g transform="translate(0,-34)">${body()}</g>${head(e, tk)}</g>`;
+const raj = (x, y, s, e, tk, armAng = 30, phone = true) =>
+  `<g transform="translate(${x},${y}) scale(${s})">${rajArm(-1, armAng, phone)}${rajBody()}${rajArm(1, -20, false)}${rajHead(e, tk)}</g>`;
+const botley = (x, y, s, e, tk, o = {}) =>
+  `<g transform="translate(${x},${y}) scale(${s}) rotate(${o.tilt || 0})">${botleyArm(-1, o.la ?? 20)}${botleyBody(o.badge || '')}${botleyArm(1, o.ra ?? -20)}${botleyHead(e, tk, o.screen ?? null)}</g>`;
+
+// ---------- sets & props ----------
+function bakery() {
+  let s = `<rect width="${W}" height="${H}" fill="#F0C987"/>`;
+  for (let i = 0; i < 12; i++) s += `<polygon points="${i * 96},0 ${i * 96 + 48},0 ${i * 96 + 48},1500 ${i * 96},1500" fill="#E8B96E"/>`;
+  s += `<polygon points="0,1180 ${W},1160 ${W},1500 0,1500" fill="#8B5A3C" stroke="${C.INK}" stroke-width="10"/>
+   <polygon points="0,1160 ${W},1140 ${W},1190 0,1210" fill="#B07A45" stroke="${C.INK}" stroke-width="8"/>
+   <polygon points="0,1500 ${W},1480 ${W},${H} 0,${H}" fill="#5A3826"/>`;
+  return s;
+}
+function croissant(x, y, r, s = 1) {
+  return `<g transform="translate(${x},${y}) rotate(${r}) scale(${s})"><polygon points="-60,10 -40,-20 -14,-30 14,-30 40,-20 60,10 34,4 14,-6 -14,-6 -34,4" fill="#E9A646" stroke="${C.INK}" stroke-width="6" stroke-linejoin="round"/>
+   <path d="M-24,-26 L-18,-4 M0,-30 L0,-6 M24,-26 L18,-4" stroke="#B97422" stroke-width="5"/></g>`;
+}
+function till(t, crack = 1) {
+  const blink = Math.floor(t * 6) % 2;
+  let s = `<g transform="translate(540,760) rotate(-2)">
+   <polygon points="-420,-300 420,-310 430,300 -414,310" fill="#2B2B33" stroke="${C.INK}" stroke-width="14" stroke-linejoin="round"/>
+   <polygon points="-380,-262 380,-270 386,262 -376,268" fill="${blink ? '#3A0C10' : '#2A080B'}" stroke="${C.INK}" stroke-width="6"/>
+   ${txt(-340, -170, 'TypeError:', 52, {anchor:'start', fill:'#FF6B5E', stroke:false, font:MONO, weight:800})}
+   ${txt(-340, -80, 'cart.applyDiscountMagic', 50, {anchor:'start', fill:'#FFFFFF', stroke:false, font:MONO, weight:800})}
+   ${txt(-340, 0, 'is not a function', 50, {anchor:'start', fill:'#FF6B5E', stroke:false, font:MONO, weight:800})}
+   <g transform="translate(0,150)">${quad(-150, -50, 300, 100, C.GREEN, 8)}${txt(0, 18, 'PAY', 56, {fill:'#fff', stroke:false})}</g>`;
+  if (crack > 0) s += `<path d="M120,150 L60,60 L90,-20 L20,-120 M120,150 L220,90 L300,120 L370,40 M120,150 L180,250 M120,150 L20,210 L-80,190" fill="none" stroke="#FFFFFF" stroke-width="5" opacity="${crack}"/>`;
+  return s + `</g><polygon points="400,1080 680,1080 700,1160 380,1160" fill="#2B2B33" stroke="${C.INK}" stroke-width="10"/>`;
+}
+function hand(x, y, r) {
+  return `<g transform="translate(${x},${y}) rotate(${r})"><polygon points="-40,0 40,0 46,300 -46,300" fill="#3D7BFF" stroke="${C.INK}" stroke-width="9"/>
+   <polygon points="-44,-80 30,-86 44,0 -40,4" fill="#C98B62" stroke="${C.INK}" stroke-width="8" stroke-linejoin="round"/><polygon points="-14,-170 14,-172 18,-84 -16,-82" fill="#C98B62" stroke="${C.INK}" stroke-width="8" stroke-linejoin="round"/></g>`;
+}
+
+// ---------- scenes ----------
+function sceneHook(t, f) {
+  const fly = [[-1, 0.3, 260], [1, 0.1, 300], [-1, 0.5, 200], [1, 0.4, 340], [1, 0.7, 220]].map(([d, d0, h], i) => {
+    const p = clamp((t - 0.1 - d0 * 0.3) / 1.6);
+    return p > 0 && p < 1 ? croissant(540 + d * (120 + 520 * p), 1080 - h * 4 * p * (1 - p) * 1.5 - 60 * p, d * 540 * p, 1.1) : '';
+  }).join('');
+  const press = t < 0.25 ? 1 - t / 0.25 : 0;
+  return `${bakery()}<g filter="url(#boil)">${till(t, clamp(t / 0.15))}${hand(560 + 30 * press, 1000 + 60 * press, -12)}
+   ${ryan(140, 1330, 0.85, 'deadpan', talk('R1', f, t))}</g>${fly}
+   ${txt(540, 300, 'THE AI', 120, {sw: 24})}${txt(540, 430, 'MADE THIS UP', 120, {fill:'#FF6B5E', sw: 24})}`;
+}
+function sceneRaj(t, f) {
+  const k = outBack(seg(t, B.raj, B.raj + 0.3));
+  return `${bakery()}<g filter="url(#boil)"><g transform="translate(540,500) scale(0.55) translate(-540,-760)">${till(t)}</g>
+   ${botley(820, 820, 0.78, 'happy', 0, {badge:'CEO', la: 30, ra: -150})}
+   ${raj(-300 + 640 * k, 1000, 1.05, 'beam', talk('J1', f, t), 40 + 15 * Math.sin(t * 8))}</g>`;
+}
+function sceneBotley(t, f) {
+  const proud = t >= B.confident;
+  const e = t < L.B1.start + 0.6 ? 'gasp' : proud ? 'proud' : 'happy';
+  const scroll = ((t - B.confident) * 900) % 2200;
+  const disc = '* may be invented · not checked against any docs · confidence is not accuracy · please test before use · this disclaimer scrolls at 4x speed so nobody reads it';
+  return `<rect width="${W}" height="${H}" fill="#1E4D4A"/>
+   ${[...Array(10)].map((_, i) => `<path d="M${i * 120 - 40},0 L${i * 120 + 200},${H}" stroke="#235955" stroke-width="40"/>`).join('')}
+   <g filter="url(#boil)">${botley(540, 760, 1.45, e, talk('B1', f, t), {badge:'CEO', la: proud ? -150 : 20, ra: proud ? 150 : -20, tilt: proud ? -4 : 0})}</g>
+   ${proud ? `<g transform="translate(540,360) rotate(-3) scale(${outBack(seg(t, B.confident, B.confident + 0.25))})">${quad(-380, -70, 760, 140, C.YEL, 9)}${txt(0, 30, '100% CONFIDENT', 84, {fill:C.INK, stroke:false})}</g>
+     <svg x="120" y="440" width="840" height="50"><rect width="840" height="50" fill="${C.INK}"/>${txt(840 - scroll, 34, disc, 24, {anchor:'start', fill:'#B9B4C8', stroke:false, weight:700})}</svg>` : ''}`;
+}
+function reel(x, y, word, landAt, t, i) {
+  const pool = ['cart.', 'apply', 'Discount', 'Magic', 'please', 'banana', 'Coupon', 'total', 'Sparkle', 'get'];
+  const spinning = t < landAt;
+  const shown = spinning ? pool[(Math.floor(t * 18) + i * 3) % pool.length] : word;
+  const pop = outBack(seg(t, landAt, landAt + 0.2));
+  return `<g transform="translate(${x},${y})"><polygon points="-110,-90 110,-92 112,90 -108,92" fill="#F7F4EA" stroke="${C.INK}" stroke-width="8"/>
+    ${spinning ? `<path d="M-90,-50 L90,-50 M-90,50 L90,50" stroke="#C9C0AA" stroke-width="5"/>` : ''}
+    <g transform="scale(${spinning ? 1 : 0.9 + 0.1 * pop})">${txt(0, 16, shown, shown.length > 6 ? 38 : 46, {fill: spinning ? '#9A93A8' : C.INK, stroke:false, font:MONO, weight:800})}</g>
+    ${!spinning ? txt(0, 140, 'likely', 30, {fill:'#7BF2C4', stroke:false}) : ''}</g>`;
+}
+function sceneInside(t, f) {
+  const words = ['cart.', 'apply', 'Discount', 'Magic'];
+  const lit = seg(t, B.docs, B.docs + 0.3);
+  return `<rect width="${W}" height="${H}" fill="#10302A"/>
+   ${[...Array(40)].map((_, i) => `<path d="M0,${i * 48} L${W},${i * 48}" stroke="#0B241F" stroke-width="6"/>`).join('')}
+   ${txt(540, 330, 'INSIDE BOTLEY', 64, {fill:'#7BF2C4'})}
+   <g filter="url(#boil)"><polygon points="40,430 1040,420 1050,780 30,790" fill="#C94F3A" stroke="${C.INK}" stroke-width="12" stroke-linejoin="round"/>
+   ${txt(540, 480, 'NEXT-WORD MACHINE', 40, {fill:C.YEL, stroke:false})}
+   ${words.map((w, i) => reel(165 + i * 250, 620, w, B.reels[i], t, i)).join('')}
+   <g transform="translate(540,940)">${txt(0, 0, words.slice(0, B.reels.filter(r => t >= r).length).join('') + (t >= B.reels[3] ? '()' : ''), 52, {fill:'#FFFFFF', stroke:false, font:MONO, weight:800})}</g>
+   <g transform="translate(780,1180)"><polygon points="-200,-150 200,-156 206,200 -194,206" fill="#6B4029" stroke="${C.INK}" stroke-width="10"/>
+    ${[0, 1, 2, 3, 4].map(i => `<polygon points="${-170 + i * 70},-110 ${-120 + i * 70},-112 ${-118 + i * 70},40 ${-168 + i * 70},42" fill="${['#3D7BFF','#E8412C','#FFD23F','#7BF2C4','#C2185B'][i]}" stroke="${C.INK}" stroke-width="5"/>`).join('')}
+    ${txt(0, 120, 'DOCS', 64, {fill:C.PAPER})}
+    <path d="M-200,-150 L-120,-60 M-200,-150 L-200,-40 M-200,-150 L-150,-100 L-200,-90" stroke="#E6E2EE" stroke-width="3" fill="none"/>
+    <path d="M206,-156 L130,-80 M206,-156 L206,-50" stroke="#E6E2EE" stroke-width="3" fill="none"/></g>
+   ${lit > 0 ? `<g transform="translate(780,1080) rotate(-10) scale(${outBack(lit)})">${quad(-170, -40, 340, 80, '#FF6B5E', 7)}${txt(0, 16, 'NEVER OPENED', 38, {fill:'#fff', stroke:false})}</g>` : ''}
+   ${botley(210, 1120, 0.6, t > B.docs ? 'small' : 'proud', 0)}</g>`;
+}
+function editor(t) {
+  const code = 'cart.applyCoupon(code);';
+  const n = clamp(Math.floor((t - B.typing - 0.2) / 0.1), 0, code.length);
+  const ok = outBack(seg(t, B.test, B.test + 0.25));
+  const cur = Math.floor(t * 3) % 2 && n < code.length ? '▌' : '';
+  return `<g transform="translate(540,620)"><polygon points="-470,-260 470,-266 476,250 -464,256" fill="#1C1A22" stroke="${C.INK}" stroke-width="12" stroke-linejoin="round"/>
+   <polygon points="-470,-260 470,-266 470,-206 -470,-200" fill="#3A3346"/>${txt(-440, -220, 'checkout.js', 30, {anchor:'start', fill:'#B9B4C8', stroke:false, font:MONO, weight:700})}
+   ${txt(-430, -130, '// docs: Cart.applyCoupon(code)', 34, {anchor:'start', fill:'#7A8AA0', stroke:false, font:MONO, weight:700})}
+   ${txt(-430, -50, esc(code.slice(0, n)) + cur, 46, {anchor:'start', fill:'#FFFFFF', stroke:false, font:MONO, weight:800})}
+   <polygon points="-440,60 440,56 442,210 -438,214" fill="#0E1A12" stroke="${C.INK}" stroke-width="5"/>
+   ${txt(-410, 110, '$ npm test', 32, {anchor:'start', fill:'#B9B4C8', stroke:false, font:MONO, weight:700})}
+   ${ok > 0 ? `<g transform="translate(-410,170)">${txt(0, 0, '✓ applies coupon SAVE10', 36, {anchor:'start', fill:C.GREEN, stroke:false, font:MONO, weight:800})}</g>` : ''}</g>`;
+}
+function sceneFix(t, f) {
+  const sk = outBack(seg(t, B.sticky, B.sticky + 0.3));
+  const e = t >= L.R4.start ? 'smug' : 'deadpan';
+  return `<rect width="${W}" height="${H}" fill="#2B3550"/>
+   <polygon points="0,1240 ${W},1220 ${W},${H} 0,${H}" fill="#8B5A3C" stroke="${C.INK}" stroke-width="10"/>
+   <g filter="url(#boil)">${editor(t)}
+   <g transform="translate(560,1180) rotate(-4)"><polygon points="-170,-60 0,-40 0,60 -170,40" fill="#F7F4EA" stroke="${C.INK}" stroke-width="7"/><polygon points="0,-40 170,-60 170,40 0,60" fill="#F7F4EA" stroke="${C.INK}" stroke-width="7"/>
+    ${txt(-85, 10, 'DOCS', 34, {fill:C.INK, stroke:false})}<path d="M30,-20 L140,-34 M30,0 L140,-14 M30,20 L120,8" stroke="#9A93A8" stroke-width="5"/></g>
+   ${ryan(220, 1180, 0.72, e, talk('R3', f, t) || talk('R4', f, t))}
+   ${botley(900, 1150, 0.5, t >= L.B2.start ? 'small' : 'happy', talk('B2', f, t))}</g>
+   ${sk > 0 ? `<g transform="translate(560,1000) rotate(3) scale(${sk})"><polygon points="-300,-130 300,-136 306,140 -296,146" fill="${C.YEL}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+     ${txt(0, -60, 'AI writes LIKELY.', 50, {fill:C.INK, stroke:false})}${txt(0, 10, 'You check TRUE.', 50, {fill:'#C2185B', stroke:false})}
+     ${txt(0, 90, 'docs → write it → test it', 38, {fill:'#3A3346', stroke:false})}</g>` : ''}`;
+}
+function sceneEnd(t, f) {
+  const no = t >= B.no;
+  const pounds = t >= L.B3.start ? '£40,000,000,0' : '';
+  const scr = t >= B.spin ? `<text x="0" y="-10" font-family="${MONO}" font-weight="800" font-size="46" text-anchor="middle" fill="#7BF2C4">${pounds.slice(0, Math.floor((t - L.B3.start) * 14))}</text>` : null;
+  const hk = outBack(seg(t, B.no - 0.05, B.no + 0.12));
+  return `${bakery()}<g filter="url(#boil)">
+   ${raj(260, 1000, 0.95, t >= B.no ? 'offended' : 'beam', talk('J2', f, t), 40)}
+   ${botley(760, 760, 0.95, t >= B.spin ? 'spin' : 'happy', talk('B3', f, t), {badge:'CEO', screen: no ? null : scr})}
+   ${ryan(900 - 60 * hk, 1500, 0.8, no ? 'panic' : 'deadpan', talk('R5', f, t))}
+   ${hk > 0 ? `<g transform="translate(${1200 - 440 * hk},${760}) rotate(-8)"><polygon points="0,-60 500,-60 500,60 0,60" fill="#6E6B45" stroke="${C.INK}" stroke-width="9"/><polygon points="-150,-130 20,-140 30,120 -140,130" fill="#C98B62" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/></g>` : ''}</g>
+   ${no ? txt(540, 380, 'NO.', 200 * hk, {fill:C.YEL, sw: 30}) : ''}`;
+}
+function scene(t, f) {
+  if (t < B.raj) return sceneHook(t, f);
+  if (t < B.botley) return sceneRaj(t, f);
+  if (t < B.inside) return sceneBotley(t, f);
+  if (t < B.typing) return sceneInside(t, f);
+  if (t < B.ask) return sceneFix(t, f);
+  return sceneEnd(t, f);
+}
+// ---------- captions ----------
+
+const COL = { ryan:C.YEL, raj:'#FFB36B', botley:'#7BF2C4' };
+const CHUNKS = (() => {
+  const out = [];
+  for (const l of TL.lines) {
+    let cur = null;
+    for (const w of l.words.filter(w => !isTag(w))) {
+      if (!cur) cur = { words: [], start: w.start, speaker: l.speaker };
+      cur.words.push(w); cur.end = w.end;
+      if (cur.words.length >= 3 || /[.?!,]$/.test(w.text)) { out.push(cur); cur = null; }
+    }
+    if (cur) out.push(cur);
+  }
+  return out;
+})();
+function captions(t) {
+  const i = CHUNKS.findIndex((c, k) => t >= c.start - 0.04 && t < (CHUNKS[k + 1] ? Math.min(CHUNKS[k + 1].start - 0.04, c.end + 0.6) : c.end + 0.6));
+  if (i < 0) return '';
+  const c = CHUNKS[i];
+  const pop = outBack(seg(t, c.start - 0.04, c.start + 0.08));
+  const spans = c.words.map(w => `<tspan fill="${t >= w.start ? COL[c.speaker] : '#B9B4C8'}">${esc(w.text.replace(/^\.\.\./, '').toUpperCase())}</tspan>`).join(' ');
+  const len = c.words.map(w => w.text).join(' ').length, fit = Math.min(1, 980 / (len * 72 * 0.62));
+  return `<g transform="translate(540,1560) scale(${(0.85 + 0.15 * pop) * fit})">${txt(0, 0, spans, 72, {sw: 16})}</g>`;
+}
+const DEFS = `<defs>
+<filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0 0.09  0 0 0 0.09 0"/></filter>
+</defs>`;
+function render(f) {
+  const t = f / FPS;
+  const sc = scene(t, f);
+  const [sx, sy] = shake(t);
+  const label = t < 3 ? `<g transform="translate(540,170)"><polygon points="-230,-40 230,-44 236,14 -228,18" fill="${C.INK}"/>${txt(0, 0, 'AI HALLUCINATION', 34, {fill:C.YEL, stroke:false})}</g>`
+    : `<g transform="translate(60,110)"><polygon points="0,-40 650,-44 656,14 0,18" fill="${C.INK}"/>${txt(18, 0, 'AI &amp; GROWTH · EP04 · AI HALLUCINATION', 28, {fill:C.YEL, stroke:false, anchor:'start'})}</g>`;
+  document.getElementById('s').innerHTML = DEFS +
+    `<g transform="translate(${sx},${sy}) translate(540,960) scale(1.04) translate(-540,-960)">${sc}</g>${label}${captions(t)}<rect width="${W}" height="${H}" filter="url(#grain)"/>`;
+  document.getElementById('turb').setAttribute('seed', 1 + Math.floor(f / 2) % 6);
+}
+window.setFrame = render;
+window.TOTAL = Math.round(TL.duration * FPS);
+</script></body></html>
