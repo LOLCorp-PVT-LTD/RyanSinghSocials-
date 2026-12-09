@@ -320,3 +320,25 @@ Rules:
 | EP06 | "Client asks for 'one small change' on a Saturday. What do you say back first? A) Sure B) What exactly? C) Here's a quote" | B, then C. Find out the scope before you price it. |
 | EP07 | "Step one: DNS. What does DNS turn `raysbakes.com` into?" | An IP address. |
 | EP08 | "Now what does `[3, 20, 100].sort()` return?" | `[100, 20, 3]`: it compares "1", "2", "3" as text. |
+
+---
+
+## EP05 FINAL (v3, written 9 Dec for Thu 10 Dec): "Works on my machine"
+**Search phrase:** "works on my machine" (+ Docker container). **Topic label:** DOCKER BASICS. **Hook text:** WORKS LOCALLY. DIES IN PROD. WHY? **Chip (3 s → 20 s):** WHY DOES IT DIE IN PROD?
+
+| ~t | Line | Picture |
+|---|---|---|
+| 0.1 | RYAN *[panicked]*: "It works on my machine! So why is production on fire?" | The Basement. Ben smoking, red screen, clock FRI 5:59 PM. Hook text. |
+| 3 | BEN *[droll]*: "Twenty seconds. Guess." | Ben's dial ticks a 20 s timer. |
+| 4.7 | RYAN *[frantic]*: "Bad wifi? Cosmic rays? Mercury in retrograde?" | Guess cards fly in, each stamped NO. |
+| 8 | RYAN *[determined]*: "Fine. I'll ship my whole laptop!" | Ryan drags his desk into a giant crate. |
+| 10.4 | BEN *[dry]*: "Closer than you think." | Ben raises one pixel brow. |
+| 12 | RYAN *[exasperated]*: "Same code. Same files. Same everything!" | Laptop vs Ben, side by side, matching file icons. |
+| 14.8 | BEN *[flat]*: "Not the same everything." | Two spec cards flip face down; drumroll. |
+| 20 | BEN: "Your laptop runs Node twenty-two. I run Node eighteen." | Cards flip: NODE 22 vs NODE 18, red ≠. |
+| 23.7 | RYAN *[realising]*: "So ship the versions too?" | |
+| 25.2 | BEN: "Ship a container. Same image, same result." | Slim container labelled IMAGE slides into Ben; screen turns mint. Sticky: `FROM node:22 / COPY . . / RUN npm ci / CMD ["node","app.js"]` |
+| 27.6 | BEN: "Will npm ci fix it? Comments." | End card: "App needs Node 22. Server has Node 18. Will `npm ci` fix it? YES / NO" + "Send this to whoever deploys on Fridays." |
+
+Sight gags: Ben's "DO NOT DEPLOY ON FRIDAY" mug; Ryan's laptop sticker "certified works-on-my-machine".
+Answer for Ryan's reply: No. `npm ci` installs packages, not Node itself; pin Node in the image (`FROM node:22`).
