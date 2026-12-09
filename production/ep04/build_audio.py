@@ -61,13 +61,13 @@ def tighten(audio, words, cap, keep_tags=(), cut_after=None, skip=0):
 # (id, speaker, take, tempo, cap, extra)
 LINES = [
     ('R1', 'ryan',   'xEM4J8RXHlPGyACX2ddZ', 1.04, 0.18, {}),
-    ('J1', 'raj',    'aiCBOYXUm5pwOX1slNh0', 1.1, 0.15, {}),
+    ('J1', 'raj',    'zmEKXiDKsSGVNWPm9aVu', 1.1, 0.15, {}),
     ('B1', 'botley', 'KWUrjlnxMVEcM7mJYLsK', 1.12, 0.15, {'keep_tags': ('[gasps,',)}),
     ('R2', 'ryan',   'xeRtvhhoZDiS7lIMV2Yi', 1.1, 0.16, {}),
     ('R3', 'ryan',   'yZtlKnVQA78t45ibPZnj', 1.08, 0.2, {}),
     ('B2', 'botley', 'VINjKUC1Ag1BftzlrNst', 1.0, 0.15, {}),
     ('R4', 'ryan',   '5ZxqVdnxVeEudCIiY4xE', 1.0, 0.15, {}),
-    ('J2', 'raj',    'nFxepRSwlg0R9yklBnNH', 1.1, 0.12, {}),
+    ('J2', 'raj',    'iTXO1r8t7EX0OI8fXxst', 1.1, 0.12, {}),
     ('B3', 'botley', 'EHpb0PWl2h4uvwqCryqQ', 1.0, 0.1, {}),
     ('R5', 'ryan',   'jVYIjcVGaFJTb4ROssz8', 1.0, 0.1, {}),
 ]

@@ -15,6 +15,7 @@ Goal: tomorrow's episode is rendered, hosted and queued on Buffer before tomorro
     - The loop stays open until 20 s or later.
     - Use a different hook pattern from yesterday's.
 
+    - **No Indian accents, words or references (Ryan, 9 Dec).** Use the voices in the bible (all British/American). No "beta", "ji", "nani", "uncle-ji", "chai", 🙏, Hindi, IST, rupees/paise, festivals, cricket, Bollywood. Before voicing, grep the script for these; before posting, check the SRT and caption. The bakery is Ray's Bakes, the database is Nan, the owner is Uncle Ray.
     - **Lead with the fear (Ryan, 8 Dec).** The first spoken line and the hook text name what the viewer stands to lose, as a loss to *them*: their account, money, data, job, app, weekend or reputation. Second person, present tense, concrete. E.g. "Your password is already on a hacker's list." / "This one line could empty your shop's till." / "Your AI just shipped a bug to every customer." Pre-written week hooks that open on a joke or a character get rewritten into this shape, and the joke moves to the second beat.
     - **The fear must be true.** It's a real risk, stated as a risk ("could", "if"), never an invented statistic, a fake breach or incident, a named real company or person, or a claim the episode doesn't back up. The fix arrives by the end, so the viewer leaves safer, not just scared. No real-world tragedies, no health or safety scares, no "you'll be fired" doom about jobs or AI replacing people.
 

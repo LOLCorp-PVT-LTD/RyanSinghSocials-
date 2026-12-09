@@ -3,7 +3,7 @@
 **Series title (working, swappable):** *Ryan Breaks Prod*. Every episode Ryan breaks something, and we all learn how it actually works.
 **World:** *Byte Lane*, a London-flavoured street that lives inside the computer. Every part of tech is a place on the lane and every system is a character.
 **Account:** @ryan.singh.co (Instagram, Threads) · Ryan Singh (LinkedIn)
-**Logline:** Ryan, a British-Indian Londoner developer, survives one 30-second disaster at a time, with help (and a lot of sarcasm) from the server, the database and the robot who actually run the internet.
+**Logline:** Ryan, a London developer, survives one 30-second disaster at a time, with help (and a lot of sarcasm) from the server, the database and the robot who actually run the internet.
 
 Why a street: every topic gets a *place* (interviews in Room 200, security at The Firewall), so the audience learns the map and recognises the show before it reads the account name.
 
@@ -18,7 +18,7 @@ RyanSingh.co builds software the old-fashioned way: **Ryan writes and understand
 **On screen**
 - Ryan never pastes AI-generated code and never asks an AI to "build it". When code appears, he types it, reads the docs and runs the tests.
 - AI is still a content pillar, but we cover it as **understanding and scrutiny**: how it works, where it fails, how to check it. We don't use it as a shortcut.
-- The vibe-coders in the show are **Uncle Raj and Botley**, and it always ends with Ryan fixing the code properly by hand. We laugh at the shortcut, never at the viewer.
+- The vibe-coders in the show are **Uncle Ray and Botley**, and it always ends with Ryan fixing the code properly by hand. We laugh at the shortcut, never at the viewer.
 - Recurring line (optional end tag or bio): **"Hand-coded. Never vibe-coded."**
 
 **Keeping the claim honest**
@@ -49,11 +49,13 @@ Palette (brand):
 
 ## 2. Cast
 
+> **Rule (Ryan, 9 Dec): no Indian accents, Indian words or Indian cultural references anywhere in the show:** no "beta", "ji", "nani", "chai", 🙏, Hindi, IST, rupees, festivals or cricket references. Every voice is British or American. The audience is UK/US.
+
 Voice IDs are ElevenLabs library voices. This is the **shortlist to audition before production**. You can play every preview on ElevenLabs for free; generating our own lines costs credits. All dialogue uses the most expressive model with emotion/audio tags (`[sighs]`, `[panicked]`, `[whispers]`, `[laughs]`) and one emotion note per line. A line that sounds flat or robotic is rewritten and regenerated, never shipped.
 
 ### RYAN — the developer (lead)
-- **Role:** our viewer, and the face of RyanSingh.co. A British-Indian Londoner, junior-to-mid dev, competent but always one deploy away from disaster. Learns something every episode.
-- **Voice & attitude:** quick, warm, very London. Light slang, used sparingly so it lands ("bruv", "innit", "allow it", "nah, that's long"). His voice cracks upward when he panics. Desi touches at home (chai mug on the desk, calls from Mum at the worst moment).
+- **Role:** our viewer, and the face of RyanSingh.co. A Londoner, junior-to-mid dev, competent but always one deploy away from disaster. Learns something every episode.
+- **Voice & attitude:** quick, warm, very London. Light slang, used sparingly so it lands ("bruv", "innit", "allow it", "nah, that's long"). His voice cracks upward when he panics. Home touches: a tea mug on the desk, calls from Mum at the worst moment.
 - **Likeness:** drawn from Ryan Singh's own photo. Model sheet: `characters/ryan/ryan-model-sheet.png`; rig: `characters/ryan/ryan.js`.
 - **Silhouette:** long angular face with a defined jaw and narrow chin; **short, textured hair swept up and back, clean silhouette, no stray strands**; short faded sides; **rimless rectangular glasses with a thin gunmetal top bar**; thick dark brows; light stubble on the jaw and upper lip; a relaxed half-smile by default.
 - **Costume:** **olive utility shirt-jacket** (two flap chest pockets with buttons, worn open with the zip edges showing) over a **black tee**, with a **thin silver chain and small pendant**.
@@ -71,13 +73,13 @@ Voice IDs are ElevenLabs library voices. This is the **shortlist to audition bef
 - **Voice:** *Cat – Droll and Dry* `54Cze5LrTSyLgbO6Fhlc`.
 - **Catchphrase:** "Logged."
 
-### NANI — the database
+### NAN — the database
 - **Role:** Ryan's grandmother-figure filing cabinet. Remembers *everything*, forgets nothing, judges everyone. Explains structure, indexes and transactions. Panics only when someone writes without a transaction.
-- **Silhouette:** tall walnut filing cabinet, drawers as a striped torso, round glasses on a rectangle face, a shawl in a dupatta-like drape, long thin arms holding index cards.
+- **Silhouette:** tall walnut filing cabinet, drawers as a striped torso, round glasses on a rectangle face, a knitted cardigan-style shawl, long thin arms holding index cards.
 - **Palette:** walnut `#8B5A3C` / `#6B4029`, brass handles `#E0B24A`, shawl `#C2185B`.
 - **Movement:** slow; drawers slide open when she thinks; snaps a drawer shut as a punchline.
-- **Voice:** *Jyothi – Warm, Clear Indian English*, middle-aged, `QCzL5yD6UcwZgNMhRj6G` (the library has no elderly Indian female voice; Voice Design can age her up).
-- **Catchphrase:** "Beta, I remember *everything*."
+- **Voice (recast 9 Dec):** *Beatrice – Mature Female Storyteller*, British, `kkPJzQOWz2Oz9cUaEaQd`.
+- **Catchphrase:** "Love, I remember *everything*."
 
 ### DASH — the courier
 - **Role:** a fast-talking London bike courier who carries requests and responses along The Wire. Explains HTTP, APIs, DNS and CDNs.
@@ -94,7 +96,7 @@ Voice IDs are ElevenLabs library voices. This is the **shortlist to audition bef
 - **Catchphrase:** "Not on the list."
 
 ### GLITCH — the (fictional) attacker
-- **Role:** a small gremlin in an oversized hoodie. Only ever attacks fictional systems on Byte Lane (Raj's Bakes, Byte Lane Bank). Always loses to the correct defence by the end.
+- **Role:** a small gremlin in an oversized hoodie. Only ever attacks fictional systems on Byte Lane (Ray's Bakes, Byte Lane Bank). Always loses to the correct defence by the end.
 - **Silhouette:** jagged hoodie outline, two glowing slit eyes, no visible face.
 - **Palette:** hoodie `#2B2B2B`, eyes `#B6FF3B`.
 - **Voice:** *Callum – Husky Trickster* `N2lVS1w4EtoT3dr4eOWO`.
@@ -106,18 +108,18 @@ Voice IDs are ElevenLabs library voices. This is the **shortlist to audition bef
 - **Palette:** cream `#EDE3C8`, screen glow `#7BF2C4`.
 - **Voice:** *Dr. Von Fusion* `yjJ45q8TVCrtMhEKurxY` (quirky and warm, deliberately NOT robotic).
 
-### UNCLE RAJ — the business owner
-- **Role:** the loud, lovable owner of *Raj's Bakes*, a fictional bakery chain going digital. Has an opinion on everything, a WhatsApp forward for every situation, and a nephew (Ryan) to fix his website for free. Business, marketing, lead-gen and UX episodes.
+### UNCLE RAY — the business owner
+- **Role:** the loud, lovable owner of *Ray's Bakes*, a fictional bakery chain going digital. Has an opinion on everything, a WhatsApp forward for every situation, and a nephew (Ryan) to fix his website for free. Business, marketing, lead-gen and UX episodes.
 - **Silhouette:** huge inverted-triangle torso, tiny head, gold tie over a sweater vest, tiny legs, phone always in hand.
 - **Palette:** suit `#5B2A86`, tie `#E0B24A`.
-- **Voice:** *Taimur – Warm, Engaging Storyteller* (British South Asian, middle-aged) `sztyzfvpn3rw5OCMzV6U`.
-- **Catchphrase:** "Beta, just make it pop."
+- **Voice (recast 9 Dec):** *Simon – UK, London* (middle-aged London businessman) `ZPscCHzkUPfwf2Lb8iTN`.
+- **Catchphrase:** "Just make it pop, son."
 
 ### ZARA — the designer
-- **Role:** a UI/UX designer who feels spacing errors physically, like a stubbed toe. Before/after episodes. Zero patience for Uncle Raj.
+- **Role:** a UI/UX designer who feels spacing errors physically, like a stubbed toe. Before/after episodes. Zero patience for Uncle Ray.
 - **Silhouette:** very long thin body, a beret shaped like a mouse cursor, rectangular glasses, a scarf that's a colour-swatch strip.
 - **Palette:** black turtleneck `#1F1B2E`, multicolour swatch scarf.
-- **Voice:** *Ameya – Energetic, Indian Social Media* `ykb88DAudn0qYahWNIXF`.
+- **Voice (recast 9 Dec):** *Ruby B – London, Playful, Warm* `jUPSOpRcPt8GMPsWx5fy`.
 
 ### MS. GRILL — the technical interviewer
 - **Role:** strict, fair, unreadable. Runs Room 200 and hosts Interview Academy.
@@ -137,7 +139,7 @@ Voice IDs are ElevenLabs library voices. This is the **shortlist to audition bef
 | **Room 200** — interview room | Monday Interview Academy | Stark table, single hanging lamp, whiteboard, clock that ticks loudly. |
 | **Kern & Co** — design studio | Design | Grid on the walls, giant swatches, a ruler-shaped door. |
 | **The Firewall** — security control room | Wednesday security | Wall of monitors, literal brick wall gate, Baz's desk. |
-| **Raj's Bakes** — fictional business | Business, marketing, UX | Bakery storefront + its awful website on a giant screen. |
+| **Ray's Bakes** — fictional business | Business, marketing, UX | Bakery storefront + its awful website on a giant screen. |
 | **The Wire** — the internet | Sunday "Dash Explains" | Neon cable highways, DNS phone-book tower, CDN warehouses. |
 
 ## 4. Recurring conventions (the brand's grammar)

@@ -1,6 +1,6 @@
 # Week 01 — seven proposed episodes (Stage One draft v0.2, awaiting approval)
 
-*v0.2: lead renamed Ryan (British-Indian Londoner), cast renamed, Saturday and Sunday episodes added.*
+*v0.2: lead renamed Ryan (Londoner), cast renamed, Saturday and Sunday episodes added.*
 
 Pace: dialogue timed at ~150 wpm plus action beats. Every script is 30.0 s on the frame clock; spoken words ≤ 70 so acting and holds have room.
 Hook score = studio-script rubric (Specific / Tension / Viewer / Fast / True, 0–2 each). Keep ≥ 7.
@@ -43,7 +43,7 @@ Gates run on every script: Generic · Structureless · Interchangeable · Viral 
 | # | Approach | Hook | Score |
 |---|---|---|---|
 | A | Curiosity | "Three buttons. Zero clicks." | 7 |
-| **B** | **Relatable** | Uncle Raj bangs the desk: **"Make ALL the buttons pop!"** — homepage with 3 identical screaming red buttons | **9** |
+| **B** | **Relatable** | Uncle Ray bangs the desk: **"Make ALL the buttons pop!"** — homepage with 3 identical screaming red buttons | **9** |
 | C | Challenge | "Spot the mistake. Three seconds." | 8 (→ Trial Reel variant) |
 | D | Unexpected visual | Tiny cursor-customers freeze in front of the page, then walk out | 7 |
 | E | Consequence | "Every 'important' button you add steals clicks from the one that matters." | 6 |
@@ -53,11 +53,11 @@ Gates run on every script: Generic · Structureless · Interchangeable · Viral 
 ### Script
 | Time | Picture | Sound / dialogue |
 |---|---|---|
-| 0–3 | Uncle Raj fills the frame, fist slamming the desk; behind him a giant screen: Raj's Bakes homepage with three identical red buttons: ORDER NOW / OUR STORY / FRANCHISE. | UNCLE RAJ *(booming)*: "Make ALL the buttons POP!" |
-| 3–8 | Zara winces like the page physically hurts, cursor-beret drooping. Tiny cursor-people walk up to the page… and freeze, heads swivelling between buttons. | ZARA *(pained)*: "Uncle Raj. When everything shouts…" |
+| 0–3 | Uncle Ray fills the frame, fist slamming the desk; behind him a giant screen: Ray's Bakes homepage with three identical red buttons: ORDER NOW / OUR STORY / FRANCHISE. | UNCLE RAY *(booming)*: "Make ALL the buttons POP!" |
+| 3–8 | Zara winces like the page physically hurts, cursor-beret drooping. Tiny cursor-people walk up to the page… and freeze, heads swivelling between buttons. | ZARA *(pained)*: "Uncle Ray. When everything shouts…" |
 | 8–20 | Zara grabs the buttons like physical objects. ORDER NOW stays filled and big; OUR STORY becomes an outline; FRANCHISE shrinks to a text link. Before/after split with a wipe. The cursor-people now march straight to ORDER NOW. | ZARA: "…nobody hears anything. Equal choices make people stop and think. Give the page one hero. Make the rest quieter." |
-| 20–26 | Sticky note (save frame): `1 screen = 1 primary action. Filled → outline → text link.` | UNCLE RAJ *(suspicious)*: "Quieter… sells more?" ZARA: "Clearer sells more." |
-| 26–30 | Uncle Raj tries to make Zara's scarf "pop"; Zara slaps his hand away. | ZARA: "Touch nothing." |
+| 20–26 | Sticky note (save frame): `1 screen = 1 primary action. Filled → outline → text link.` | UNCLE RAY *(suspicious)*: "Quieter… sells more?" ZARA: "Clearer sells more." |
+| 26–30 | Uncle Ray tries to make Zara's scarf "pop"; Zara slaps his hand away. | ZARA: "Touch nothing." |
 
 **Accuracy note:** no invented conversion numbers. Principle = visual hierarchy + choice overload (more equally weighted options → slower decisions, Hick's law). Stated as a design principle, not a guaranteed % uplift.
 
@@ -81,8 +81,8 @@ Gates run on every script: Generic · Structureless · Interchangeable · Viral 
 | Time | Picture | Sound / dialogue |
 |---|---|---|
 | 0–3 | Close-up phone in Ryan's hand: email "Forgot password? Your password is: ryan123". Red light sweeps; Baz's flashlight hits the screen. | BAZ *(gruff)*: "If a site can email you your password… that's a red flag." |
-| 3–8 | The Firewall. Night. Glitch slips into the vault of a *different* site (Byte Lane Bank, fictional) and yanks Nani' PASSWORDS drawer. | GLITCH *[giggles]*: "Every password in the city." |
-| 8–20 | Drawer opens: rows of gibberish (`$2b$12$…`). Glitch's eyes go wide. Nani explains: a password goes into a one-way blender (the hash) with a pinch of salt that is different for every user; at login the typed password is blended again and compared. Two users with "ryan123" → two totally different hashes. Glitch cranks a "guess machine" — it grinds painfully slowly. | NANI *(calm)*: "We never kept the password. Only a one-way scramble of it, salted differently for everyone. At login, we scramble what you type and compare." GLITCH *(cranking, wheezing)*: "Slow… slowww…" NANI: "Good hashes are slow on purpose." |
+| 3–8 | The Firewall. Night. Glitch slips into the vault of a *different* site (Byte Lane Bank, fictional) and yanks Nan' PASSWORDS drawer. | GLITCH *[giggles]*: "Every password in the city." |
+| 8–20 | Drawer opens: rows of gibberish (`$2b$12$…`). Glitch's eyes go wide. Nan explains: a password goes into a one-way blender (the hash) with a pinch of salt that is different for every user; at login the typed password is blended again and compared. Two users with "ryan123" → two totally different hashes. Glitch cranks a "guess machine" — it grinds painfully slowly. | NAN *(calm)*: "We never kept the password. Only a one-way scramble of it, salted differently for everyone. At login, we scramble what you type and compare." GLITCH *(cranking, wheezing)*: "Slow… slowww…" NAN: "Good hashes are slow on purpose." |
 | 20–26 | Sticky note (save frame): `Good sites store salted hashes (bcrypt / Argon2). Emailed your real password? Change it. Never reuse it.` | BAZ: "If a site can send your real password back, it's stored readable. Change it. And never reuse it." |
 | 26–30 | Glitch slinks off with the useless drawer; Ryan frantically typing new passwords. | RYAN *[panicked]*: "Nah nah nah. I used ryan123 for EVERYTHING." BAZ: "…Logged." *(Ben cameo from the doorway)* |
 
@@ -90,28 +90,28 @@ Gates run on every script: Generic · Structureless · Interchangeable · Viral 
 
 ---
 
-## EP04 · THU · AI & GROWTH — "Uncle Raj vibe-coded his checkout"
+## EP04 · THU · AI & GROWTH — "Uncle Ray vibe-coded his checkout"
 **Category:** AI (LLM hallucination, why vibe coding breaks) × brand stance: **Ryan codes by hand** · **Label:** Trending (AI coding and "vibe coding" dominate late-2026 developer discussion: see research report) · **Experiment:** hook type = *unexpected visual*.
 
 ### Five hooks
 | # | Approach | Hook | Score |
 |---|---|---|---|
 | A | Curiosity | "The AI wasn't lying. It was guessing." | 8 |
-| **B** | **Unexpected visual** | Uncle Raj, beaming: **"Botley built my whole checkout!"** A customer taps PAY; the bakery's screen explodes: **`cart.applyDiscountMagic()` is not a function** | **9** |
+| **B** | **Unexpected visual** | Uncle Ray, beaming: **"Botley built my whole checkout!"** A customer taps PAY; the bakery's screen explodes: **`cart.applyDiscountMagic()` is not a function** | **9** |
 | C | Challenge | "Real function or AI invention? You decide." | 8 (series idea: *Real or Hallucinated?*) |
 | D | Relatable | "POV: your client vibe-coded the app and now it's your problem." | 8 |
 | E | Myth vs reality | "Myth: AI looks things up. Reality: it predicts." | 7 |
 
-**Chosen: B.** The red error is instantly readable to every developer, the absurd function name is the joke, and it sets up the brand stance: the vibe-coder is Uncle Raj, and **Ryan is the developer who writes it properly by hand**. D is the Trial Reel variant.
+**Chosen: B.** The red error is instantly readable to every developer, the absurd function name is the joke, and it sets up the brand stance: the vibe-coder is Uncle Ray, and **Ryan is the developer who writes it properly by hand**. D is the Trial Reel variant.
 
 ### Script
 | Time | Picture | Sound / dialogue |
 |---|---|---|
-| 0–3 | **Frame 1:** Raj's Bakes, morning rush. Uncle Raj, chest out, beside a till screen. A customer taps PAY; the screen explodes red: `cart.applyDiscountMagic() is not a function`. Croissants fly. | UNCLE RAJ *(proud)*: "Botley built my whole checkout!" SFX: crash, alarm. |
+| 0–3 | **Frame 1:** Ray's Bakes, morning rush. Uncle Ray, chest out, beside a till screen. A customer taps PAY; the screen explodes red: `cart.applyDiscountMagic() is not a function`. Croissants fly. | UNCLE RAY *(proud)*: "Botley built my whole checkout!" SFX: crash, alarm. |
 | 3–8 | Ryan arrives on his bike, takes one look, slowly turns to Botley (who is wearing a tiny "CEO" badge). | RYAN *(flat)*: "Botley. That function doesn't exist." BOTLEY *[gasps]*: "It sounded like it should!" |
 | 8–20 | Inside Botley's screen: a word-slot machine. Each reel picks the likeliest next word: `cart.` `apply` `Discount` `Magic`. A dusty bookshelf labelled DOCS sits unopened in the corner. | RYAN: "It doesn't look things up. It predicts the most likely next words. Likely isn't the same as true. And nobody checked." |
 | 20–26 | Ryan pulls the DOCS book off the shelf, sits down and types the fix himself, keystroke by keystroke: `cart.applyCoupon(code)`. A test runner ticks ✓. Sticky note (save frame): `AI writes likely. Developers check true. Read the docs → write it → test it.` | RYAN *(typing)*: "Read the docs. Write it. Test it." BOTLEY *(small voice)*: "…You typed all that?" RYAN: "Every line." |
-| 26–30 | Uncle Raj, coupon in hand, turns back to Botley. Botley's reels start spinning again. Ryan lunges. | UNCLE RAJ: "Botley, what's my profit this year?" BOTLEY *(proud)*: "Easy! Forty b—" RYAN: "NO." |
+| 26–30 | Uncle Ray, coupon in hand, turns back to Botley. Botley's reels start spinning again. Ryan lunges. | UNCLE RAY: "Botley, what's my profit this year?" BOTLEY *(proud)*: "Easy! Forty b—" RYAN: "NO." |
 
 **Accuracy:** hallucination explained as next-token prediction that nobody checked against the docs or tests. `cart.applyCoupon` is fictional app code, labelled as such. **Stance:** the episode doesn't sneer at people who use AI; it shows why someone who understands the code has to own it.
 
@@ -145,39 +145,39 @@ Gates run on every script: Generic · Structureless · Interchangeable · Viral 
 ---
 
 ## EP06 · SAT · WEEKEND BANTS — "Just one small change"
-**Category:** Developer humour × careers (scope creep, change requests) · **Label:** Evergreen · **Experiment:** weekend slot (Sat 2:30 PM IST, the cartoon/comedy window in Klipor's India data); hook type = *relatable quote*, but from the client side this time.
+**Category:** Developer humour × careers (scope creep, change requests) · **Label:** Evergreen · **Experiment:** weekend slot (weekend slot); hook type = *relatable quote*, but from the client side this time.
 
 ### Five hooks
 | # | Approach | Hook | Score |
 |---|---|---|---|
-| A | Relatable | Uncle Raj, on WhatsApp: **"Beta, just ONE small change."** Phone buzzes 47 times. | **9** |
+| A | Relatable | Uncle Ray, on WhatsApp: **"Just ONE small change, son."** Phone buzzes 47 times. | **9** |
 | B | Curiosity | "The most expensive sentence in freelancing." | 8 |
 | C | Unexpected visual | A tiny "small change" brick added to a tower; the whole website wobbles | 8 |
 | D | Story drop | "Saturday. 11 pm. Final version. v7_FINAL_final2." | 7 |
 | E | Challenge | "Spot the scope creep. Three seconds." | 6 |
 
-**Chosen: A.** Every freelancer and agency dev has had this message, often from family, which suits a British-Indian lead and an Indian audience (self-recognition, then sent to friends). B is used as the 8 s re-hook text.
+**Chosen: A.** Every freelancer and agency dev has had this message, often from family, (self-recognition, then sent to friends). B is used as the 8 s re-hook text.
 
 ### Script
 | Time | Picture | Sound / dialogue |
 |---|---|---|
-| 0–3 | **Frame 1:** Ryan on the sofa, Saturday, controller in hand. His phone vibrates across the table, WhatsApp bubbles stacking: *Uncle Raj: Beta, just ONE small change 🙏*. | UNCLE RAJ *(VO, booming, cheerful)*: "Beta! Just ONE small change!" SFX: buzz ×5. |
-| 3–8 | Ryan's laptop is open on Floor 404 (weekend lighting). The Raj's Bakes site sits on a giant Jenga-like tower of blocks: HOME, MENU, ORDER. | RYAN *(weary)*: "It's Saturday, Uncle." RAJ: "Two minutes only!" |
-| 8–20 | Each "small change" is a new block shoved into the tower: *add a chatbot*, *make logo bigger*, *also Hindi version*, *online payment*, *loyalty points*. The tower creaks and leans. Text card: **"The most expensive sentence in tech."** Ben peeks in, deadpan. Zara appears holding a clipboard labelled SCOPE. | RYAN: "Every 'small change' touches design, code, testing, and something that was working." ZARA: "That's scope creep. Write down what's included, and price anything new as new." |
+| 0–3 | **Frame 1:** Ryan on the sofa, Saturday, controller in hand. His phone vibrates across the table, WhatsApp bubbles stacking: *Uncle Ray: Just ONE small change, son*. | UNCLE RAY *(VO, booming, cheerful)*: "Son! Just ONE small change!" SFX: buzz ×5. |
+| 3–8 | Ryan's laptop is open on Floor 404 (weekend lighting). The Ray's Bakes site sits on a giant Jenga-like tower of blocks: HOME, MENU, ORDER. | RYAN *(weary)*: "It's Saturday, Uncle." RAY: "Two minutes only!" |
+| 8–20 | Each "small change" is a new block shoved into the tower: *add a chatbot*, *make logo bigger*, *also a French version*, *online payment*, *loyalty points*. The tower creaks and leans. Text card: **"The most expensive sentence in tech."** Ben peeks in, deadpan. Zara appears holding a clipboard labelled SCOPE. | RYAN: "Every 'small change' touches design, code, testing, and something that was working." ZARA: "That's scope creep. Write down what's included, and price anything new as new." |
 | 20–26 | Sticky note (save frame): `Scope it: what's in, what's out. New request = new estimate. Change in writing.` | RYAN *(typing, confident)*: "Happy to, Uncle. That's a new piece of work, I'll send a quote." |
-| 26–30 | Pause. Phone buzzes once: *Uncle Raj: Ok beta. Family discount? 🙏*. Ryan face-plants into a cushion. Ben: "Logged." | RYAN *[muffled groan]*: "Nahhh." |
+| 26–30 | Pause. Phone buzzes once: *Uncle Ray: Ok son. Family discount? 👍*. Ryan face-plants into a cushion. Ben: "Logged." | RYAN *[muffled groan]*: "Nahhh." |
 
-**Accuracy / tone:** standard freelancing practice (written scope, change requests re-estimated). No invented statistics. Uncle Raj is affectionate, never mocked for his accent; the joke is the situation.
+**Accuracy / tone:** standard freelancing practice (written scope, change requests re-estimated). No invented statistics. Uncle Ray is affectionate, never mocked for his accent; the joke is the situation.
 
 ---
 
 ## EP07 · SUN · DASH EXPLAINS — "What happens when you type a URL"
-**Category:** How the internet works / interview staple (DNS → TCP/TLS → HTTP → render) · **Label:** Evergreen · **Experiment:** Sunday is the weakest day for tech in Klipor's India data, so we test a story-led explainer with a loop ending at 12:30 PM IST.
+**Category:** How the internet works / interview staple (DNS → TCP/TLS → HTTP → render) · **Label:** Evergreen · **Experiment:** we test a story-led explainer with a loop ending.
 
 ### Five hooks
 | # | Approach | Hook | Score |
 |---|---|---|---|
-| **A** | **Question about an everyday thing** | Ryan types `rajsbakes.com`, hits Enter: **"What actually happens in the next second?"** Dash's helmet fills the frame, engine revving. | **9** |
+| **A** | **Question about an everyday thing** | Ryan types `raysbakes.com`, hits Enter: **"What actually happens in the next second?"** Dash's helmet fills the frame, engine revving. | **9** |
 | B | Challenge | "Interview question: explain this in 30 seconds." | 8 |
 | C | Unexpected visual | A courier on a bike with an envelope races down a glowing cable | 8 |
 | D | Curiosity | "Your browser makes about four trips before you see a single pixel." | 7 (needs care: the count varies; not used) |
@@ -188,11 +188,11 @@ Gates run on every script: Generic · Structureless · Interchangeable · Viral 
 ### Script
 | Time | Picture | Sound / dialogue |
 |---|---|---|
-| 0–3 | **Frame 1:** extreme close-up of Ryan's finger slamming Enter on `rajsbakes.com`. Smash cut to Dash on the start line, envelope in his teeth. | RYAN: "What actually happens… now?" DASH *(London, hyped)*: "Hold tight." |
+| 0–3 | **Frame 1:** extreme close-up of Ryan's finger slamming Enter on `raysbakes.com`. Smash cut to Dash on the start line, envelope in his teeth. | RYAN: "What actually happens… now?" DASH *(London, hyped)*: "Hold tight." |
 | 3–8 | Dash pedals to the **DNS phone-book tower** on The Wire, flicks to "R", and gets an address on a tag: `203.0.113.7` (a documentation-only IP). | DASH: "First, the address. Names are for people. Computers need numbers. That's DNS." |
-| 8–20 | He races to the Raj's Bakes server (Ben's cousin), knocks: a handshake (two fists bump), then a padlock clicks onto the envelope (TLS). He hands over `GET /` and receives a box marked HTML; he zooms back, and side-boxes (CSS, JS, images) chase after him. | DASH: "Knock knock: connect. Agree a secret code so nobody can read it: that's the padlock, HTTPS. Then ask: 'Homepage, please.' Get HTML back… and go back for the CSS, the JavaScript, the pics." |
+| 8–20 | He races to the Ray's Bakes server (Ben's cousin), knocks: a handshake (two fists bump), then a padlock clicks onto the envelope (TLS). He hands over `GET /` and receives a box marked HTML; he zooms back, and side-boxes (CSS, JS, images) chase after him. | DASH: "Knock knock: connect. Agree a secret code so nobody can read it: that's the padlock, HTTPS. Then ask: 'Homepage, please.' Get HTML back… and go back for the CSS, the JavaScript, the pics." |
 | 20–26 | Ryan's browser assembles the page piece by piece like flat-pack furniture. Sticky note (save frame): `URL → DNS (address) → connect + TLS (padlock) → HTTP request → HTML → CSS/JS/images → render.` | RYAN *(impressed)*: "All that in under a second?" DASH: "On a good day." |
-| 26–30 | The page finishes. Uncle Raj's photo loads last, massive. Ryan hits Enter again; Dash groans and pedals off. Loop. | DASH *[sighs]*: "Again? Bruv." |
+| 26–30 | The page finishes. Uncle Ray's photo loads last, massive. Ryan hits Enter again; Dash groans and pedals off. Loop. | DASH *[sighs]*: "Again? Bruv." |
 
 **Accuracy:** simplified but correct order for a first visit (DNS lookup, possibly cached; TCP + TLS handshake, or QUIC with HTTP/3; HTTP request; parse HTML; fetch sub-resources; render). The IP is from the reserved documentation range (RFC 5737), so no real host is shown. The caption notes caching and HTTP/3 as the "extra mile" for interviews.
 
@@ -207,7 +207,7 @@ Gates run on every script: Generic · Structureless · Interchangeable · Viral 
 
 ## Hook upgrades (v2, 6 Dec). These replace the 0–3 s row of each script.
 
-**Why:** the v1 hooks leaned on characters that new viewers don't know yet (Uncle Raj, Botley, Dash), and most didn't state a stake for the viewer. Every v2 hook follows these rules:
+**Why:** the v1 hooks leaned on characters that new viewers don't know yet (Uncle Ray, Botley, Dash), and most didn't state a stake for the viewer. Every v2 hook follows these rules:
 - **Frame 1 is mid-action, with the stake readable on mute.**
 - **The first spoken words land within 1.5 s** and say what's at stake for *you*.
 - **No character knowledge needed.**
@@ -219,7 +219,7 @@ Gates run on every script: Generic · Structureless · Interchangeable · Viral 
 | EP03 | Warning with a true stake | Email on a phone: `Your password is: ryan123`. Red siren light sweeps across it. Text: **"THIS EMAIL IS A RED FLAG"** | BAZ: "If a website can send you this… change that password tonight." | Why it's a red flag, and what good sites do instead |
 | EP04 | Pattern interrupt (error first) | Bakery checkout, customer's finger on PAY, screen cracks into red: `applyDiscountMagic() is not a function`. Text: **"THE AI MADE THIS UP"** | RYAN: "This function doesn't exist. The AI invented it." | How it happened, and Ryan typing the real fix by hand |
 | EP05 | Story drop | Clock **FRI 5:59 PM**, server rack on fire, Ryan with arms up. Text: **"PROD IS DOWN. IT'S FRIDAY."** | RYAN: "It worked on my machine!" BEN (beat): "Your machine isn't production, mate." | Why it broke, and the container fix |
-| EP06 | Relatable + escalation | Phone lock screen: **"Uncle Raj (47 messages)"**, buzzing off the table. Text: **"'JUST ONE SMALL CHANGE' #47"** | RYAN: "This 'small change' ate my whole Saturday." | How scope creep happens, and the fix that keeps family *and* weekends |
+| EP06 | Relatable + escalation | Phone lock screen: **"Uncle Ray (47 messages)"**, buzzing off the table. Text: **"'JUST ONE SMALL CHANGE' #47"** | RYAN: "This 'small change' ate my whole Saturday." | How scope creep happens, and the fix that keeps family *and* weekends |
 | EP07 | Challenge | Finger slams the Enter key, and time freezes mid-press. Text: **"NAME ALL 6 STEPS"** | DASH: "You hit Enter. Six things happen before the page loads. Name them before I finish." | The six steps, delivered as Dash's ride |
 
 Notes:
@@ -235,7 +235,7 @@ EP01 went out on Sun 6 Dec.
 
 | Ep | Day | Date | Slot |
 |---|---|---|---|
-| EP02 | Mon | 7 Dec | **13:00 UK** (18:30 IST), all three channels, at Ryan's request |
+| EP02 | Mon | 7 Dec | **13:00 UK**, all three channels, at Ryan's request |
 | EP03 | Tue | 8 Dec | Standard slots |
 | EP04 | Wed | 9 Dec | Standard slots |
 | EP05 | Thu | 10 Dec | Standard slots |
@@ -255,19 +255,19 @@ Rules:
 - **The joke is never on the viewer.**
 
 **EP02 (done):**
-- Raj escalates with "Add fire! Add a video of ME!", and his WATCH RAJ button gets yeeted out of the frame.
-- "You shrank my FRANCHISE button?!" / "You have one bakery." The map shows "RAJ'S BAKES: 1 LOCATION".
-- End: Raj's hand sneaks the WATCH RAJ button back on. Zara, sipping chai without looking: "Touch nothing."
+- Ray escalates with "Add fire! Add a video of ME!", and his WATCH RAY button gets yeeted out of the frame.
+- "You shrank my FRANCHISE button?!" / "You have one bakery." The map shows "RAY'S BAKES: 1 LOCATION".
+- End: Ray's hand sneaks the WATCH RAY button back on. Zara, sipping tea without looking: "Touch nothing."
 
 **EP03 (password hashing):**
 - **Glitch** cracks open the vault and finds only scrambled hashes. "…It's all gibberish." BAZ: "That's the point, bruv."
 - **Sight gag:** Glitch's "HACKER" hoodie has a price tag still on it.
-- **Button:** Ryan's new password is shown as `ryan1234`. Nani slaps a sticky note on it: "NO."
+- **Button:** Ryan's new password is shown as `ryan1234`. Nan slaps a sticky note on it: "NO."
 
 **EP04 (vibe-coded checkout):**
 - **Botley:** "I am 100% confident!" A tiny disclaimer scrolls underneath at 4× speed.
-- **Ryan types the fix:** "…You typed all that?" "Every line." Raj: "Can't the robot just…" Botley in the background: "I have invented a new function!"
-- **Button:** Raj tries to tip Botley in cake.
+- **Ryan types the fix:** "…You typed all that?" "Every line." Ray: "Can't the robot just…" Botley in the background: "I have invented a new function!"
+- **Button:** Ray tries to tip Botley in cake.
 
 **EP05 (works on my machine):**
 - **Ben the server** wears a "DO NOT DEPLOY ON FRIDAY" mug.
@@ -276,14 +276,14 @@ Rules:
 - **Button:** Ben: "Deploying Monday then?" Ryan, already in his coat: "Deploying never."
 
 **EP06 (scope creep):**
-- **The "small changes" escalate:** logo bigger → logo spins → logo plays the national anthem → "can it also do my taxes".
+- **The "small changes" escalate:** logo bigger → logo spins → logo plays a jingle → "can it also do my taxes".
 - **WhatsApp voice note** titled "47 min".
-- **Button:** Ryan sends a written scope. Raj replies with a single thumbs-up, then "one more small thing".
+- **Button:** Ryan sends a written scope. Ray replies with a single thumbs-up, then "one more small thing".
 
 **EP07 (type a URL):**
 - **Dash** gets stuck in traffic at "DNS roundabout".
 - **TLS** is a bouncer checking IDs (Baz cameo).
-- **Button:** after the whole journey, the page that loads is Uncle Raj's homepage with the WATCH RAJ button back on it.
+- **Button:** after the whole journey, the page that loads is Uncle Ray's homepage with the WATCH RAY button back on it.
 
 ---
 
@@ -307,7 +307,7 @@ Rules:
 **EP08 outline ("The sort that lies", Interview Academy, Ms. Grill):**
 - **0–3 s:** the quiz card, a buzzer countdown, Ryan sweating.
 - **3–8 s:** Ryan says "1, 2, 10, obviously." Ms. Grill: "Obviously is not an answer." A price list on a fictional shop wobbles.
-- **8–20 s:** the comparison happens as text: the cards "10", "1" and "2" get compared letter by letter, the way a dictionary would. Gag: the dictionary is Nani's.
+- **8–20 s:** the comparison happens as text: the cards "10", "1" and "2" get compared letter by letter, the way a dictionary would. Gag: the dictionary is Nan's.
 - **20–26 s:** reveal `[1, 10, 2]`. Sticky note: `nums.sort((a, b) => a - b)` gives `[1, 2, 10]`.
 - **26–30 s:** button. Ryan sorts his excuses list and it comes out alphabetical too.
 - **Accuracy:** `Array.prototype.sort()` with no comparator converts the elements to strings and compares them in UTF-16 order. The code is correct as written, but Ryan reviews it before posting.
@@ -318,5 +318,5 @@ Rules:
 |---|---|---|
 | EP05 | "Your app needs Node 22. The server has Node 18. Will `npm ci` fix it? Yes or no?" | No. `npm ci` installs packages, not the Node runtime. Pin the version in the image (`FROM node:22`). |
 | EP06 | "Client asks for 'one small change' on a Saturday. What do you say back first? A) Sure B) What exactly? C) Here's a quote" | B, then C. Find out the scope before you price it. |
-| EP07 | "Step one: DNS. What does DNS turn `rajsbakes.com` into?" | An IP address. |
+| EP07 | "Step one: DNS. What does DNS turn `raysbakes.com` into?" | An IP address. |
 | EP08 | "Now what does `[3, 20, 100].sort()` return?" | `[100, 20, 3]`: it compares "1", "2", "3" as text. |
