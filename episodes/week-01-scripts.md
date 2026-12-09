@@ -284,3 +284,30 @@ Rules:
 - **Dash** gets stuck in traffic at "DNS roundabout".
 - **TLS** is a bouncer checking IDs (Baz cameo).
 - **Button:** after the whole journey, the page that loads is Uncle Raj's homepage with the WATCH RAJ button back on it.
+
+---
+
+## Hook upgrades v3 (9 Dec): question + stake, answer late. These replace the v2 0–3 s rows for EP05 onwards.
+
+**Why (data from Buffer, 9 Dec):** EP01 (a quiz the viewer answers in their head) got 1,770 views and 14.9 s average watch. EP02 (a design joke with nothing to guess) got 195 views and 9.7 s. Instagram's Account Status shows Recommendation eligibility is fine, so the drop is the content: the opening seconds and the switches between topics.
+
+**Rules for every hook from now on:**
+- **Lane:** developers and people learning to code. Security, AI and freelancing are told from the developer's side.
+- **Frame 1 asks the viewer something they answer in their head**, and says what they stand to lose if they get it wrong. The loss is true, and phrased as a risk (see the runbook's fear rule).
+- **The answer is held back until 20 s or later.** Characters may tease it, but nobody says it.
+- **The last line is a share line:** a reason to send it to one specific person.
+
+| Ep | Frame 1 text (≤ 6 words) | First spoken line | Answer lands | Share line (caption + last card) |
+|---|---|---|---|---|
+| EP05 | **WORKS LOCALLY. DIES IN PROD. WHY?** (clock FRI 5:59 PM, server smoking) | RYAN: "It works on my laptop. Why does it die on the server? You've got twenty seconds." | ~21 s: "different versions of everything", then the container fix | "Send this to whoever deploys on Fridays." |
+| EP06 | **WHICH REPLY COSTS YOUR WEEKEND?** Three reply bubbles: A "Sure, 2 mins!" B "What exactly?" C "Happy to, I'll send a quote." | RYAN: "One of these replies costs you your whole weekend. Pick one." | ~22 s: A. Then why C is the professional one | "Send this to the freelancer who just said 'sure, 2 mins'." |
+| EP07 | **NAME ALL 6 STEPS** (finger frozen on Enter) | DASH: "Classic interview question. You hit Enter: name all six steps before I finish this ride." | Steps revealed one by one; the full list on the sticky note at ~22 s | "Save this for your next interview." |
+| EP08 (new, Sun 13 Dec) | **WHAT DOES THIS RETURN?** `[10, 1, 2].sort()` | RYAN: "Get this wrong and your shop lists £10 between £1 and £2. What does it return?" | ~21 s: `[1, 10, 2]`. The default sort compares as strings. Fix: `.sort((a, b) => a - b)` | "Send this to the dev who's never passed sort a compare function." |
+
+**EP08 outline ("The sort that lies", Interview Academy, Ms. Grill):**
+- **0–3 s:** the quiz card, a buzzer countdown, Ryan sweating.
+- **3–8 s:** Ryan says "1, 2, 10, obviously." Ms. Grill: "Obviously is not an answer." A price list on a fictional shop wobbles.
+- **8–20 s:** the comparison happens as text: the cards "10", "1" and "2" get compared letter by letter, the way a dictionary would. Gag: the dictionary is Nani's.
+- **20–26 s:** reveal `[1, 10, 2]`. Sticky note: `nums.sort((a, b) => a - b)` gives `[1, 2, 10]`.
+- **26–30 s:** button. Ryan sorts his excuses list and it comes out alphabetical too.
+- **Accuracy:** `Array.prototype.sort()` with no comparator converts the elements to strings and compares them in UTF-16 order. The code is correct as written, but Ryan reviews it before posting.
