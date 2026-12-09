@@ -311,3 +311,12 @@ Rules:
 - **20–26 s:** reveal `[1, 10, 2]`. Sticky note: `nums.sort((a, b) => a - b)` gives `[1, 2, 10]`.
 - **26–30 s:** button. Ryan sorts his excuses list and it comes out alphabetical too.
 - **Accuracy:** `Array.prototype.sort()` with no comparator converts the elements to strings and compares them in UTF-16 order. The code is correct as written, but Ryan reviews it before posting.
+
+### End questions (v3.1, 9 Dec): the final 3 s card asks a new question for the comments
+
+| Ep | Final card question (asked out loud) | Answer (only in Ryan's pinned reply, never in the video) |
+|---|---|---|
+| EP05 | "Your app needs Node 22. The server has Node 18. Will `npm ci` fix it? Yes or no?" | No. `npm ci` installs packages, not the Node runtime. Pin the version in the image (`FROM node:22`). |
+| EP06 | "Client asks for 'one small change' on a Saturday. What do you say back first? A) Sure B) What exactly? C) Here's a quote" | B, then C. Find out the scope before you price it. |
+| EP07 | "Step one: DNS. What does DNS turn `rajsbakes.com` into?" | An IP address. |
+| EP08 | "Now what does `[3, 20, 100].sort()` return?" | `[100, 20, 3]`: it compares "1", "2", "3" as text. |
