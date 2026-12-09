@@ -20,7 +20,9 @@ Goal: tomorrow's episode is rendered, hosted and queued on Buffer before tomorro
 
     - **Question + stake, answer late (9 Dec, from EP01 vs EP02 data).** Frame 1 asks something the viewer answers in their head (a quiz, "which one…", "why does…"). The answer lands at 20 s or later. See "Hook upgrades v3" in `episodes/week-01-scripts.md`.
     - **One lane:** developers and people learning to code. Security, AI and freelancing are framed for developers. No pure design or business episodes for now.
-    - **End on a share line**, a reason to send it to one specific person, in both the last card and the caption.
+    - **Keep the question on screen** as a small sticky chip (top third) from 3 s until the answer lands. EP03's chart lost about half its viewers by ~10 s, as the middle started.
+    - **Middle beats under 4 s each.** No character introductions. A new character's first line moves the story on.
+    - **End on a share line**, a reason to send it to one specific person, in both the last card and the caption. It must be *in the video* as a card in the last 3 s: EP03 had it only in the caption and got 0 shares.
 
     For new weeks, write 3 hook options per episode, score them (fear stake clear on mute in 1 s, true, specific, different from yesterday's pattern), and use the best. Check it isn't "Did you know", "Stop scrolling" or a slow intro.
 5. **Audio edit.** Copy `production/ep01/build_audio.py` and adapt the LINES/GAP tables. Must end ≤ 29.7 s.
