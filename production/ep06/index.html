@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>text{font-variant-ligatures:none;font-feature-settings:'calt' 0,'liga' 0}html,body{margin:0;background:#141018;overflow:hidden}svg{display:block}</style>
+</head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../../characters/ryan/ryan.js"></script>
+<script src="../../characters/raj/raj.js"></script>
+<script src="../../characters/zara/zara.js"></script>
+<script>
+// EP06 "Which reply costs your weekend" (scope creep) — every frame is a pure function of the frame number.
+const FPS = 24, W = 1080, H = 1920;
+const TL = window.TL;
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const B = TL.beats;
+const C = { INK:'#141018', PAPER:'#F3E9D2', NIGHT:'#1B2238', NIGHT2:'#232B47', RED:'#E8412C', YEL:'#FFD23F', LIME:'#B6FF3B',
+  PINK:'#FF9CC2', GREEN:'#3FBF6F', LAMP:'#FFE9A8', STEEL:'#5A6378', STEEL2:'#3E4558', SKIN:'#C98B62' };
+const MONO = "JetBrains Mono, DejaVu Sans Mono, monospace";
+const SANS = "Inter Display, Inter, sans-serif";
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = x => 1 - Math.pow(1 - x, 3);
+const outBack = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const step2 = t => Math.floor(t * FPS / 2) * 2 / FPS;
+const isTag = w => w.tag || /^\[|\]$/.test(w.text);
+const wordAt = (id, t) => L[id].words.find(w => !isTag(w) && t >= w.start && t <= w.end + 0.02);
+function talk(id, f, t) {
+  if (!L[id] || t < L[id].start || t > L[id].end || !wordAt(id, t)) return 0;
+  return [2, 1, 2, 1, 0, 2][Math.floor(f / 2) % 6];
+}
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const txt = (x, y, s, size, o = {}) =>
+  `<text x="${x}" y="${y}" font-family="${o.font||SANS}" font-weight="${o.weight||900}" font-size="${size}" fill="${o.fill||C.PAPER}" ${o.stroke!==false?`stroke="${o.stroke||C.INK}" stroke-width="${o.sw||Math.round(size/5)}" paint-order="stroke" stroke-linejoin="round"`:''} text-anchor="${o.anchor||'middle'}" ${o.extra||''}>${s}</text>`;
+const quad = (x, y, w, h, fill, sw = 7, j = 4) =>
+  `<polygon points="${x},${y + j * 0.3} ${x + w},${y} ${x + w + j * 0.4},${y + h} ${x - j * 0.2},${y + h - j * 0.2}" fill="${fill}" stroke="${C.INK}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+
+
+
+function shake(t) {
+  let x = 0, y = 0;
+  for (const [at, amp] of [[0, 18], ...B.blocks.map(x => [x + 0.1, 7]), [B.taxes + 0.2, 14], [B.reveal, 22]]) {
+    const d = t - at; if (d < 0 || d > 0.5) continue;
+    const a = amp * Math.exp(-d * 9);
+    x += a * Math.sin(d * 95); y += a * Math.cos(d * 77);
+  }
+  return [x, y];
+}
+// ---------- characters ----------
+const ryan = (x, y, s, e, tk) => `<g transform="translate(${x},${y}) scale(${s})"><g transform="translate(0,-34)">${body()}</g>${head(e, tk)}</g>`;
+const ray = (x, y, s, e, tk, arm = 30, phone = true) =>
+  `<g transform="translate(${x},${y}) scale(${s})">${rajArm(-1, arm, phone)}${rajBody()}${rajArm(1, -20, false)}${rajHead(e, tk)}</g>`;
+const zara = (x, y, s, e, tk, arm = 0) =>
+  `<g transform="translate(${x},${y}) scale(${s})">${zaraBody()}${arm ? zaraArm(-1, arm) : ''}${zaraHead(e, tk)}</g>`;
+// ---------- set & props ----------
+function lounge(dim = 0, win = true) {
+  let s = `<rect width="${W}" height="${H}" fill="#2E2440"/>`;
+  for (let i = 0; i < 9; i++) s += `<polygon points="${i * 125 + 40},0 ${i * 125 + 46},0 ${i * 125 + 50},1400 ${i * 125 + 44},1400" fill="#352A4A"/>`;
+  // window with a sunny Saturday outside
+  if (win) s += `<polygon points="70,420 330,412 334,720 74,726" fill="#8FD3FF" stroke="${C.INK}" stroke-width="10"/>
+   <circle cx="250" cy="500" r="44" fill="${C.YEL}" stroke="${C.INK}" stroke-width="6"/>
+   <path d="M72,570 L332,566 M200,414 L202,724" stroke="${C.INK}" stroke-width="8"/>`;
+  s += `<polygon points="0,1400 ${W},1386 ${W},${H} 0,${H}" fill="#3A2C2A" stroke="${C.INK}" stroke-width="10"/>
+   <polygon points="-20,1250 560,1240 570,1420 -10,1430" fill="#7A3B4E" stroke="${C.INK}" stroke-width="10" stroke-linejoin="round"/>
+   <polygon points="-20,1180 540,1172 548,1260 -14,1266" fill="#8E4A5E" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>`;
+  if (dim > 0) s += `<rect width="${W}" height="${H}" fill="#000" opacity="${dim}"/>`;
+  return s;
+}
+// chat bubbles: side 1 = outgoing (right), -1 = incoming (left)
+function bubble(x, y, w, side, lines, o = {}) {
+  const h = 30 + lines.length * 62, k = o.k ?? 1;
+  if (k <= 0) return '';
+  const fill = o.fill || (side > 0 ? '#3FBF6F' : C.PAPER), ink = o.ink || (side > 0 ? '#fff' : C.INK);
+  const tailX = side > 0 ? w / 2 - 30 : -w / 2 + 30;
+  return `<g transform="translate(${x},${y}) rotate(${o.rot || 0}) scale(${k})">
+   <polygon points="${-w / 2},${-h / 2 + 2} ${w / 2},${-h / 2} ${w / 2 + 4},${h / 2} ${-w / 2 + 2},${h / 2 + 3}" fill="${fill}" stroke="${C.INK}" stroke-width="8" stroke-linejoin="round"/>
+   <polygon points="${tailX - 18},${h / 2} ${tailX + 18},${h / 2} ${tailX + side * 34},${h / 2 + 34}" fill="${fill}" stroke="${C.INK}" stroke-width="8" stroke-linejoin="round"/>
+   <rect x="${tailX - 16}" y="${h / 2 - 8}" width="32" height="10" fill="${fill}"/>
+   ${o.tag ? `<g transform="translate(${-w / 2 - 10},${-h / 2 + 4})"><circle r="40" fill="${C.YEL}" stroke="${C.INK}" stroke-width="7"/>${txt(0, 17, o.tag, 50, {fill:C.INK, stroke:false})}</g>` : ''}
+   ${lines.map((l, i) => txt(o.tag ? 20 : 0, -h / 2 + 62 + i * 62, esc(l), o.size || 46, {fill:ink, stroke:false, weight: 800})).join('')}
+   ${o.stamp > 0 ? `<g transform="translate(100,62) rotate(-5) scale(${0.74 * o.stamp})"><polygon points="-230,-56 230,-62 234,54 -226,58" fill="${C.PAPER}" stroke="${C.RED}" stroke-width="12"/>${txt(0, 24, o.stampText || 'COSTS YOUR WEEKEND', 52, {fill:C.RED, stroke:false})}</g>` : ''}
+   ${o.ok > 0 ? `<g transform="translate(${w / 2 - 10},${-h / 2 + 4}) scale(${o.ok})"><circle r="38" fill="#3FBF6F" stroke="${C.INK}" stroke-width="7"/><path d="M-16,0 L-4,14 L18,-14" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>` : ''}</g>`;
+}
+const OPTIONS = [['A', 'Sure, 2 mins!'], ['B', 'What exactly?'], ['C', "Happy to. I'll quote it."]];
+function options(y0, k, o = {}) {
+  return OPTIONS.map(([tag, s], i) => bubble(590, y0 + i * 150, 780, 1, [s], {tag, k: outBack(seg(k, i * 0.15, i * 0.15 + 0.4)),
+    fill: i === 0 && (o.stamp || 0) > 0 ? '#B8322A' : (o.dimOthers && i !== o.dimOthers - 1 ? '#5E5A6E' : undefined), stamp: i === 0 ? o.stamp || 0 : 0, ok: i === 2 ? o.okC || 0 : (i === 1 ? o.okB || 0 : 0), rot: [-1.5, 1, -1][i]})).join('');
+}
+const BLOCKS = [['HOME', '#3D7BFF'], ['MENU', '#FF7A2F'], ['ORDER', '#3FBF6F'], ['LOGO BIGGER', '#FF5A5F'], ['LOGO SPINS', '#C2185B'], ['LOGO JINGLE', '#7A4BD0'], ['DO MY TAXES', '#E8412C']];
+function tower(x, y, t, n, lean, fall = 0) {
+  let s = '';
+  for (let i = 0; i < n; i++) {
+    const [lab, col] = BLOCKS[i];
+    const drop = i >= 3 ? outBack(seg(t, [0, 0, 0, B.blocks[0], B.blocks[1], B.blocks[2], B.taxes][i] + 0.05, [0, 0, 0, B.blocks[0], B.blocks[1], B.blocks[2], B.taxes][i] + 0.3)) : 1;
+    if (drop <= 0) continue;
+    const by = -i * 118 - (1 - drop) * 500;
+    const wob = Math.sin(t * 7 + i) * lean * i * 0.6;
+    const fx = fall * (i - 1) * 90 * (i % 2 ? 1 : -0.6), fy = fall * fall * (i * 130), fr = fall * (i % 2 ? 40 : -55);
+    const w = i === 6 ? 380 : 340 - i * 6;
+    s += `<g transform="translate(${i * lean * 1.4 + wob + fx},${by + fy}) rotate(${lean * 0.25 * i + fr})"><polygon points="${-w / 2},-110 ${w / 2},-114 ${w / 2 + 4},0 ${-w / 2 + 2},4" fill="${col}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+      ${txt(0, -40, lab, i === 6 ? 50 : 44, {fill:'#fff', sw: 10})}</g>`;
+  }
+  return `<g transform="translate(${x},${y})">${s}</g>`;
+}
+function websign(x, y) {
+  return `<g transform="translate(${x},${y}) rotate(-3)"><polygon points="-170,-36 170,-40 174,32 -166,36" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="7"/>${txt(0, 14, "RAY'S BAKES SITE", 36, {fill:C.INK, stroke:false})}</g>`;
+}
+function chip(t) {
+  if (t < 3 || t >= B.reveal + 0.3) return '';
+  const k = outBack(seg(t, 3, 3.3));
+  return `<g transform="translate(540,300) rotate(-2) scale(${k})"><polygon points="-450,-44 450,-50 456,40 -446,46" fill="${C.YEL}" stroke="${C.INK}" stroke-width="7" stroke-linejoin="round"/>
+   ${txt(0, 14, 'WHICH REPLY COSTS YOUR WEEKEND?', 40, {fill:C.INK, stroke:false})}</g>`;
+}
+// ---------- scenes ----------
+function sceneHook(t, f) {
+  const k = outBack(seg(t, 0, 0.25)), ht = t < 3 ? 1 : 0;
+  const buzz = t < 2.1 ? Math.sin(t * 90) * 6 : 0;
+  return `${lounge(0.35, false)}<g filter="url(#boil)">
+   <g transform="translate(${buzz},0)">${bubble(430, 640, 700, -1, ['UNCLE RAY:', 'Just ONE small change?'], {k: outBack(seg(t, 0.05, 0.3)), rot: 1.5})}</g>
+   ${options(840, t - 0.5)}
+   ${ryan(250, 1620, 0.75, 'panic', talk('R1', f, t))}</g>
+   ${ht ? `<g transform="translate(540,410) scale(${k})">${txt(0, 0, 'WHICH REPLY COSTS', 84, {sw: 20})}${txt(0, 100, 'YOUR WEEKEND?', 96, {fill:C.RED, sw: 22})}</g>` : ''}`;
+}
+function sceneRay(t, f) {
+  const k = outCubic(seg(t, L.U1.start - 0.3, L.U1.start + 0.2));
+  const n = 3 + B.blocks.filter(b => t >= b + 0.05).length;
+  return `${lounge()}<g filter="url(#boil)">
+   ${tower(300, 1240, t, n, 0)}${websign(300, 1290)}
+   ${ray(1300 - 520 * k, 900, 0.85, t < L.U2.start ? 'shout' : 'beam', talk('U1', f, t) || talk('U2', f, t), 40 + 20 * Math.sin(t * 9))}
+   ${ryan(230, 1620, 0.72, 'deadpan', 0)}</g>`;
+}
+function sceneTower(t, f) {
+  const lean = 6 + 10 * seg(t, L.R3.start, L.U4.end) + (t > B.taxes ? 8 : 0);
+  const n = t >= B.taxes + 0.05 ? 7 : 6;
+  const tags = [['DESIGN', 'design'], ['CODE', 'code'], ['TESTING', 'testing']].map(([lab, w], i) => {
+    const at = wd('R3', w).start, kk = outBack(seg(t, at, at + 0.25));
+    return kk > 0 ? `<g transform="translate(${800},${560 + i * 120}) rotate(${[-4, 3, -2][i]}) scale(${kk})"><polygon points="-150,-44 150,-48 154,40 -146,44" fill="${C.YEL}" stroke="${C.INK}" stroke-width="7"/>${txt(0, 16, lab + ' ✗', 46, {fill:C.INK, stroke:false})}</g>` : '';
+  }).join('');
+  return `${lounge()}<g filter="url(#boil)">
+   ${tower(330, 1300, t, n, lean)}
+   ${ray(900, 1180, 0.55, 'beam', talk('U4', f, t), 30)}
+   ${ryan(200, 1620, 0.72, 'panic', talk('R3', f, t))}</g>${tags}`;
+}
+function sceneZara(t, f) {
+  const k = outCubic(seg(t, L.R4.start, L.R4.start + 0.4));
+  const fall = outCubic(seg(t, B.reveal, B.reveal + 0.9));
+  const ok = outBack(seg(t, L.Z1.start + 1.2, L.Z1.start + 1.5));
+  const stamp = outBack(seg(t, B.reveal + 0.05, B.reveal + 0.3));
+  return `${lounge()}<g filter="url(#boil)">
+   ${tower(250, 1320, t, 7, 22, fall)}
+   ${zara(1250 - 380 * k, 1640, 1.45, t >= B.reveal ? 'smug' : 'deadpan', talk('Z1', f, t), t >= B.reveal ? -150 : 0)}
+   ${ryan(220, 1620, 0.72, t >= B.reveal ? 'shock' : 'panic', talk('R4', f, t))}</g>
+   ${options(520, t - L.R4.start - 0.4, {stamp})}`;
+}
+function sceneFix(t, f) {
+  const sk = outBack(seg(t, B.sticky + 0.1, B.sticky + 0.4));
+  return `${lounge()}<g filter="url(#boil)">
+   ${zara(870, 1640, 1.45, 'smug', talk('Z2', f, t))}
+   ${ryan(220, 1620, 0.72, 'deadpan', 0)}</g>
+   ${options(380, 9, {dimOthers: 0, okB: outBack(seg(t, wd('Z2', 'exactly').start, wd('Z2', 'exactly').start + 0.3)), okC: outBack(seg(t, wd('Z2', 'quote').start, wd('Z2', 'quote').start + 0.3)), stamp: 1})}
+   ${sk > 0 ? `<g transform="translate(540,1010) rotate(-2) scale(${sk})"><polygon points="-380,-150 380,-156 386,156 -374,162" fill="${C.YEL}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+     ${txt(0, -94, 'SCOPE IT', 46, {fill:'#C2185B', stroke:false})}
+     ${['1. Ask: what exactly?', "2. Write what's in + out", '3. New work = new quote'].map((l, i) => txt(-340, -30 + i * 64, esc(l), 46, {fill:C.INK, stroke:false, weight: 800, anchor:'start'})).join('')}</g>` : ''}`;
+}
+function sceneButton(t, f) {
+  const k = outBack(seg(t, B.button, B.button + 0.3));
+  const buzz = t < B.button + 0.7 ? Math.sin(t * 90) * 6 : 0;
+  const slump = outCubic(seg(t, wd('U5', 'small').start, wd('U5', 'small').start + 0.4));
+  return `${lounge()}<g filter="url(#boil)">
+   ${tower(250, 1320, 30, 7, 22, 1)}
+   <g transform="translate(${buzz},0)">${bubble(470, 700, 760, -1, ['UNCLE RAY:', 'Lovely. One more', 'small thing...'], {k, rot: 1.5})}</g>
+   ${ray(880, 1150, 0.55, 'beam', talk('U5', f, t), 30)}
+   <g transform="translate(0,${slump * 60}) rotate(${slump * -8},220,1620)">${ryan(220, 1620, 0.72, slump > 0.5 ? 'shock' : 'deadpan', 0)}</g></g>`;
+}
+function sceneCard(t, f) {
+  const k = outBack(seg(t, B.card, B.card + 0.3));
+  return `${lounge()}<g filter="url(#boil)">${tower(250, 1320, 30, 7, 22, 1)}
+   ${zara(870, 1660, 1.3, 'deadpan', talk('Q1', f, t))}
+   ${ryan(200, 1620, 0.62, 'deadpan', 0)}</g>
+   <g transform="translate(540,700) rotate(-1.5) scale(${k})"><polygon points="-450,-330 450,-336 456,330 -444,336" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="10" stroke-linejoin="round"/>
+    ${txt(0, -250, 'YOUR TURN', 56, {fill:'#C2185B', stroke:false})}
+    ${txt(0, -170, 'Client: "Can you just', 52, {fill:C.INK, stroke:false})}
+    ${txt(0, -110, 'add a login page?"', 52, {fill:C.INK, stroke:false})}
+    ${txt(0, -20, 'Small change?', 66, {fill:C.INK, stroke:false})}
+    <g transform="translate(-150,90)"><polygon points="-120,-52 120,-56 124,46 -116,50" fill="#3FBF6F" stroke="${C.INK}" stroke-width="7"/>${txt(0, 18, 'YES', 56, {stroke:false})}</g>
+    <g transform="translate(150,90)"><polygon points="-120,-52 120,-56 124,46 -116,50" fill="${C.RED}" stroke="${C.INK}" stroke-width="7"/>${txt(0, 18, 'NO', 56, {stroke:false})}</g>
+    ${txt(0, 210, 'Send this to the freelancer', 36, {fill:'#3A3346', stroke:false, weight: 800})}
+    ${txt(0, 256, 'who just said "sure, 2 mins".', 36, {fill:'#3A3346', stroke:false, weight: 800})}</g>`;
+}
+function wd(lid, word) { return L[lid].words.find(w => w.text.replace(/^["'.]+/, '').toLowerCase().startsWith(word)); }
+function scene(t, f) {
+  if (t < L.U1.start - 0.3) return sceneHook(t, f);
+  if (t < L.R3.start - 0.05) return sceneRay(t, f);
+  if (t < L.R4.start - 0.05) return sceneTower(t, f);
+  if (t < L.Z2.start - 0.05) return sceneZara(t, f);
+  if (t < B.button - 0.05) return sceneFix(t, f);
+  if (t < B.card) return sceneButton(t, f);
+  return sceneCard(t, f);
+}
+// ---------- captions ----------
+const COL = { ryan:C.YEL, ray:'#FFB86B', zara:'#7BF2C4' };
+const CHUNKS = (() => {
+  const out = [];
+  for (const l of TL.lines) {
+    let cur = null;
+    for (const w of l.words.filter(w => !isTag(w))) {
+      if (!cur) cur = { words: [], start: w.start, speaker: l.speaker };
+      cur.words.push(w); cur.end = w.end;
+      if (cur.words.length >= 3 || /[.?!,]$/.test(w.text)) { out.push(cur); cur = null; }
+    }
+    if (cur) out.push(cur);
+  }
+  return out;
+})();
+function captions(t) {
+  const i = CHUNKS.findIndex((c, k) => t >= c.start - 0.04 && t < (CHUNKS[k + 1] ? Math.min(CHUNKS[k + 1].start - 0.04, c.end + 0.6) : c.end + 0.6));
+  if (i < 0) return '';
+  const c = CHUNKS[i];
+  const pop = outBack(seg(t, c.start - 0.04, c.start + 0.08));
+  const spans = c.words.map(w => `<tspan fill="${t >= w.start ? COL[c.speaker] : '#B9B4C8'}">${esc(w.text.replace(/^\.\.\./, '').toUpperCase())}</tspan>`).join(' ');
+  const len = c.words.map(w => w.text).join(' ').length, fit = Math.min(1, 980 / (len * 72 * 0.62));
+  return `<g transform="translate(540,1470) scale(${(0.85 + 0.15 * pop) * fit})">${txt(0, 0, spans, 72, {sw: 16})}</g>`;
+}
+const DEFS = `<defs>
+<filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0 0.09  0 0 0 0.09 0"/></filter>
+</defs>`;
+function render(f) {
+  const t = f / FPS;
+  const sc = scene(t, f);
+  const [sx, sy] = shake(t);
+  const label = t < 3 ? `<g transform="translate(540,170)"><polygon points="-200,-40 200,-44 206,14 -198,18" fill="${C.INK}"/>${txt(0, 0, 'SCOPE CREEP', 34, {fill:C.YEL, stroke:false})}</g>`
+    : `<g transform="translate(60,110)"><polygon points="0,-40 640,-44 646,14 0,18" fill="${C.INK}"/>${txt(18, 0, 'WEEKEND BANTS · EP06 · SCOPE CREEP', 28, {fill:C.YEL, stroke:false, anchor:'start'})}</g>`;
+  const cap = t >= B.card ? '' : captions(t);
+  document.getElementById('s').innerHTML = DEFS +
+    `<g transform="translate(${sx},${sy}) translate(540,960) scale(1.04) translate(-540,-960)">${sc}</g>${chip(t)}${label}${cap}<rect width="${W}" height="${H}" filter="url(#grain)"/>`;
+  document.getElementById('turb').setAttribute('seed', 1 + Math.floor(f / 2) % 6);
+}
+window.setFrame = render;
+window.TOTAL = Math.round(TL.duration * FPS);
+</script></body></html>
