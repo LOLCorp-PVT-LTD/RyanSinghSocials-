@@ -312,6 +312,14 @@ Rules:
 - **26–30 s:** button. Ryan sorts his excuses list and it comes out alphabetical too.
 - **Accuracy:** `Array.prototype.sort()` with no comparator converts the elements to strings and compares them in UTF-16 order. The code is correct as written, but Ryan reviews it before posting.
 
+### Re-hooks (v3.2, 10 Dec): two per episode before the answer
+EP06's retention chart (Ryan's screenshot, 10 Dec) dropped to about half by ~10 s, then leaked slowly to about a quarter at 30 s. 91% of views came from the Reels tab. Each episode now gets a pattern interrupt at ~6–8 s and a progress beat at ~14–17 s. Neither re-hook gives the answer away.
+
+| Ep | Re-hook 1 (~6–8 s): spoken + on screen | Visual / SFX | Re-hook 2 (~14–17 s) | Visual / SFX |
+|---|---|---|---|---|
+| EP07 (URL) | DASH: "Step one already trips people up." Text: **STUCK AT STEP 1?** | Dash brakes hard at the DNS roundabout, then a punch-in and a horn | DASH: "Three down. Next one's got a padlock." Chip counter **3/6** | The step counter ticks, a padlock clunks onto the envelope, the camera whips to the server door |
+| EP08 (sort) | RYAN: "1, 2, 10. Final answer." MS. GRILL: "Wrong. And so are your prices." Text: **WRONG. STILL SURE?** | Buzzer, red flash, the price list on the fictional shop reorders itself | MS. GRILL: "Look at the first character. Only the first." Chip **ANSWER IN 5** | The cards "10", "1" and "2" zoom to their first characters, then a ticking clock |
+
 ### End questions (v3.1, 9 Dec): the final 3 s card asks a new question for the comments
 
 | Ep | Final card question (asked out loud) | Answer (only in Ryan's pinned reply, never in the video) |
