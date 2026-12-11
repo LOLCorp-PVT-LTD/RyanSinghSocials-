@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>text{font-variant-ligatures:none;font-feature-settings:'calt' 0,'liga' 0}html,body{margin:0;background:#141018;overflow:hidden}svg{display:block}</style>
+</head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../../characters/ryan/ryan.js"></script>
+<script src="../../characters/dash/dash.js"></script>
+<script>
+// EP07 "Name all six steps" (what happens when you type a URL)
+const FPS = 24, W = 1080, H = 1920;
+const TL = window.TL;
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const B = TL.beats;
+const C = { INK:'#141018', PAPER:'#F3E9D2', NIGHT:'#1B2238', NIGHT2:'#232B47', RED:'#E8412C', YEL:'#FFD23F', LIME:'#B6FF3B',
+  PINK:'#FF9CC2', GREEN:'#3FBF6F', LAMP:'#FFE9A8', STEEL:'#5A6378', STEEL2:'#3E4558', SKIN:'#C98B62' };
+const MONO = "JetBrains Mono, DejaVu Sans Mono, monospace";
+const SANS = "Inter Display, Inter, sans-serif";
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = x => 1 - Math.pow(1 - x, 3);
+const outBack = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const step2 = t => Math.floor(t * FPS / 2) * 2 / FPS;
+const isTag = w => w.tag || /^\[|\]$/.test(w.text);
+const wordAt = (id, t) => L[id].words.find(w => !isTag(w) && t >= w.start && t <= w.end + 0.02);
+function talk(id, f, t) {
+  if (!L[id] || t < L[id].start || t > L[id].end || !wordAt(id, t)) return 0;
+  return [2, 1, 2, 1, 0, 2][Math.floor(f / 2) % 6];
+}
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const txt = (x, y, s, size, o = {}) =>
+  `<text x="${x}" y="${y}" font-family="${o.font||SANS}" font-weight="${o.weight||900}" font-size="${size}" fill="${o.fill||C.PAPER}" ${o.stroke!==false?`stroke="${o.stroke||C.INK}" stroke-width="${o.sw||Math.round(size/5)}" paint-order="stroke" stroke-linejoin="round"`:''} text-anchor="${o.anchor||'middle'}" ${o.extra||''}>${s}</text>`;
+const quad = (x, y, w, h, fill, sw = 7, j = 4) =>
+  `<polygon points="${x},${y + j * 0.3} ${x + w},${y} ${x + w + j * 0.4},${y + h} ${x - j * 0.2},${y + h - j * 0.2}" fill="${fill}" stroke="${C.INK}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+
+
+
+function shake(t) {
+  let x = 0, y = 0;
+  for (const [at, amp] of [[0, 18], [B.rh1, 24], ...B.steps.map(s => [s, 6]), [B.rh2, 14]]) {
+    const d = t - at; if (d < 0 || d > 0.5) continue;
+    const a = amp * Math.exp(-d * 9);
+    x += a * Math.sin(d * 95); y += a * Math.cos(d * 77);
+  }
+  return [x, y];
+}
+const ryan = (x, y, s, e, tk) => `<g transform="translate(${x},${y}) scale(${s})"><g transform="translate(0,-34)">${body()}</g>${head(e, tk)}</g>`;
+function wd(lid, word) { return L[lid].words.find(w => w.text.replace(/^["'.]+/, '').toLowerCase().startsWith(word)); }
+// ---------- set ----------
+function wire(t, red = 0) {
+  let s = `<rect width="${W}" height="${H}" fill="${C.NIGHT}"/>`;
+  // server-tower skyline
+  for (let i = 0; i < 9; i++) {
+    const x = i * 130 - 20, h = 380 + ((i * 137) % 260);
+    s += `<polygon points="${x},${1250 - h} ${x + 110},${1250 - h - 6} ${x + 112},1250 ${x + 2},1250" fill="${C.NIGHT2}" stroke="${C.INK}" stroke-width="6"/>`;
+    for (let k = 0; k < 5; k++) s += `<rect x="${x + 20}" y="${1250 - h + 30 + k * 60}" width="70" height="12" fill="${(i + k) % 3 ? '#2E3858' : C.LIME}" opacity="${(i + k) % 3 ? 1 : 0.7}"/>`;
+  }
+  // The Wire: a glowing cable road
+  s += `<polygon points="0,1250 ${W},1236 ${W},1330 0,1344" fill="#1C2A44" stroke="${C.INK}" stroke-width="8"/>
+   <path d="M0,1300 L${W},1286" stroke="${C.LIME}" stroke-width="6" stroke-dasharray="60 50" stroke-dashoffset="${-t * 900}"/>
+   <polygon points="0,1344 ${W},1330 ${W},${H} 0,${H}" fill="#2A2438" stroke="${C.INK}" stroke-width="8"/>`;
+  if (red > 0) s += `<rect width="${W}" height="${H}" fill="${C.RED}" opacity="${0.25 * red}"/>`;
+  return s;
+}
+function addressBar(x, y, s, typed = 'raysbakes.com') {
+  return `<g transform="translate(${x},${y}) scale(${s}) rotate(-2)"><polygon points="-420,-60 420,-66 426,60 -414,64" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+   <circle cx="-360" cy="0" r="22" fill="none" stroke="${C.INK}" stroke-width="6"/><path d="M-344,16 L-326,34" stroke="${C.INK}" stroke-width="7"/>
+   ${txt(-300, 20, esc(typed), 56, {font: MONO, fill:C.INK, stroke:false, weight: 800, anchor:'start'})}</g>`;
+}
+function enterKey(x, y, s, press) {
+  return `<g transform="translate(${x},${y + press * 18}) scale(${s}) rotate(3)"><polygon points="-170,-80 170,-86 176,80 -164,86" fill="#E7E2D6" stroke="${C.INK}" stroke-width="10" stroke-linejoin="round"/>
+   <polygon points="-150,-64 150,-68 154,40 -146,44" fill="#F6F2E8"/>${txt(0, 18, 'ENTER ↵', 64, {fill:C.INK, stroke:false})}</g>
+   <g transform="translate(${x + 60},${y - 140 + press * 18}) rotate(-12)"><polygon points="-40,-160 40,-166 46,40 -34,44" fill="${C.SKIN}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/><polygon points="-30,-160 30,-164 32,-120 -28,-118" fill="#F2D2BC" stroke="${C.INK}" stroke-width="5"/></g>`;
+}
+const STEPS = [['DNS', 'name → IP 203.0.113.7'], ['CONNECT', 'knock knock: open a line'], ['TLS', 'padlock: nobody reads it'], ['HTTP', 'GET /  (the homepage)'], ['HTML', '+ CSS, JS, images'], ['RENDER', 'browser builds the page']];
+function route(t, y0 = 440) {
+  let s = '';
+  STEPS.forEach(([a, b], i) => {
+    const k = outBack(seg(t, B.steps[i], B.steps[i] + 0.3));
+    const y = y0 + i * 112;
+    if (k <= 0) { s += `<g transform="translate(540,${y})"><polygon points="-440,-44 440,-48 444,42 -436,46" fill="#232B47" stroke="#3A4466" stroke-width="5" stroke-dasharray="14 10"/>${txt(-380, 16, String(i + 1), 46, {fill:'#4A557A', stroke:false})}</g>`; return; }
+    s += `<g transform="translate(540,${y}) rotate(${[-1, 1, -0.5, 0.8, -1, 0.6][i]}) scale(${k})"><polygon points="-440,-44 440,-48 444,42 -436,46" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="7" stroke-linejoin="round"/>
+     <g transform="translate(-380,0)"><circle r="34" fill="${C.YEL}" stroke="${C.INK}" stroke-width="6"/>${txt(0, 15, String(i + 1), 42, {fill:C.INK, stroke:false})}</g>
+     ${txt(-326, 16, a, 44, {fill:'#C2185B', stroke:false, anchor:'start'})}${txt(-64, 15, esc(b), 36, {font: i === 0 ? MONO : SANS, fill:C.INK, stroke:false, weight: 800, anchor:'start'})}</g>`;
+  });
+  return s;
+}
+function count(t) { return B.steps.filter(s => t >= s).length; }
+function chip(t) {
+  if (t < 3 || t >= B.card) return '';
+  const k = outBack(seg(t, 3, 3.3)), n = count(t);
+  const big = t >= B.rh2 && t < B.rh2 + 1.6 ? 1 + 0.35 * Math.sin(Math.PI * seg(t, B.rh2, B.rh2 + 1.6)) : 1;
+  return `<g transform="translate(540,300) rotate(-2) scale(${k * big})"><polygon points="-330,-44 330,-50 336,40 -326,46" fill="${C.YEL}" stroke="${C.INK}" stroke-width="7" stroke-linejoin="round"/>
+   ${txt(-40, 14, 'NAME ALL 6 STEPS', 42, {fill:C.INK, stroke:false})}<g transform="translate(250,0)"><polygon points="-62,-30 62,-32 64,28 -60,30" fill="${C.INK}"/>${txt(0, 14, n + '/6', 40, {fill:C.LIME, stroke:false, font: MONO})}</g></g>`;
+}
+// ---------- scenes ----------
+function sceneHook(t, f) {
+  const press = t < 0.25 ? 1 - t / 0.25 : 0, k = outBack(seg(t, 0, 0.25));
+  const dk = outCubic(seg(t, 0.8, 1.6));
+  const magic = t >= B.magic ? outBack(seg(t, B.magic + 0.4, B.magic + 0.7)) : 0;
+  return `${wire(t)}<g filter="url(#boil)">
+   ${addressBar(540, 600, 1)}${enterKey(760, 860, 0.9, press)}
+   ${dash(1400 - 780 * dk, 1270, 0.75, 'hype', talk('D1', f, t), {t, env: true})}
+   ${ryan(230, 1620, 0.72, 'panic', talk('R1', f, t))}
+   ${magic > 0 ? [0, 1, 2, 3].map(i => `<g transform="translate(${180 + i * 70},${1330 - (i % 2) * 60}) scale(${magic}) rotate(${i * 20})"><polygon points="0,-30 8,-8 30,0 8,8 0,30 -8,8 -30,0 -8,-8" fill="${C.YEL}" stroke="${C.INK}" stroke-width="4"/></g>`).join('') : ''}</g>
+   ${t < 3 ? `<g transform="translate(540,400) scale(${k})">${txt(0, 0, 'NAME ALL 6 STEPS', 96, {fill:C.YEL, sw: 22})}</g>` : ''}`;
+}
+function sceneRH1(t, f) {
+  const p = seg(t, B.rh1, B.rh1 + 0.25), zoom = 1 + 0.18 * outCubic(p);
+  const red = t < B.rh1 + 0.6 ? 1 - seg(t, B.rh1, B.rh1 + 0.6) : 0;
+  const k = outBack(seg(t, B.rh1 + 0.1, B.rh1 + 0.4));
+  return `<g transform="translate(540,1100) scale(${zoom}) translate(-540,-1100)">${wire(t * 0.1, red)}<g filter="url(#boil)">
+   <g transform="translate(300,860) rotate(-4)"><polygon points="-10,0 10,0 14,380 -6,380" fill="${C.STEEL}" stroke="${C.INK}" stroke-width="6"/>
+    <polygon points="-210,-90 210,-96 216,90 -204,96" fill="#3FBF6F" stroke="${C.INK}" stroke-width="9"/>${txt(0, -14, 'DNS', 70, {fill:'#fff', sw: 12})}${txt(0, 54, 'ROUNDABOUT', 44, {fill:'#fff', sw: 10})}</g>
+   ${dash(700, 1290, 0.8, 'smug', talk('D2', f, t), {t: B.rh1 + (t - B.rh1) * 0.05, lean: -18, speed: false, env: true})}
+   ${ryan(200, 1620, 0.72, 'panic', 0)}</g></g>
+   ${k > 0 ? `<g transform="translate(560,560) rotate(-4) scale(${k})"><polygon points="-400,-80 400,-86 406,80 -394,86" fill="${C.RED}" stroke="${C.INK}" stroke-width="10" stroke-linejoin="round"/>${txt(0, 30, 'STUCK AT STEP 1?', 86, {fill:'#fff', sw: 14})}</g>` : ''}`;
+}
+function sceneRide(t, f) {
+  const n = count(t);
+  const rh2 = t >= B.rh2 && t < B.rh2 + 1.8 ? outBack(seg(t, B.rh2, B.rh2 + 0.3)) : 0;
+  const lock = t >= B.steps[2] + 0.2 && t < B.rh2 ? outBack(seg(t, B.steps[2] + 0.2, B.steps[2] + 0.5)) : 0;
+  return `${wire(t)}<g filter="url(#boil)">
+   ${dash(620 + Math.sin(t * 1.3) * 60, 1290, 0.7, rh2 ? 'smug' : 'hype', talk('D3', f, t) || talk('D4', f, t) || talk('D5', f, t) || talk('D6', f, t) || talk('D7', f, t), {t, env: true, lean: rh2 ? -20 : -6})}
+   ${ryan(200, 1620, 0.72, n >= 6 ? 'smug' : 'deadpan', 0)}</g>
+   ${route(t)}
+   ${lock > 0 ? `<g transform="translate(900,1040) scale(${lock})"><polygon points="-50,-10 50,-12 52,70 -48,72" fill="${C.YEL}" stroke="${C.INK}" stroke-width="7"/><path d="M-30,-10 L-30,-50 Q0,-86 30,-50 L30,-10" fill="none" stroke="${C.INK}" stroke-width="12"/><circle cx="0" cy="28" r="10" fill="${C.INK}"/></g>` : ''}
+   ${rh2 > 0 ? `<g transform="translate(540,1110) rotate(3) scale(${rh2})"><polygon points="-330,-66 330,-72 336,66 -324,72" fill="${C.LIME}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>${txt(0, 26, '3 DOWN. 3 TO GO.', 72, {fill:C.INK, stroke:false})}</g>` : ''}`;
+}
+function sceneCard(t, f) {
+  const k = outBack(seg(t, B.card, B.card + 0.3));
+  return `${wire(t * 0.2)}<g filter="url(#boil)">${dash(800, 1290, 0.6, 'smug', talk('Q1', f, t), {t: t * 0.2, speed: false})}${ryan(200, 1620, 0.62, 'deadpan', 0)}</g>
+   <g transform="translate(540,700) rotate(-1.5) scale(${k})"><polygon points="-440,-300 440,-306 446,300 -434,306" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="10" stroke-linejoin="round"/>
+    ${txt(0, -220, 'YOUR TURN', 56, {fill:'#C2185B', stroke:false})}
+    ${txt(0, -140, 'Which one skips', 62, {fill:C.INK, stroke:false})}
+    ${txt(0, -70, 'the padlock step?', 62, {fill:C.INK, stroke:false})}
+    <g transform="translate(-170,60)"><polygon points="-140,-52 140,-56 144,46 -136,50" fill="#3D7BFF" stroke="${C.INK}" stroke-width="7"/>${txt(0, 18, 'http://', 50, {font: MONO, stroke:false})}</g>
+    <g transform="translate(170,60)"><polygon points="-140,-52 140,-56 144,46 -136,50" fill="#3FBF6F" stroke="${C.INK}" stroke-width="7"/>${txt(0, 18, 'https://', 50, {font: MONO, stroke:false})}</g>
+    ${txt(0, 200, 'Save this for your next interview.', 38, {fill:'#3A3346', stroke:false, weight: 800})}</g>`;
+}
+function scene(t, f) {
+  if (t < B.rh1 - 0.05) return sceneHook(t, f);
+  if (t < L.D3.start - 0.05) return sceneRH1(t, f);
+  if (t < B.card) return sceneRide(t, f);
+  return sceneCard(t, f);
+}
+const COL = { ryan:C.YEL, dash:'#8FD3FF' };
+const CHUNKS = (() => {
+  const out = [];
+  for (const l of TL.lines) {
+    let cur = null;
+    for (const w of l.words.filter(w => !isTag(w))) {
+      if (!cur) cur = { words: [], start: w.start, speaker: l.speaker };
+      cur.words.push(w); cur.end = w.end;
+      if (cur.words.length >= 3 || /[.?!,]$/.test(w.text)) { out.push(cur); cur = null; }
+    }
+    if (cur) out.push(cur);
+  }
+  return out;
+})();
+function captions(t) {
+  const i = CHUNKS.findIndex((c, k) => t >= c.start - 0.04 && t < (CHUNKS[k + 1] ? Math.min(CHUNKS[k + 1].start - 0.04, c.end + 0.6) : c.end + 0.6));
+  if (i < 0) return '';
+  const c = CHUNKS[i];
+  const pop = outBack(seg(t, c.start - 0.04, c.start + 0.08));
+  const spans = c.words.map(w => `<tspan fill="${t >= w.start ? COL[c.speaker] : '#B9B4C8'}">${esc(w.text.replace(/^\.\.\./, '').toUpperCase())}</tspan>`).join(' ');
+  const len = c.words.map(w => w.text).join(' ').length, fit = Math.min(1, 980 / (len * 72 * 0.62));
+  return `<g transform="translate(540,1470) scale(${(0.85 + 0.15 * pop) * fit})">${txt(0, 0, spans, 72, {sw: 16})}</g>`;
+}
+const DEFS = `<defs>
+<filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0 0.09  0 0 0 0.09 0"/></filter>
+</defs>`;
+function render(f) {
+  const t = f / FPS;
+  const sc = scene(t, f);
+  const [sx, sy] = shake(t);
+  const label = t < 3 ? `<g transform="translate(540,170)"><polygon points="-250,-40 250,-44 256,14 -248,18" fill="${C.INK}"/>${txt(0, 0, 'TYPE A URL: WHAT HAPPENS?', 30, {fill:C.YEL, stroke:false})}</g>`
+    : `<g transform="translate(60,110)"><polygon points="0,-40 640,-44 646,14 0,18" fill="${C.INK}"/>${txt(18, 0, 'DASH EXPLAINS · EP07 · TYPE A URL', 28, {fill:C.YEL, stroke:false, anchor:'start'})}</g>`;
+  const cap = t >= B.card ? '' : captions(t);
+  document.getElementById('s').innerHTML = DEFS +
+    `<g transform="translate(${sx},${sy}) translate(540,960) scale(1.04) translate(-540,-960)">${sc}</g>${chip(t)}${label}${cap}<rect width="${W}" height="${H}" filter="url(#grain)"/>`;
+  document.getElementById('turb').setAttribute('seed', 1 + Math.floor(f / 2) % 6);
+}
+window.setFrame = render;
+window.TOTAL = Math.round(TL.duration * FPS);
+</script></body></html>
