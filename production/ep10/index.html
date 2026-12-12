@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>text{font-variant-ligatures:none;font-feature-settings:'calt' 0,'liga' 0}html,body{margin:0;background:#141018;overflow:hidden}svg{display:block}</style>
+</head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../../characters/ryan/ryan.js"></script>
+<script>
+// EP10 "Prod the diva" (staging vs production; comedy lane, simplified look)
+const FPS = 24, W = 1080, H = 1920;
+const TL = window.TL;
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const B = TL.beats;
+const C = { INK:'#141018', PAPER:'#F3E9D2', NIGHT:'#1B2238', NIGHT2:'#232B47', RED:'#E8412C', YEL:'#FFD23F', LIME:'#B6FF3B',
+  PINK:'#FF9CC2', GREEN:'#3FBF6F', LAMP:'#FFE9A8', STEEL:'#5A6378', STEEL2:'#3E4558', SKIN:'#C98B62' };
+const MONO = "JetBrains Mono, DejaVu Sans Mono, monospace";
+const SANS = "Inter Display, Inter, sans-serif";
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = x => 1 - Math.pow(1 - x, 3);
+const outBack = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const step2 = t => Math.floor(t * FPS / 2) * 2 / FPS;
+const isTag = w => w.tag || /^\[|\]$/.test(w.text);
+const wordAt = (id, t) => L[id].words.find(w => !isTag(w) && t >= w.start && t <= w.end + 0.02);
+function talk(id, f, t) {
+  if (!L[id] || t < L[id].start || t > L[id].end || !wordAt(id, t)) return 0;
+  return [2, 1, 2, 1, 0, 2][Math.floor(f / 2) % 6];
+}
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const txt = (x, y, s, size, o = {}) =>
+  `<text x="${x}" y="${y}" font-family="${o.font||SANS}" font-weight="${o.weight||900}" font-size="${size}" fill="${o.fill||C.PAPER}" ${o.stroke!==false?`stroke="${o.stroke||C.INK}" stroke-width="${o.sw||Math.round(size/5)}" paint-order="stroke" stroke-linejoin="round"`:''} text-anchor="${o.anchor||'middle'}" ${o.extra||''}>${s}</text>`;
+const quad = (x, y, w, h, fill, sw = 7, j = 4) =>
+  `<polygon points="${x},${y + j * 0.3} ${x + w},${y} ${x + w + j * 0.4},${y + h} ${x - j * 0.2},${y + h - j * 0.2}" fill="${fill}" stroke="${C.INK}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+
+
+
+
+
+function shake(t) {
+  let x = 0, y = 0;
+  for (const [at, amp] of [[B.crash + 0.25, 30], [B.floor + 0.3, 22], [B.lesson, 6]]) {
+    const d = t - at; if (d < 0 || d > 0.5) continue;
+    const a = amp * Math.exp(-d * 9);
+    x += a * Math.sin(d * 95); y += a * Math.cos(d * 77);
+  }
+  return [x, y];
+}
+const ryan = (x, y, s, e, tk) => `<g transform="translate(${x},${y}) scale(${s})"><g transform="translate(0,-34)">${body()}</g>${head(e, tk)}</g>`;
+function mouthShape(tk, w = 70) {
+  if (!tk) return `<path d="M${-w/2},0 Q0,${w*0.18} ${w/2},0" fill="none" stroke="${C.INK}" stroke-width="8" stroke-linecap="round"/>`;
+  const h = tk === 2 ? w * 0.6 : w * 0.32;
+  return `<path d="M${-w/2},0 Q0,${h * 1.4} ${w/2},0 Q0,${h * 0.3} ${-w/2},0 Z" fill="#5A1A2A" stroke="${C.INK}" stroke-width="7" stroke-linejoin="round"/>`;
+}
+// PROD: posh server tower with a crown and monocle
+function prodChar(x, y, s, mood, tk, t) {
+  const sway = Math.sin(t * 2.2) * 2;
+  const faint = mood === 'faint';
+  const lid = mood === 'smug' ? 0.45 : 0;
+  const eyeR = mood === 'shock' || faint ? 30 : 24;
+  return `<g transform="translate(${x},${y}) rotate(${faint ? -8 : sway}) scale(${s})">
+   <polygon points="-170,-560 170,-566 176,0 -176,6" fill="#7B4FD6" stroke="${C.INK}" stroke-width="10" stroke-linejoin="round"/>
+   <rect x="-140" y="-200" width="280" height="22" rx="6" fill="#5B37A8" stroke="${C.INK}" stroke-width="5"/>
+   <rect x="-140" y="-150" width="280" height="22" rx="6" fill="#5B37A8" stroke="${C.INK}" stroke-width="5"/>
+   <rect x="-140" y="-100" width="280" height="22" rx="6" fill="#5B37A8" stroke="${C.INK}" stroke-width="5"/>
+   ${[0,1,2].map(i => `<circle cx="110" cy="${-189 + i * 50}" r="7" fill="${faint ? C.RED : C.LIME}" stroke="${C.INK}" stroke-width="3"/>`).join('')}
+   <polygon points="-90,-560 -60,-650 -20,-590 0,-670 20,-590 60,-650 90,-560" fill="${C.YEL}" stroke="${C.INK}" stroke-width="8" stroke-linejoin="round"/>
+   <circle cx="0" cy="-640" r="10" fill="${C.PINK}" stroke="${C.INK}" stroke-width="4"/>
+   <g transform="translate(-62,-420)"><ellipse rx="40" ry="${faint ? 6 : 44}" fill="#fff" stroke="${C.INK}" stroke-width="7"/>${faint ? '' : `<circle cx="4" cy="6" r="${eyeR * 0.6}" fill="${C.INK}"/>`}${lid ? `<rect x="-44" y="-48" width="88" height="${44 * lid * 2}" fill="#7B4FD6" stroke="${C.INK}" stroke-width="6"/>` : ''}</g>
+   <g transform="translate(62,-420)"><ellipse rx="40" ry="${faint ? 6 : 44}" fill="#fff" stroke="${C.INK}" stroke-width="7"/>${faint ? '' : `<circle cx="-4" cy="6" r="${eyeR * 0.6}" fill="${C.INK}"/>`}${lid ? `<rect x="-44" y="-48" width="88" height="${44 * lid * 2}" fill="#7B4FD6" stroke="${C.INK}" stroke-width="6"/>` : ''}
+     <circle r="52" fill="none" stroke="${C.YEL}" stroke-width="8"/><path d="M50,14 Q70,90 40,170" fill="none" stroke="${C.YEL}" stroke-width="5"/></g>
+   <path d="M-110,${mood === 'shock' || faint ? -500 : -486} L-20,-474 M110,${mood === 'shock' || faint ? -500 : -486} L20,-474" stroke="${C.INK}" stroke-width="10" stroke-linecap="round"/>
+   <g transform="translate(0,-320)">${mouthShape(tk || (mood === 'shock' ? 2 : 0), 90)}</g>
+   <path d="M-20,-345 Q0,-360 20,-345" fill="none" stroke="${C.INK}" stroke-width="6"/>
+  </g>`;
+}
+// STAGING: same tower, chill: green-grey, backwards cap, half-closed eyes
+function stagingChar(x, y, s, tk, t) {
+  const bob = Math.sin(t * 3) * 4;
+  return `<g transform="translate(${x},${y + bob}) rotate(4) scale(${s})">
+   <polygon points="-150,-470 150,-476 156,0 -156,6" fill="#5FA88A" stroke="${C.INK}" stroke-width="10" stroke-linejoin="round"/>
+   ${[0,1].map(i => `<rect x="-120" y="${-170 + i * 50}" width="240" height="22" rx="6" fill="#3F7F66" stroke="${C.INK}" stroke-width="5"/>`).join('')}
+   <path d="M-150,-470 Q0,-600 150,-470 Z" fill="#E8412C" stroke="${C.INK}" stroke-width="8"/><rect x="-200" y="-482" width="80" height="24" rx="10" fill="#E8412C" stroke="${C.INK}" stroke-width="7"/>
+   <g transform="translate(-55,-350)"><ellipse rx="36" ry="36" fill="#fff" stroke="${C.INK}" stroke-width="7"/><circle cy="10" r="14" fill="${C.INK}"/><rect x="-40" y="-40" width="80" height="40" fill="#5FA88A" stroke="${C.INK}" stroke-width="6"/></g>
+   <g transform="translate(55,-350)"><ellipse rx="36" ry="36" fill="#fff" stroke="${C.INK}" stroke-width="7"/><circle cy="10" r="14" fill="${C.INK}"/><rect x="-40" y="-40" width="80" height="40" fill="#5FA88A" stroke="${C.INK}" stroke-width="6"/></g>
+   <g transform="translate(0,-260)">${mouthShape(tk, 80)}</g>
+   ${txt(0, -40, 'STAGING', 40, {fill:'#fff', sw: 8})}
+  </g>`;
+}
+function stage(t, red) {
+  let s = `<rect width="${W}" height="${H}" fill="#2B2440"/>
+   <circle cx="540" cy="760" r="520" fill="#342C52"/>
+   <polygon points="0,1330 ${W},1318 ${W},${H} 0,${H}" fill="#3B3157" stroke="${C.INK}" stroke-width="8"/>`;
+  if (red > 0) s += `<rect width="${W}" height="${H}" fill="${C.RED}" opacity="${0.3 * red}"/>`;
+  return s;
+}
+// floating site card with the checkout button
+function site(t) {
+  const broken = t >= B.crash + 0.25;
+  const fixed = t >= B.lesson;
+  const tilt = broken && !fixed ? -9 : 0;
+  const k = outBack(seg(t, 0.1, 0.4));
+  let s = `<g transform="translate(300,590) rotate(${tilt}) scale(${k * 0.9})">
+   <polygon points="-250,-190 250,-196 256,190 -246,196" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+   <rect x="-250" y="-190" width="500" height="54" fill="#E0D2B4" stroke="${C.INK}" stroke-width="6"/>
+   ${[0,1,2].map(i => `<circle cx="${-220 + i * 30}" cy="-163" r="9" fill="${[C.RED, C.YEL, C.GREEN][i]}" stroke="${C.INK}" stroke-width="3"/>`).join('')}
+   ${txt(0, -70, "RAY'S BAKES", 48, {fill:'#6B3E26', stroke:false})}
+   <g transform="translate(-120,10)"><ellipse rx="70" ry="22" cy="34" fill="#E8B07A" stroke="${C.INK}" stroke-width="6"/><path d="M-70,34 L-62,-24 L62,-24 L70,34 Z" fill="#F7C9D8" stroke="${C.INK}" stroke-width="6"/><circle cy="-36" r="14" fill="${C.RED}" stroke="${C.INK}" stroke-width="5"/></g>
+   ${txt(90, 10, 'Cherry cake', 34, {fill:C.INK, stroke:false})}${txt(90, 52, '£3.50', 34, {fill:'#6B3E26', stroke:false, font: MONO})}`;
+  if (!broken || fixed) s += `<g transform="translate(0,130)"><rect x="-150" y="-36" width="300" height="72" rx="36" fill="#E83E8C" stroke="${C.INK}" stroke-width="7"/>${txt(0, 14, 'CHECKOUT', 38, {fill:'#fff', stroke:false})}</g>`;
+  s += `</g>`;
+  if (broken && !fixed) {
+    // the button falls to the floor and bounces
+    const ft = t - (B.crash + 0.25);
+    const fall = Math.min(1, ft / 0.55);
+    const y = 710 + (1290 - 710) * fall * fall - (ft > 0.55 ? Math.abs(Math.sin((ft - 0.55) * 9)) * 60 * Math.exp(-(ft - 0.55) * 4) : 0);
+    s += `<g transform="translate(${300 - 40 * fall},${y}) rotate(${ft > 0.55 ? 172 : fall * 172})"><rect x="-150" y="-36" width="300" height="72" rx="36" fill="#E83E8C" stroke="${C.INK}" stroke-width="7"/>${txt(0, 14, 'CHECKOUT', 38, {fill:'#fff', stroke:false})}</g>`;
+  }
+  return s;
+}
+function infoCard(t) {
+  if (t < B.lesson || t >= B.card) return '';
+  const k = outBack(seg(t, B.lesson, B.lesson + 0.3));
+  return `<g transform="translate(540,290) rotate(-2) scale(${k * 0.9})"><polygon points="-470,-110 470,-116 476,110 -464,116" fill="${C.LIME}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+   ${txt(0, -30, 'STAGING =', 56, {fill:C.INK, stroke:false})}${txt(0, 48, "a copy of prod you're", 48, {fill:C.INK, stroke:false})}${txt(0, 100, 'allowed to break', 48, {fill:C.INK, stroke:false})}</g>`;
+}
+function scene(t, f) {
+  const red = t >= B.crash + 0.25 && t < B.crash + 0.95 ? 1 - seg(t, B.crash + 0.25, B.crash + 0.95) : 0;
+  const pk = outBack(seg(t, B.prod - 0.35, B.prod));
+  const sk = outCubic(seg(t, B.staging - 0.3, B.staging + 0.25));
+  const pMood = t < B.prod ? 'calm' : t < B.crash ? 'shock' : t < B.staging ? 'faint' : t < B.lesson ? 'calm' : 'smug';
+  const rE = t < B.crash ? 'smug' : t < B.staging ? 'panic' : t < B.lesson ? 'shock' : 'deadpan';
+  const rt = talk('R1', f, t) || talk('R2', f, t) || talk('R3', f, t);
+  const pt = talk('P1', f, t) || talk('P2', f, t) || talk('P3', f, t);
+  const st = talk('S1', f, t);
+  const px = 740 - 150 * sk;
+  return `${stage(t, red)}${site(t)}
+   ${pk > 0 ? `<g transform="translate(${px},1330) scale(${pk}) translate(${-px},-1330)">${prodChar(px, 1330, 0.95, pMood, pt, t)}</g>` : ''}
+   ${sk > 0 ? stagingChar(1260 - 350 * sk, 1340, 0.8, st, t) : ''}
+   <g filter="url(#boil)">${ryan(230, 1650, 1.0, rE, rt)}</g>
+   ${infoCard(t)}
+   ${t < 2.6 ? `<g transform="translate(540,250) rotate(-2) scale(${outBack(seg(t, 0, 0.25))})">${txt(0, 0, 'POV:', 80, {fill:'#fff', sw: 20})}${txt(0, 96, '"TINY CSS CHANGE"', 84, {fill:C.YEL, sw: 20})}</g>` : ''}`;
+}
+function sceneCard(t, f) {
+  const k = outBack(seg(t, B.card, B.card + 0.3));
+  return `${stage(t, 0)}${prodChar(820, 1330, 0.7, 'smug', 0, t)}<g filter="url(#boil)">${ryan(230, 1650, 1.0, 'smug', talk('Q1', f, t))}</g>
+   <g transform="translate(540,640) rotate(-1.5) scale(${k})"><polygon points="-450,-280 450,-286 456,280 -444,286" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="10" stroke-linejoin="round"/>
+    ${txt(0, -195, 'YOUR TURN', 56, {fill:'#C2185B', stroke:false})}
+    ${txt(0, -110, 'Be honest. Do you test', 52, {fill:C.INK, stroke:false})}
+    ${txt(0, -45, 'in staging first?', 52, {fill:C.INK, stroke:false})}
+    <g transform="translate(-190,70)"><polygon points="-150,-52 150,-56 154,46 -146,50" fill="#5FA88A" stroke="${C.INK}" stroke-width="7"/>${txt(0, 18, 'STAGING', 46, {stroke:false})}</g>
+    <g transform="translate(190,70)"><polygon points="-160,-52 160,-56 164,46 -156,50" fill="${C.RED}" stroke="${C.INK}" stroke-width="7"/>${txt(0, 18, 'YOLO PROD', 46, {stroke:false})}</g>
+    ${txt(0, 205, 'Send this to whoever pushes straight to prod.', 32, {fill:'#3A3346', stroke:false, weight: 800})}</g>`;
+}
+function sceneAll(t, f) { return t < B.card ? scene(t, f) : sceneCard(t, f); }
+const COL = { ryan:C.YEL, prod:'#C9A8FF', staging:'#8FE3BF' };
+const CHUNKS = (() => {
+  const out = [];
+  for (const l of TL.lines) {
+    let cur = null;
+    for (const w of l.words.filter(w => !isTag(w))) {
+      if (!cur) cur = { words: [], start: w.start, speaker: l.speaker };
+      cur.words.push(w); cur.end = w.end;
+      if (cur.words.length >= 3 || /[.?!,]$/.test(w.text)) { out.push(cur); cur = null; }
+    }
+    if (cur) out.push(cur);
+  }
+  return out;
+})();
+function captions(t) {
+  const i = CHUNKS.findIndex((c, k) => t >= c.start - 0.04 && t < (CHUNKS[k + 1] ? Math.min(CHUNKS[k + 1].start - 0.04, c.end + 0.6) : c.end + 0.6));
+  if (i < 0) return '';
+  const c = CHUNKS[i];
+  const pop = outBack(seg(t, c.start - 0.04, c.start + 0.08));
+  const spans = c.words.map(w => `<tspan fill="${t >= w.start ? COL[c.speaker] : '#B9B4C8'}">${esc(w.text.replace(/^\.\.\./, '').toUpperCase())}</tspan>`).join(' ');
+  const len = c.words.map(w => w.text).join(' ').length, fit = Math.min(1, 980 / (len * 72 * 0.62));
+  return `<g transform="translate(540,1440) scale(${(0.85 + 0.15 * pop) * fit})">${txt(0, 0, spans, 72, {sw: 16})}</g>`;
+}
+const DEFS = `<defs>
+<filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0 0.09  0 0 0 0.09 0"/></filter>
+</defs>`;
+function render(f) {
+  const t = f / FPS;
+  const sc = sceneAll(t, f);
+  const [sx, sy] = shake(t);
+  const label = t < 3 ? `<g transform="translate(540,140)"><polygon points="-300,-40 300,-44 306,14 -298,18" fill="${C.INK}"/>${txt(0, 0, 'STAGING VS PRODUCTION', 30, {fill:C.YEL, stroke:false})}</g>`
+    : `<g transform="translate(60,110)"><polygon points="0,-40 640,-44 646,14 0,18" fill="${C.INK}"/>${txt(18, 0, 'RYAN BREAKS PROD · STAGING VS PROD', 28, {fill:C.YEL, stroke:false, anchor:'start'})}</g>`;
+  const cap = t >= B.card ? '' : captions(t);
+  document.getElementById('s').innerHTML = DEFS +
+    `<g transform="translate(${sx},${sy}) translate(540,960) scale(1.04) translate(-540,-960)">${sc}</g>${label}${cap}<rect width="${W}" height="${H}" filter="url(#grain)"/>`;
+  document.getElementById('turb').setAttribute('seed', 1 + Math.floor(f / 2) % 6);
+}
+window.setFrame = render;
+window.TOTAL = Math.round(TL.duration * FPS);
+</script></body></html>
