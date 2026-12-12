@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>text{font-variant-ligatures:none;font-feature-settings:'calt' 0,'liga' 0}html,body{margin:0;background:#141018;overflow:hidden}svg{display:block}</style>
+</head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../../characters/ryan/ryan.js"></script>
+<script src="../../characters/zara/zara.js"></script>
+<script>
+// EP09 "The key is on GitHub" (leaked API key; fictional Ray's Bakes repo and cloud)
+const FPS = 24, W = 1080, H = 1920;
+const TL = window.TL;
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const B = TL.beats;
+const C = { INK:'#141018', PAPER:'#F3E9D2', NIGHT:'#1B2238', NIGHT2:'#232B47', RED:'#E8412C', YEL:'#FFD23F', LIME:'#B6FF3B',
+  PINK:'#FF9CC2', GREEN:'#3FBF6F', LAMP:'#FFE9A8', STEEL:'#5A6378', STEEL2:'#3E4558', SKIN:'#C98B62' };
+const MONO = "JetBrains Mono, DejaVu Sans Mono, monospace";
+const SANS = "Inter Display, Inter, sans-serif";
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = x => 1 - Math.pow(1 - x, 3);
+const outBack = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const step2 = t => Math.floor(t * FPS / 2) * 2 / FPS;
+const isTag = w => w.tag || /^\[|\]$/.test(w.text);
+const wordAt = (id, t) => L[id].words.find(w => !isTag(w) && t >= w.start && t <= w.end + 0.02);
+function talk(id, f, t) {
+  if (!L[id] || t < L[id].start || t > L[id].end || !wordAt(id, t)) return 0;
+  return [2, 1, 2, 1, 0, 2][Math.floor(f / 2) % 6];
+}
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const txt = (x, y, s, size, o = {}) =>
+  `<text x="${x}" y="${y}" font-family="${o.font||SANS}" font-weight="${o.weight||900}" font-size="${size}" fill="${o.fill||C.PAPER}" ${o.stroke!==false?`stroke="${o.stroke||C.INK}" stroke-width="${o.sw||Math.round(size/5)}" paint-order="stroke" stroke-linejoin="round"`:''} text-anchor="${o.anchor||'middle'}" ${o.extra||''}>${s}</text>`;
+const quad = (x, y, w, h, fill, sw = 7, j = 4) =>
+  `<polygon points="${x},${y + j * 0.3} ${x + w},${y} ${x + w + j * 0.4},${y + h} ${x - j * 0.2},${y + h - j * 0.2}" fill="${fill}" stroke="${C.INK}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+
+
+
+
+function shake(t) {
+  let x = 0, y = 0;
+  for (const [at, amp] of [[0, 14], [B.rh1, 12], [B.history, 22], [B.rh2, 14], [B.nuke + 0.4, 18], [B.stopped, 6]]) {
+    const d = t - at; if (d < 0 || d > 0.5) continue;
+    const a = amp * Math.exp(-d * 9);
+    x += a * Math.sin(d * 95); y += a * Math.cos(d * 77);
+  }
+  return [x, y];
+}
+const ryan = (x, y, s, e, tk) => `<g transform="translate(${x},${y}) scale(${s})"><g transform="translate(0,-34)">${body()}</g>${head(e, tk)}</g>`;
+const zara = (x, y, s, e, tk, arm = 0) => `<g transform="translate(${x},${y}) scale(${s})">${zaraBody()}${arm ? zaraArm(-1, arm) : ''}${zaraHead(e, tk)}</g>`;
+const EDIT = { BG:'#1E1A2B', GUT:'#171422', TXT:'#E8E2F2', DIM:'#7C7594', KW:'#FF9CC2', NUM:'#FFD23F', MRK:'#FF5A4E', OURS:'#3A3320', THEIRS:'#1D2D4A', OK:'#1F3D2A' };
+function bill(t) {
+  if (t < B.rh2) return 0.40;
+  if (t >= B.kill) return 186.40;
+  return 0.40 + 186.00 * Math.pow(seg(t, B.rh2, B.kill), 1.6);
+}
+// ---------- set ----------
+function office(t, red = 0) {
+  let s = `<rect width="${W}" height="${H}" fill="#2B2440"/>`;
+  for (let i = 0; i < 6; i++) s += `<rect x="${i * 190 - 20}" y="0" width="6" height="${H}" fill="#332B4C"/>`;
+  s += `<polygon points="0,1240 ${W},1228 ${W},${H} 0,${H}" fill="#5B3F2E" stroke="${C.INK}" stroke-width="8"/>
+   <polygon points="0,1240 ${W},1228 ${W},1262 0,1274" fill="#7A5640" stroke="${C.INK}" stroke-width="6"/>
+   <g transform="translate(910,1290) rotate(6)"><path d="M-34,0 L34,0 L28,70 L-28,70 Z" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="6"/><path d="M34,14 Q60,22 34,46" fill="none" stroke="${C.INK}" stroke-width="6"/><rect x="-28" y="6" width="56" height="12" fill="#6B3E26"/></g>`;
+  if (red > 0) s += `<rect width="${W}" height="${H}" fill="${C.RED}" opacity="${0.28 * red}"/>`;
+  return s;
+}
+function monitor(inner, zoom = 1) {
+  return `<g transform="translate(540,800) scale(${zoom}) translate(-540,-800)">
+   <polygon points="56,396 1024,388 1030,1196 50,1204" fill="#0E0C14" stroke="${C.INK}" stroke-width="10" stroke-linejoin="round"/>
+   <rect x="80" y="416" width="920" height="764" fill="${EDIT.BG}"/>${inner}
+   <g transform="translate(975,1150) rotate(7)"><polygon points="-64,-56 66,-58 68,56 -62,58" fill="${C.YEL}" stroke="${C.INK}" stroke-width="5"/>${txt(0, -10, 'TODO:', 22, {fill:C.INK, stroke:false})}${txt(0, 22, 'hide keys', 22, {fill:C.INK, stroke:false})}</g></g>`;
+}
+const bar = (title, col) => `<rect x="80" y="416" width="920" height="70" fill="#2A2540"/>${txt(110, 462, title, 30, {fill: col || EDIT.DIM, stroke:false, anchor:'start', weight: 800})}`;
+const mono = (x, y, str, size, fill, w = 700) => txt(x, y, esc(str), size, {font: MONO, fill, stroke:false, anchor:'start', weight: w});
+function repoPage(t) {
+  const k = outBack(seg(t, B.public, B.public + 0.3));
+  let s = bar('raysbakes/shop');
+  s += `<g transform="translate(860,451) scale(${k})"><rect x="-90" y="-24" width="180" height="48" rx="24" fill="#4A1A22" stroke="${EDIT.MRK}" stroke-width="4"/>${txt(0, 12, 'PUBLIC', 28, {fill:'#FFB4AC', stroke:false})}</g>`;
+  s += mono(110, 550, 'ryan: add payments', 34, EDIT.DIM) + mono(110, 640, '.env', 44, EDIT.TXT, 800);
+  s += `<rect x="110" y="680" width="860" height="4" fill="#3A3352"/>`;
+  s += mono(130, 760, 'SHOP_NAME=raysbakes', 36, EDIT.TXT);
+  s += `<rect x="110" y="800" width="860" height="66" fill="#4A1A22"/>` + mono(130, 846, 'PAYMENTS_KEY=rb_live_9fQ2x7', 36, '#FFB4AC', 800);
+  s += mono(130, 932, 'DEBUG=false', 36, EDIT.TXT);
+  // bots (Z1)
+  const bk = outBack(seg(t, B.zara + 0.3, B.zara + 0.6));
+  if (bk > 0) [[150, 1060, -8], [520, 1090, 4], [880, 1050, 9]].forEach(([x, y, r], i) => {
+    const bob = Math.sin(t * 9 + i * 2) * 6;
+    s += `<g transform="translate(${x},${y + bob}) rotate(${r}) scale(${bk})"><path d="M0,-70 L0,-96" stroke="${C.INK}" stroke-width="6"/><circle cx="0" cy="-100" r="10" fill="${C.RED}" stroke="${C.INK}" stroke-width="4"/>
+      <polygon points="-62,-70 62,-72 64,50 -60,52" fill="${C.STEEL}" stroke="${C.INK}" stroke-width="6"/><rect x="-42" y="-40" width="30" height="24" fill="${C.LIME}" stroke="${C.INK}" stroke-width="4"/><rect x="12" y="-40" width="30" height="24" fill="${C.LIME}" stroke="${C.INK}" stroke-width="4"/>
+      <rect x="-30" y="12" width="60" height="10" fill="${C.INK}"/></g>`;
+  });
+  return s;
+}
+function terminal(t) {
+  let s = bar('terminal');
+  const lines = [['$ git rm .env', B.rh1 + 0.3, EDIT.TXT], ['$ git commit -m "oops"', B.rh1 + 0.6, EDIT.TXT], ['$ git push', B.push + 0.2, EDIT.TXT], ['✓ pushed. file gone.', B.push + 0.6, '#B6FFB0']];
+  let y = 610;
+  for (const [l, at, col] of lines) { if (t >= at) s += mono(110, y, l, 38, col); y += 66; }
+  if (t >= B.history) {
+    const k = outBack(seg(t, B.history, B.history + 0.3));
+    s += `<g transform="translate(540,1000) scale(${k})"><polygon points="-440,-150 440,-156 444,150 -436,156" fill="#2A1A2A" stroke="${EDIT.MRK}" stroke-width="6"/>
+     ${mono(-400, -88, '$ git log', 34, EDIT.DIM)}
+     ${mono(-400, -30, 'b7c21d0 oops', 36, EDIT.TXT)}
+     <rect x="-420" y="0" width="840" height="56" fill="#4A1A22"/>${mono(-400, 40, 'a1f3c9e add payments', 36, '#FFB4AC', 800)}
+     ${mono(-400, 112, '└ .env  PAYMENTS_KEY=rb_live_9f…', 32, '#FFB4AC')}</g>`;
+  }
+  return s;
+}
+function keysPage(t) {
+  let s = bar("Ray's Bakes Cloud · API keys") + '<g transform="translate(0,60)">';
+  const revoked = t >= B.kill + 0.1;
+  s += mono(110, 560, 'KEY', 28, EDIT.DIM) + mono(700, 560, 'STATUS', 28, EDIT.DIM);
+  s += `<rect x="110" y="590" width="860" height="80" fill="${revoked ? '#2A2233' : '#3A1820'}"/>` + mono(130, 645, 'rb_live_9fQ2…', 38, revoked ? EDIT.DIM : '#FFB4AC');
+  s += txt(820, 645, revoked ? 'REVOKED' : 'ACTIVE', 34, {fill: revoked ? '#FF8A80' : '#FFB4AC', stroke:false});
+  if (revoked) s += `<path d="M120,628 L520,624" stroke="${C.RED}" stroke-width="7"/>`;
+  if (t >= B.newkey) {
+    const k = outBack(seg(t, B.newkey, B.newkey + 0.25));
+    s += `<g transform="translate(540,730) scale(${k}) translate(-540,-730)"><rect x="110" y="690" width="860" height="80" fill="${EDIT.OK}"/>${mono(130, 745, 'rb_live_N3w8…', 38, '#B6FFB0')}${txt(820, 745, 'ACTIVE', 34, {fill:'#B6FFB0', stroke:false})}</g>`;
+  }
+  if (t >= B.scrub) {
+    const k = outBack(seg(t, B.scrub, B.scrub + 0.25));
+    s += `<g transform="translate(540,960) scale(${k})"><polygon points="-440,-120 440,-126 444,120 -436,126" fill="#151320" stroke="${C.GREEN}" stroke-width="6"/>
+     ${mono(-410, -50, '$ git filter-repo --invert-paths', 32, EDIT.TXT)}${mono(-410, -4, '    --path .env', 32, EDIT.TXT)}
+     ${t >= B.ignore ? mono(-410, 70, '$ echo ".env" >> .gitignore', 32, '#B6FFB0') : ''}</g>`;
+  }
+  return s + '</g>';
+}
+function notif(t) {
+  if (t < B.rh2 || t >= B.card) return '';
+  const k = outCubic(seg(t, B.rh2, B.rh2 + 0.3));
+  const ok = t >= B.stopped;
+  const v = bill(t).toFixed(2);
+  return `<g transform="translate(540,${445 - 120 * (1 - k)}) rotate(1) scale(0.92)" opacity="${k}"><polygon points="-460,-70 460,-74 464,70 -456,74" fill="${ok ? '#173A24' : '#FFF4F2'}" stroke="${C.INK}" stroke-width="7"/>
+   ${txt(-420, -14, "RAY'S BAKES CLOUD · BILL", 28, {fill: ok ? '#B6FFB0' : '#8A3A33', stroke:false, anchor:'start'})}
+   ${txt(-420, 44, ok ? 'Usage stopped.' : 'This month so far:', 38, {fill: ok ? '#fff' : C.INK, stroke:false, anchor:'start', weight: 800})}
+   ${txt(420, 44, '£' + v, 58, {fill: ok ? C.LIME : C.RED, stroke:false, anchor:'end', font: MONO})}</g>`;
+}
+function chip(t) {
+  if (t < 3 || t >= B.answer) return '';
+  const k = outBack(seg(t, 3, 3.3));
+  const big = [B.rh1, B.history].some(a => t >= a && t < a + 0.6) ? 1.12 : 1;
+  return `<g transform="translate(540,300) rotate(-2) scale(${k * big})"><polygon points="-380,-44 380,-50 386,40 -376,46" fill="${C.YEL}" stroke="${C.INK}" stroke-width="7" stroke-linejoin="round"/>
+   ${txt(0, 14, 'HOW DO YOU UN-LEAK A KEY?', 42, {fill:C.INK, stroke:false})}</g>`;
+}
+function banner(t, at, until, text, fill, ink = '#fff') {
+  if (t < at || t >= until) return '';
+  const k = outBack(seg(t, at, at + 0.3));
+  return `<g transform="translate(540,1300) rotate(-3) scale(${k})"><polygon points="-440,-62 440,-68 446,62 -434,68" fill="${fill}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>${txt(0, 22, text, 58, {fill: ink, stroke: ink === '#fff' ? C.INK : false, sw: 10})}</g>`;
+}
+function rules(t) {
+  if (t < B.rotate || t >= B.card) return '';
+  const items = [['ROTATE KEY', B.rotate, 360], ['CLEAN HISTORY', B.scrub, 400], ['.gitignore', B.ignore, 330]];
+  const xs = [190, 545, 890];
+  return items.map(([w, at, wd], i) => {
+    if (t < at) return '';
+    const k = outBack(seg(t, at, at + 0.25)), h = wd / 2;
+    return `<g transform="translate(${xs[i]},1300) rotate(${[-3, 2, -2][i]}) scale(${k * 0.88})"><polygon points="${-h},-48 ${h},-52 ${h + 3},46 ${-h + 3},50" fill="${C.LIME}" stroke="${C.INK}" stroke-width="7"/>${txt(0, 16, '✓ ' + w, 40, {fill:C.INK, stroke:false})}</g>`;
+  }).join('');
+}
+// ---------- scenes ----------
+function scene(t, f) {
+  const view = t < B.rh1 - 0.05 ? repoPage(t) : t < B.answer ? terminal(t) : keysPage(t);
+  const cut = [B.rh1, B.answer].find(a => t >= a - 0.05 && t < a + 0.35);
+  const punch = cut ? 1 + 0.06 * (1 - outCubic(seg(t, cut, cut + 0.35))) : 1;
+  const red = t >= B.history && t < B.history + 0.7 ? 1 - seg(t, B.history, B.history + 0.7) : (t >= B.nuke + 0.4 && t < B.nuke + 1 ? 1 - seg(t, B.nuke + 0.4, B.nuke + 1) : 0);
+  const zk = outCubic(seg(t, B.zara - 0.3, B.zara + 0.2));
+  const rE = t < B.rh1 ? 'panic' : t < B.history ? 'smug' : t < B.answer ? 'shock' : t < B.stopped ? 'deadpan' : 'smug';
+  const zE = t < B.history ? 'deadpan' : t < B.stopped ? 'deadpan' : 'smug';
+  const rt = talk('R1', f, t) || talk('R2', f, t) || talk('R3', f, t) || talk('R4', f, t) || talk('R5', f, t);
+  const zt = talk('Z1', f, t) || talk('Z2', f, t) || talk('Z3', f, t) || talk('Z4', f, t);
+  return `${office(t, red)}${monitor(view, punch)}
+   <g filter="url(#boil)">${ryan(250, 1700, 0.78, rE, rt)}${zk > 0 ? zara(1240 - 420 * zk, 1760, 1.05, zE, zt, t >= B.answer && t < B.scrub ? -140 : 0) : ''}</g>
+   ${banner(t, B.history + 0.1, B.rh2, 'STILL IN THE HISTORY', C.RED)}
+   ${banner(t, B.nuke + 0.4, B.answer, 'THE KEY STILL WORKS.', C.RED)}
+   ${rules(t)}
+   ${t < 3 ? `<g transform="translate(540,275) rotate(-2) scale(${outBack(seg(t, 0, 0.25))})">${txt(0, 0, 'YOUR API KEY', 92, {fill:C.YEL, sw: 22})}${txt(0, 95, 'IS PUBLIC.', 92, {fill:'#FF8A80', sw: 22})}</g>` : ''}`;
+}
+function sceneCard(t, f) {
+  const k = outBack(seg(t, B.card, B.card + 0.3));
+  return `${office(t)}<g filter="url(#boil)">${ryan(250, 1700, 0.7, 'smug', talk('Q1', f, t))}${zara(840, 1760, 0.95, 'smug', 0)}</g>
+   <g transform="translate(540,740) rotate(-1.5) scale(${k})"><polygon points="-450,-330 450,-336 456,330 -444,336" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="10" stroke-linejoin="round"/>
+    ${txt(0, -250, 'YOUR TURN', 56, {fill:'#C2185B', stroke:false})}
+    ${txt(0, -170, 'The key was public', 54, {fill:C.INK, stroke:false})}
+    ${txt(0, -100, 'for 5 minutes.', 54, {fill:C.INK, stroke:false})}
+    ${txt(0, -20, 'Still rotate it?', 54, {fill:C.INK, stroke:false})}
+    <g transform="translate(-170,100)"><polygon points="-120,-52 120,-56 124,46 -116,50" fill="#3D7BFF" stroke="${C.INK}" stroke-width="7"/>${txt(0, 18, 'YES', 48, {stroke:false})}</g>
+    <g transform="translate(170,100)"><polygon points="-120,-52 120,-56 124,46 -116,50" fill="${C.RED}" stroke="${C.INK}" stroke-width="7"/>${txt(0, 18, 'NO', 48, {stroke:false})}</g>
+    ${txt(0, 240, 'Send this to whoever just pushed their .env', 34, {fill:'#3A3346', stroke:false, weight: 800})}</g>`;
+}
+function sceneAll(t, f) { return t < B.card ? scene(t, f) : sceneCard(t, f); }
+const COL = { ryan:C.YEL, zara:'#FF9CC2' };
+const CHUNKS = (() => {
+  const out = [];
+  for (const l of TL.lines) {
+    let cur = null;
+    for (const w of l.words.filter(w => !isTag(w))) {
+      if (!cur) cur = { words: [], start: w.start, speaker: l.speaker };
+      cur.words.push(w); cur.end = w.end;
+      if (cur.words.length >= 3 || /[.?!,]$/.test(w.text)) { out.push(cur); cur = null; }
+    }
+    if (cur) out.push(cur);
+  }
+  return out;
+})();
+function captions(t) {
+  const i = CHUNKS.findIndex((c, k) => t >= c.start - 0.04 && t < (CHUNKS[k + 1] ? Math.min(CHUNKS[k + 1].start - 0.04, c.end + 0.6) : c.end + 0.6));
+  if (i < 0) return '';
+  const c = CHUNKS[i];
+  const pop = outBack(seg(t, c.start - 0.04, c.start + 0.08));
+  const spans = c.words.map(w => `<tspan fill="${t >= w.start ? COL[c.speaker] : '#B9B4C8'}">${esc(w.text.replace(/^\.\.\./, '').toUpperCase())}</tspan>`).join(' ');
+  const len = c.words.map(w => w.text).join(' ').length, fit = Math.min(1, 980 / (len * 72 * 0.62));
+  return `<g transform="translate(540,1470) scale(${(0.85 + 0.15 * pop) * fit})">${txt(0, 0, spans, 72, {sw: 16})}</g>`;
+}
+const DEFS = `<defs>
+<filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0 0.09  0 0 0 0.09 0"/></filter>
+</defs>`;
+function render(f) {
+  const t = f / FPS;
+  const sc = sceneAll(t, f);
+  const [sx, sy] = shake(t);
+  const label = t < 3 ? `<g transform="translate(540,140)"><polygon points="-300,-40 300,-44 306,14 -298,18" fill="${C.INK}"/>${txt(0, 0, 'API KEY LEAKED ON GITHUB', 30, {fill:C.YEL, stroke:false})}</g>`
+    : `<g transform="translate(60,110)"><polygon points="0,-40 640,-44 646,14 0,18" fill="${C.INK}"/>${txt(18, 0, 'RYAN BREAKS PROD · API KEY LEAKED', 28, {fill:C.YEL, stroke:false, anchor:'start'})}</g>`;
+  const cap = t >= B.card ? '' : captions(t);
+  document.getElementById('s').innerHTML = DEFS +
+    `<g transform="translate(${sx},${sy}) translate(540,960) scale(1.04) translate(-540,-960)">${sc}</g>${chip(t)}${notif(t)}${label}${cap}<rect width="${W}" height="${H}" filter="url(#grain)"/>`;
+  document.getElementById('turb').setAttribute('seed', 1 + Math.floor(f / 2) % 6);
+}
+window.setFrame = render;
+window.TOTAL = Math.round(TL.duration * FPS);
+</script></body></html>
