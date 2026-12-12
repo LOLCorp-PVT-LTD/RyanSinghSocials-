@@ -4,7 +4,15 @@ Goal: tomorrow's episode is rendered, hosted and queued on Buffer before tomorro
 
 ## Steps
 1. **Repo.** Work in `LOLCorp-PVT-LTD/RyanSinghSocials-` on `main`. Commits are authored by `RyanC0des` (`145003153+LOLCorp-PVT-LTD@users.noreply.github.com`). No co-author or session trailers.
-2. **Pick tomorrow's episode.** From 12 Dec (Ryan, 11 Dec): use the next unmade row of `episodes/week-02-story-slate.md` (v4 story format: real developer problems from `research/2026-12-11-developer-pain-points.md`, told as stories; follow that file's rules and approved-stats list). W2-1 was made as EP08 (11 Dec) and W2-2 as EP09 (12 Dec), so the next one is W2-3. Check the log for the latest. The old week-01 EP08 "sort" script is on the bench. If the week runs out, write next week's 7 scripts first using the bible (`bible/show-bible.md`) and a fresh research pass. Never invent statistics, creators, links or view counts.
+2. **Pick tomorrow's episode.** From 13 Dec (Ryan, 12 Dec): **v5 comedy-first format.** Read `episodes/v5-comedy-first-format.md` and use tomorrow's row of its slate. Its lane rules override the older hook rules below wherever they conflict:
+   - Comedy reels don't need a fear-led opener or a 20 s answer.
+   - Real incidents and news may name real companies, using only primary-source facts.
+   - Length is 15–45 s by lane.
+   - The look is simplified.
+
+   The week-02 story slate is retired (W2-1 = EP08, W2-2 = EP09 was made and then pulled by Ryan before posting). When the v5 slate runs out, write the next 7 rows in the same mix (~4 comedy, 1 incident, 1–2 news) from fresh research. Never invent statistics, creators, links or view counts.
+   - **News days:** search the last 48 h for the biggest developer or security story and confirm it with ≥ 2 credible sources (the company's own statement or advisory plus a reputable outlet). Cite them in the caption.
+   - **Incident days:** script only from the primary post-mortem or regulator document. Cite it on screen and in the caption. No attack how-to.
 3. **Research check (light).** A quick look at what's current for the topic, so captions aren't stale. Instagram / Threads / LinkedIn only.
 4. **Voice.** ElevenLabs, `eleven_v4`, voice IDs from the bible (Ryan = Adam `RvkTdIwoi5JhIEEpMJ9q`). Emotion tags on every line. **One take per line (`generations_count: 1`)**, about 550 credits per episode. Check `account_get_usage` first, and stop if fewer than 2,000 credits remain.
 4b. **Humour.** Follow the humour pass at the end of `episodes/week-01-scripts.md`: a gag every ~5 s, flat short punchlines, one background sight gag per scene, and an end button that loops on a laugh.
@@ -32,10 +40,10 @@ Goal: tomorrow's episode is rendered, hosted and queued on Buffer before tomorro
     - **End on a share line**, a reason to send it to one specific person, in both the last card and the caption. It must be *in the video*: one small line under the comment question on the final card. EP03 had it only in the caption and got 0 shares.
 
     For new weeks, write 3 hook options per episode, score them (fear stake clear on mute in 1 s, true, specific, different from yesterday's pattern), and use the best. Check it isn't "Did you know", "Stop scrolling" or a slow intro.
-5. **Audio edit.** Copy `production/ep01/build_audio.py` and adapt the LINES/GAP tables. Must end ≤ 29.7 s.
+5. **Audio edit.** Copy `production/ep01/build_audio.py` and adapt the LINES/GAP tables. Comedy 15–26 s, news 20–30 s, incident 30–45 s. The audio script sets DUR to speech end + 0.7 s.
 6. **Animate.** Copy `production/ep01/index.html` + `render.js`. Reuse the rigs in `characters/`. Build the episode's own set and props. Render stills first and look at them, then do the full render.
-7. **QC gate** (`production/workflow.md`): 30.0 s, 1080×1920, 24 fps, H.264/AAC, −14 LUFS ±1. Hook text ≤ 6 words, readable muted. Captions match VO. Code on screen is correct, with ligatures off. No gradients. Fictional systems only.
-8. **Host.** Copy the MP4, cover and SRT to `media/week-NN/` and push. Use the jsDelivr URL pinned to the commit SHA, and check that it returns 200 `video/mp4`.
+7. **QC gate** (`production/workflow.md`): length as planned for the lane, 1080×1920, 24 fps, H.264/AAC, −14 LUFS ±1. Hook text ≤ 6 words, readable muted. Captions match VO. Code on screen is correct, with ligatures off. No gradients. Fictional systems only.
+8. **Host.** Copy the MP4, cover and SRT to `media/week-NN/` and push. **jsDelivr no longer works** for this repo: the repo is over its 50 MB package limit, and from 12 Dec it returns 403. Use the raw GitHub URL pinned to the commit SHA: `https://raw.githubusercontent.com/LOLCorp-PVT-LTD/RyanSinghSocials-/<sha>/media/week-NN/<file>.mp4`. Check it returns 200 with the right content-length. Buffer accepts it and reads it as video/mp4. Buffer `upload_asset` currently fails with a permissions error (the connector needs reconnecting), so don't rely on it.
 9. **Schedule on Buffer** (org "My organization"). **Target audience: UK + US first, not India** (Ryan, 7 Dec). Buffer's account timezone is Asia/Kolkata, so always write `dueAt` with an explicit UK offset: `+00:00` in winter (GMT), `+01:00` from the last Sunday of March to the last Sunday of October (BST). Each slot is picked to land in UK daytime/evening AND US-East morning/lunch:
 
    | Channel | ID | Weekday (UK) | Sat (UK) | Sun (UK) | = US East |
