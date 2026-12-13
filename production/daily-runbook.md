@@ -79,3 +79,10 @@ Goal: tomorrow's episode is rendered, hosted and queued on Buffer before tomorro
       - Set the video `title` to the search phrase.
     - **Profile (one-off, Ryan does this by hand):** put the keywords in the Instagram *name* field, which is searchable, e.g. "Ryan Singh | Coding Cartoons". Use the same wording in the bio.
 12. **Log.** Append one line to `production/log.md`: date, episode, Buffer post IDs, credits used, any QC flags. Flag any on-screen code for Ryan's review.
+
+## Comments and community (Ryan, 13 Dec)
+Ryan wants comments answered. Buffer's MCP tools can't read or post comments: there's no Community or comments tool, only posts, ideas, tags, templates and metrics. So each daily run:
+1. Calls `list_posts` with `status: ["sent"]`, `includeMetrics: true` for the last 7 days. If the metrics scope is refused, skip this and say so.
+2. Lists every post with comments, by platform and episode, in the summary for Ryan.
+3. Gives Ryan short, ready-to-paste replies for each episode's comment question, using the "Answer for comment replies" in that episode's log row. The tone is human and specific: thank them for the specific point, answer, add one extra tip. No emoji spam, no "check my bio", no links, nothing copy-pasted identically across many comments.
+4. If Ryan pastes comments into the chat, draft a reply for each one. Never invent comments or reply counts.
