@@ -1,0 +1,35 @@
+1
+00:00:00,150 --> 00:00:02,480
+Act natural. I'm with the code.
+
+2
+00:00:02,730 --> 00:00:03,320
+Name.
+
+3
+00:00:03,520 --> 00:00:04,508
+.env.
+
+4
+00:00:04,708 --> 00:00:07,922
+Not on the list. And what's that in your pocket?
+
+5
+00:00:08,222 --> 00:00:09,641
+...A payment key?
+
+6
+00:00:09,791 --> 00:00:11,388
+He's with me! Let him in!
+
+7
+00:00:11,638 --> 00:00:14,268
+Last one I let in was on GitHub by lunch.
+
+8
+00:00:14,668 --> 00:00:18,046
+.env goes in your .gitignore. Before your first commit.
+
+9
+00:00:18,496 --> 00:00:21,388
+Your turn. What's the first thing in your .gitignore?

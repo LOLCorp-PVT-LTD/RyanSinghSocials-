@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>text{font-variant-ligatures:none;font-feature-settings:'calt' 0,'liga' 0}html,body{margin:0;background:#141018;overflow:hidden}svg{display:block}</style>
+</head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../../characters/ryan/ryan.js"></script>
+<script>
+// EP11 "Not on the list" (Git bouncer / .gitignore; comedy lane, simplified look)
+const FPS = 24, W = 1080, H = 1920;
+const TL = window.TL;
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const B = TL.beats;
+const C = { INK:'#141018', PAPER:'#F3E9D2', NIGHT:'#1B2238', NIGHT2:'#232B47', RED:'#E8412C', YEL:'#FFD23F', LIME:'#B6FF3B',
+  PINK:'#FF9CC2', GREEN:'#3FBF6F', LAMP:'#FFE9A8', STEEL:'#5A6378', STEEL2:'#3E4558', SKIN:'#C98B62' };
+const MONO = "JetBrains Mono, DejaVu Sans Mono, monospace";
+const SANS = "Inter Display, Inter, sans-serif";
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = x => 1 - Math.pow(1 - x, 3);
+const outBack = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const step2 = t => Math.floor(t * FPS / 2) * 2 / FPS;
+const isTag = w => w.tag || /^\[|\]$/.test(w.text);
+const wordAt = (id, t) => L[id].words.find(w => !isTag(w) && t >= w.start && t <= w.end + 0.02);
+function talk(id, f, t) {
+  if (!L[id] || t < L[id].start || t > L[id].end || !wordAt(id, t)) return 0;
+  return [2, 1, 2, 1, 0, 2][Math.floor(f / 2) % 6];
+}
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const txt = (x, y, s, size, o = {}) =>
+  `<text x="${x}" y="${y}" font-family="${o.font||SANS}" font-weight="${o.weight||900}" font-size="${size}" fill="${o.fill||C.PAPER}" ${o.stroke!==false?`stroke="${o.stroke||C.INK}" stroke-width="${o.sw||Math.round(size/5)}" paint-order="stroke" stroke-linejoin="round"`:''} text-anchor="${o.anchor||'middle'}" ${o.extra||''}>${s}</text>`;
+const quad = (x, y, w, h, fill, sw = 7, j = 4) =>
+  `<polygon points="${x},${y + j * 0.3} ${x + w},${y} ${x + w + j * 0.4},${y + h} ${x - j * 0.2},${y + h - j * 0.2}" fill="${fill}" stroke="${C.INK}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+
+
+
+
+
+function shake(t) {
+  let x = 0, y = 0;
+  for (const [at, amp] of [[B.name - 0.05, 10], [B.key + 0.4, 18], [B.lesson + 0.1, 24]]) {
+    const d = t - at; if (d < 0 || d > 0.5) continue;
+    const a = amp * Math.exp(-d * 9);
+    x += a * Math.sin(d * 95); y += a * Math.cos(d * 77);
+  }
+  return [x, y];
+}
+const ryan = (x, y, s, e, tk) => `<g transform="translate(${x},${y}) scale(${s})"><g transform="translate(0,-34)">${body()}</g>${head(e, tk)}</g>`;
+function mouthShape(tk, w = 70) {
+  if (!tk) return `<path d="M${-w/2},0 Q0,${w*0.18} ${w/2},0" fill="none" stroke="${C.INK}" stroke-width="8" stroke-linecap="round"/>`;
+  const h = tk === 2 ? w * 0.6 : w * 0.32;
+  return `<path d="M${-w/2},0 Q0,${h * 1.4} ${w/2},0 Q0,${h * 0.3} ${-w/2},0 Z" fill="#5A1A2A" stroke="${C.INK}" stroke-width="7" stroke-linejoin="round"/>`;
+}
+// GIT: nightclub bouncer (Git-orange block, shades, earpiece, black tee)
+function gitChar(x, y, s, mood, tk, t) {
+  const lean = mood === 'lean' ? 6 : mood === 'stamp' ? -4 : 0;
+  const brow = mood === 'stern' || mood === 'stamp' ? 14 : 0;
+  return `<g transform="translate(${x},${y}) rotate(${lean}) scale(${s})">
+   <polygon points="-210,-300 210,-306 220,0 -220,6" fill="#26222E" stroke="${C.INK}" stroke-width="10" stroke-linejoin="round"/>
+   ${txt(0, -150, 'SECURITY', 46, {fill:'#fff', stroke:false})}
+   <polygon points="-170,-720 170,-726 176,-300 -176,-294" fill="#F05032" stroke="${C.INK}" stroke-width="10" stroke-linejoin="round"/>
+   <polygon points="-235,-280 -205,-300 -195,-80 -250,-60" fill="#F05032" stroke="${C.INK}" stroke-width="8"/>
+   <polygon points="235,-280 205,-300 195,-80 250,-60" fill="#F05032" stroke="${C.INK}" stroke-width="8"/>
+   <path d="M-150,${-560 - brow} L-20,${-548 + brow}" stroke="${C.INK}" stroke-width="12" stroke-linecap="round"/>
+   <path d="M150,${-560 - brow} L20,${-548 + brow}" stroke="${C.INK}" stroke-width="12" stroke-linecap="round"/>
+   <polygon points="-150,-530 -12,-530 -24,-470 -140,-466" fill="${C.INK}"/><polygon points="150,-530 12,-530 24,-470 140,-466" fill="${C.INK}"/>
+   <rect x="-12" y="-526" width="24" height="10" fill="${C.INK}"/>
+   <path d="M-128,-520 L-96,-520" stroke="#fff" stroke-width="5" opacity=".6"/>
+   <path d="M176,-520 Q215,-500 200,-430" fill="none" stroke="#3B3B3B" stroke-width="6"/><circle cx="182" cy="-522" r="10" fill="#3B3B3B" stroke="${C.INK}" stroke-width="4"/>
+   <g transform="translate(0,-390)">${tk ? mouthShape(tk, 90) : `<path d="M-50,0 L50,0" stroke="${C.INK}" stroke-width="10" stroke-linecap="round"/>`}</g>
+   <circle cx="-120" cy="-640" r="8" fill="#B8392A"/><circle cx="110" cy="-660" r="6" fill="#B8392A"/>
+  </g>`;
+}
+// .ENV: a sneaky file in a trench coat, a key poking out of the pocket
+function envChar(x, y, s, mood, tk, t, keyShow) {
+  const sneak = mood === 'sneak' ? Math.sin(t * 6) * 4 : 0;
+  const eyesX = mood === 'sneak' ? 8 * Math.sin(t * 2.5) : 0;
+  return `<g transform="translate(${x + sneak},${y}) rotate(${mood === 'caught' ? -6 : 0}) scale(${s})">
+   <polygon points="-120,-430 70,-436 130,-376 126,0 -124,4" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+   <polygon points="70,-436 70,-376 130,-376" fill="#D9CBA8" stroke="${C.INK}" stroke-width="7" stroke-linejoin="round"/>
+   ${txt(0, -300, '.env', 64, {fill:C.INK, stroke:false, font: MONO})}
+   <polygon points="-140,-200 140,-206 150,10 -150,16" fill="#A8845A" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+   <path d="M0,-206 L0,12" stroke="${C.INK}" stroke-width="6"/><circle cx="-14" cy="-140" r="7" fill="${C.INK}"/><circle cx="-14" cy="-80" r="7" fill="${C.INK}"/>
+   <rect x="40" y="-120" width="80" height="60" fill="#8E6D47" stroke="${C.INK}" stroke-width="6"/>
+   ${keyShow ? `<g transform="translate(80,-130) rotate(-30)"><circle r="22" fill="${C.YEL}" stroke="${C.INK}" stroke-width="6"/><circle r="8" fill="#A8845A" stroke="${C.INK}" stroke-width="4"/><rect x="18" y="-7" width="60" height="14" fill="${C.YEL}" stroke="${C.INK}" stroke-width="5"/></g>` : ''}
+   <polygon points="-110,-430 110,-436 120,-470 60,-470 50,-540 -60,-536 -70,-466 -120,-466" fill="#6B5233" stroke="${C.INK}" stroke-width="8" stroke-linejoin="round"/>
+   <g transform="translate(${eyesX},0)"><ellipse cx="-44" cy="-380" rx="26" ry="${mood === 'caught' ? 30 : 18}" fill="#fff" stroke="${C.INK}" stroke-width="6"/><ellipse cx="44" cy="-380" rx="26" ry="${mood === 'caught' ? 30 : 18}" fill="#fff" stroke="${C.INK}" stroke-width="6"/>
+   <circle cx="${-40 + eyesX * 0.5}" cy="-378" r="9" fill="${C.INK}"/><circle cx="${48 + eyesX * 0.5}" cy="-378" r="9" fill="${C.INK}"/></g>
+   <g transform="translate(0,-240)">${mouthShape(tk || (mood === 'caught' ? 1 : 0), 50)}</g>
+  </g>`;
+}
+function stage(t, red) {
+  let s = `<rect width="${W}" height="${H}" fill="#1D1830"/>
+   <polygon points="560,380 1080,370 1080,1330 560,1330" fill="#2A2342" stroke="${C.INK}" stroke-width="8"/>
+   <polygon points="640,760 980,754 980,1330 640,1330" fill="#17121F" stroke="${C.INK}" stroke-width="8"/>
+   <g transform="translate(820,470)"><polygon points="-170,-56 170,-60 174,40 -166,44" fill="#2B1338" stroke="${C.INK}" stroke-width="7"/>${txt(0, 16, 'THE REPO', 58, {fill:C.PINK, stroke:'#7A1F4E', sw: 6})}</g>
+   <polygon points="0,1330 ${W},1318 ${W},${H} 0,${H}" fill="#2F2846" stroke="${C.INK}" stroke-width="8"/>
+   <g><rect x="470" y="1150" width="18" height="190" fill="${C.YEL}" stroke="${C.INK}" stroke-width="5"/><circle cx="479" cy="1146" r="18" fill="${C.YEL}" stroke="${C.INK}" stroke-width="5"/>
+   <path d="M488,1180 Q560,1250 640,1190" fill="none" stroke="#B3123A" stroke-width="18" stroke-linecap="round"/></g>`;
+  if (red > 0) s += `<rect width="${W}" height="${H}" fill="${C.RED}" opacity="${0.3 * red}"/>`;
+  return s;
+}
+function clip(t) {
+  if (t < B.list - 0.1 || t >= B.github - 0.1) return '';
+  const k = outBack(seg(t, B.list - 0.1, B.list + 0.2));
+  const rows = ['index.html', 'app.js', 'package.json'];
+  return `<g transform="translate(300,600) rotate(-4) scale(${k})">
+   <polygon points="-220,-260 220,-266 226,260 -214,266" fill="#C49A6C" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+   <rect x="-190" y="-220" width="380" height="450" fill="#fff" stroke="${C.INK}" stroke-width="6"/>
+   <rect x="-70" y="-286" width="140" height="50" rx="10" fill="#8A8F9C" stroke="${C.INK}" stroke-width="6"/>
+   ${txt(0, -160, 'GUEST LIST', 46, {fill:C.INK, stroke:false})}${txt(0, -118, '(what gets committed)', 26, {fill:'#555', stroke:false, weight: 700})}
+   ${rows.map((r, i) => txt(-160, -50 + i * 70, '✓ ' + r, 38, {fill:'#1E7A43', stroke:false, anchor:'start', font: MONO, weight: 700})).join('')}
+   ${t >= B.pocket ? txt(0, 190, 'no .env', 44, {fill:C.RED, stroke:false, font: MONO}) : ''}
+  </g>`;
+}
+function bubble(t) {
+  if (t < B.github - 0.1 || t >= B.lesson) return '';
+  const k = outBack(seg(t, B.github - 0.1, B.github + 0.2));
+  return `<g transform="translate(320,560) scale(${k})">
+   <ellipse rx="250" ry="200" fill="#fff" stroke="${C.INK}" stroke-width="9"/>
+   <circle cx="250" cy="250" r="26" fill="#fff" stroke="${C.INK}" stroke-width="7"/><circle cx="300" cy="320" r="16" fill="#fff" stroke="${C.INK}" stroke-width="6"/>
+   <polygon points="-110,-120 70,-124 74,90 -106,94" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="7"/>${txt(-18, -30, '.env', 50, {fill:C.INK, stroke:false, font: MONO})}
+   <g transform="translate(-10,40) rotate(-12)"><rect x="-120" y="-34" width="240" height="64" fill="none" stroke="${C.RED}" stroke-width="7"/>${txt(0, 16, 'PUBLIC', 48, {fill:C.RED, stroke:false})}</g>
+   ${[-150, 150].map((bx, i) => `<g transform="translate(${bx},${-60 + i * 30})"><rect x="-34" y="-30" width="68" height="56" rx="8" fill="#9AA3B5" stroke="${C.INK}" stroke-width="5"/><circle cx="-12" cy="-4" r="8" fill="${C.RED}"/><circle cx="12" cy="-4" r="8" fill="${C.RED}"/></g>`).join('')}
+   ${txt(0, 150, 'bots find it fast', 32, {fill:'#555', stroke:false, weight: 800})}
+  </g>`;
+}
+function board(t) {
+  if (t < B.lesson || t >= B.card) return '';
+  const k = outBack(seg(t, B.lesson + 0.05, B.lesson + 0.35));
+  return `<g transform="translate(300,640) rotate(3) scale(${k})">
+   <polygon points="-230,-200 230,-206 236,200 -224,206" fill="#26222E" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+   ${txt(0, -130, 'BANNED', 52, {fill:C.RED, stroke:false})}${txt(0, -80, '.gitignore', 38, {fill:C.YEL, stroke:false, font: MONO})}
+   ${txt(-170, 10, '.env', 52, {fill:'#fff', stroke:false, font: MONO, anchor:'start'})}
+   ${txt(-170, 90, 'node_modules/', 44, {fill:'#B9B4C8', stroke:false, font: MONO, anchor:'start'})}
+  </g>`;
+}
+function infoCard(t) {
+  if (t < B.commit || t >= B.card) return '';
+  const k = outBack(seg(t, B.commit, B.commit + 0.3));
+  return `<g transform="translate(540,290) rotate(-2) scale(${k * 0.9})"><polygon points="-470,-90 470,-96 476,90 -464,96" fill="${C.LIME}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+   ${txt(0, -14, '.env → .gitignore', 60, {fill:C.INK, stroke:false, font: MONO})}${txt(0, 58, 'BEFORE your first commit', 48, {fill:C.INK, stroke:false})}</g>`;
+}
+function scene(t, f) {
+  const red = t >= B.key + 0.4 && t < B.key + 1.1 ? 1 - seg(t, B.key + 0.4, B.key + 1.1) : 0;
+  const gMood = t < B.name ? 'idle' : t < B.list ? 'lean' : t < B.lesson ? 'stern' : 'stamp';
+  const eMood = t < B.pocket ? 'sneak' : 'caught';
+  const gt = talk('G1', f, t) || talk('G2', f, t) || talk('G3', f, t) || talk('G4', f, t);
+  const et = talk('E1', f, t) || talk('E2', f, t) || talk('E3', f, t);
+  const rt = talk('R1', f, t);
+  const ek = outCubic(seg(t, 0, 0.6));
+  // after the lesson the bouncer sends .env away to the left
+  const out = outCubic(seg(t, B.lesson + 0.4, B.lesson + 1.2));
+  const ex = -200 + 520 * ek - 700 * out;
+  const rk = outBack(seg(t, B.rush, B.rush + 0.4));
+  const rx = -260 + 490 * rk;
+  const rE = t < B.github ? 'panic' : t < B.lesson ? 'shock' : 'deadpan';
+  return `${stage(t, red)}
+   ${gitChar(800, 1340, 0.95, gMood, gt, t)}
+   ${ex > -260 ? envChar(ex, 1340, 0.85, eMood, et, t, t >= B.pocket) : ''}
+   ${t >= B.pocket && t < B.key + 1.2 ? `<circle cx="${ex + 68}" cy="${1340 - 110}" r="${70 + 8 * Math.sin(t * 10)}" fill="none" stroke="${C.YEL}" stroke-width="8" stroke-dasharray="18 12"/>` : ''}
+   ${t >= B.rush ? `<g filter="url(#boil)">${ryan(rx, 1650, 1.0, rE, rt)}</g>` : ''}
+   ${clip(t)}${bubble(t)}${board(t)}${infoCard(t)}
+   ${t < 2.6 ? `<g transform="translate(540,320) rotate(-2) scale(${outBack(seg(t, 0, 0.25))})">${txt(0, 0, 'POV:', 80, {fill:'#fff', sw: 20})}${txt(0, 96, 'YOUR .ENV AT THE DOOR', 76, {fill:C.YEL, sw: 20})}</g>` : ''}`;
+}
+function sceneCard(t, f) {
+  const k = outBack(seg(t, B.card, B.card + 0.3));
+  return `${stage(t, 0)}${gitChar(860, 1340, 0.7, 'stern', 0, t)}<g filter="url(#boil)">${ryan(230, 1650, 1.0, 'smug', talk('Q1', f, t))}</g>
+   <g transform="translate(540,640) rotate(-1.5) scale(${k})"><polygon points="-450,-280 450,-286 456,280 -444,286" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="10" stroke-linejoin="round"/>
+    ${txt(0, -195, 'YOUR TURN', 56, {fill:'#C2185B', stroke:false})}
+    ${txt(0, -110, "What's the FIRST thing", 52, {fill:C.INK, stroke:false})}
+    ${txt(0, -45, 'in your .gitignore?', 52, {fill:C.INK, stroke:false})}
+    <g transform="translate(0,70)"><polygon points="-300,-52 300,-56 304,46 -296,50" fill="#26222E" stroke="${C.INK}" stroke-width="7"/>${txt(0, 16, 'one line, in the comments', 40, {fill:C.YEL, stroke:false})}</g>
+    ${txt(0, 205, 'Send this to whoever commits their .env', 34, {fill:'#3A3346', stroke:false, weight: 800})}</g>`;
+}
+function sceneAll(t, f) { return t < B.card ? scene(t, f) : sceneCard(t, f); }
+const COL = { ryan:C.YEL, git:'#FF9A7A', env:'#F3E9D2' };
+const CHUNKS = (() => {
+  const out = [];
+  for (const l of TL.lines) {
+    let cur = null;
+    const ws = [];
+    for (const w0 of l.words.filter(w => !isTag(w))) {
+      const w = { ...w0 };
+      if (ws.length && /^dot$/i.test(ws[ws.length - 1].text) && /^env/i.test(w.text)) { const p = ws.pop(); w.text = '.' + w.text.toLowerCase().replace(/^env/, 'env'); w.start = p.start; }
+      if (/^gitignore/i.test(w.text)) w.text = '.' + w.text;
+      ws.push(w);
+    }
+    for (const w of ws) {
+      if (!cur) cur = { words: [], start: w.start, speaker: l.speaker };
+      cur.words.push(w); cur.end = w.end;
+      if (cur.words.length >= 3 || /[.?!,]$/.test(w.text)) { out.push(cur); cur = null; }
+    }
+    if (cur) out.push(cur);
+  }
+  return out;
+})();
+function captions(t) {
+  const i = CHUNKS.findIndex((c, k) => t >= c.start - 0.04 && t < (CHUNKS[k + 1] ? Math.min(CHUNKS[k + 1].start - 0.04, c.end + 0.6) : c.end + 0.6));
+  if (i < 0) return '';
+  const c = CHUNKS[i];
+  const pop = outBack(seg(t, c.start - 0.04, c.start + 0.08));
+  const spans = c.words.map(w => `<tspan fill="${t >= w.start ? COL[c.speaker] : '#B9B4C8'}">${esc(w.text.replace(/^\.\.\./, '').toUpperCase())}</tspan>`).join(' ');
+  const len = c.words.map(w => w.text).join(' ').length, fit = Math.min(1, 980 / (len * 72 * 0.62));
+  return `<g transform="translate(540,1440) scale(${(0.85 + 0.15 * pop) * fit})">${txt(0, 0, spans, 72, {sw: 16})}</g>`;
+}
+const DEFS = `<defs>
+<filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0 0.09  0 0 0 0.09 0"/></filter>
+</defs>`;
+function render(f) {
+  const t = f / FPS;
+  const sc = sceneAll(t, f);
+  const [sx, sy] = shake(t);
+  const label = t < 3 ? `<g transform="translate(540,140)"><polygon points="-300,-40 300,-44 306,14 -298,18" fill="${C.INK}"/>${txt(0, 0, 'GIT · .GITIGNORE · .ENV', 30, {fill:C.YEL, stroke:false})}</g>`
+    : `<g transform="translate(60,110)"><polygon points="0,-40 640,-44 646,14 0,18" fill="${C.INK}"/>${txt(18, 0, 'RYAN BREAKS PROD · .GITIGNORE', 28, {fill:C.YEL, stroke:false, anchor:'start'})}</g>`;
+  const cap = t >= B.card ? '' : captions(t);
+  document.getElementById('s').innerHTML = DEFS +
+    `<g transform="translate(${sx},${sy}) translate(540,960) scale(1.04) translate(-540,-960)">${sc}</g>${label}${cap}<rect width="${W}" height="${H}" filter="url(#grain)"/>`;
+  document.getElementById('turb').setAttribute('seed', 1 + Math.floor(f / 2) % 6);
+}
+window.setFrame = render;
+window.TOTAL = Math.round(TL.duration * FPS);
+</script></body></html>
