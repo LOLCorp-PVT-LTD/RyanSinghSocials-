@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>text{font-variant-ligatures:none;font-feature-settings:'calt' 0,'liga' 0}html,body{margin:0;background:#141018;overflow:hidden}svg{display:block}</style>
+</head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../../characters/ryan/ryan.js"></script>
+<script src="../../characters/zara/zara.js"></script>
+<script src="../../characters/nani/nani.js"></script>
+<script>
+// EP12 "Nan's day off" (least privilege + test your restores; comedy lane)
+const FPS = 24, W = 1080, H = 1920;
+const TL = window.TL;
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const B = TL.beats;
+const C = { INK:'#141018', PAPER:'#F3E9D2', NIGHT:'#1B2238', NIGHT2:'#232B47', RED:'#E8412C', YEL:'#FFD23F', LIME:'#B6FF3B',
+  PINK:'#FF9CC2', GREEN:'#3FBF6F', LAMP:'#FFE9A8', STEEL:'#5A6378', STEEL2:'#3E4558', SKIN:'#C98B62' };
+const MONO = "JetBrains Mono, DejaVu Sans Mono, monospace";
+const SANS = "Inter Display, Inter, sans-serif";
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = x => 1 - Math.pow(1 - x, 3);
+const outBack = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const step2 = t => Math.floor(t * FPS / 2) * 2 / FPS;
+const isTag = w => w.tag || /^\[|\]$/.test(w.text);
+const wordAt = (id, t) => L[id].words.find(w => !isTag(w) && t >= w.start && t <= w.end + 0.02);
+function talk(id, f, t) {
+  if (!L[id] || t < L[id].start || t > L[id].end || !wordAt(id, t)) return 0;
+  return [2, 1, 2, 1, 0, 2][Math.floor(f / 2) % 6];
+}
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const txt = (x, y, s, size, o = {}) =>
+  `<text x="${x}" y="${y}" font-family="${o.font||SANS}" font-weight="${o.weight||900}" font-size="${size}" fill="${o.fill||C.PAPER}" ${o.stroke!==false?`stroke="${o.stroke||C.INK}" stroke-width="${o.sw||Math.round(size/5)}" paint-order="stroke" stroke-linejoin="round"`:''} text-anchor="${o.anchor||'middle'}" ${o.extra||''}>${s}</text>`;
+const quad = (x, y, w, h, fill, sw = 7, j = 4) =>
+  `<polygon points="${x},${y + j * 0.3} ${x + w},${y} ${x + w + j * 0.4},${y + h} ${x - j * 0.2},${y + h - j * 0.2}" fill="${fill}" stroke="${C.INK}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+
+
+
+
+
+function shake(t) {
+  let x = 0, y = 0;
+  for (const [at, amp] of [[B.done + 0.15, 30], [B.faint + 1.0, 18], [B.lesson, 8]]) {
+    const d = t - at; if (d < 0 || d > 0.5) continue;
+    const a = amp * Math.exp(-d * 9);
+    x += a * Math.sin(d * 95); y += a * Math.cos(d * 77);
+  }
+  return [x, y];
+}
+const ryan = (x, y, s, e, tk) => `<g transform="translate(${x},${y}) scale(${s})"><g transform="translate(0,-34)">${body()}</g>${head(e, tk)}</g>`;
+function mouthShape(tk, w = 70) {
+  if (!tk) return `<path d="M${-w/2},0 Q0,${w*0.18} ${w/2},0" fill="none" stroke="${C.INK}" stroke-width="8" stroke-linecap="round"/>`;
+  const h = tk === 2 ? w * 0.6 : w * 0.32;
+  return `<path d="M${-w/2},0 Q0,${h * 1.4} ${w/2},0 Q0,${h * 0.3} ${-w/2},0 Z" fill="#5A1A2A" stroke="${C.INK}" stroke-width="7" stroke-linejoin="round"/>`;
+}
+const zara = (x, y, s, e, tk, arm = 0) => `<g transform="translate(${x},${y}) scale(${s})">${zaraBody()}${arm ? zaraArm(-1, arm) : ''}${zaraHead(e, tk)}</g>`;
+function nan(x, y, s, e, tk, gone, tilt) {
+  const labels = [gone ? '(EMPTY)' : 'ORDERS', 'CUSTOMERS', 'RECIPES'];
+  return `<g transform="translate(${x},${y}) rotate(${tilt}) scale(${s})">${naniArm(-1, 20)}${naniBody(0, labels)}${naniArm(1, -20)}${naniShawl()}${naniHead(e, tk)}</g>`;
+}
+function stage(t, red) {
+  let s = `<rect width="${W}" height="${H}" fill="#1E2A3A"/>
+   <polygon points="0,1330 ${W},1318 ${W},${H} 0,${H}" fill="#2C3A4E" stroke="${C.INK}" stroke-width="8"/>
+   `;
+  if (red > 0) s += `<rect width="${W}" height="${H}" fill="${C.RED}" opacity="${0.3 * red}"/>`;
+  return s;
+}
+function term(t) {
+  if (t < B.admin - 0.1 || t >= B.backups - 0.1) return '';
+  const k = outBack(seg(t, B.admin - 0.1, B.admin + 0.2));
+  const full = 'DROP TABLE orders;';
+  let n = 0;
+  if (t >= B.drop) n = 4; if (t >= B.table) n = 10; if (t >= B.orders) n = full.length;
+  const typed = full.slice(0, n);
+  const cursor = Math.floor(t * 3) % 2 ? '▌' : ' ';
+  const btnK = t >= B.button ? outBack(seg(t, B.button, B.button + 0.25)) : 0;
+  const pressed = t >= B.done;
+  return `<g transform="translate(330,470) rotate(-3) scale(${k})">
+   <polygon points="-280,-220 280,-226 286,220 -274,226" fill="#14181F" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+   <rect x="-280" y="-226" width="566" height="56" fill="#2A3140" stroke="${C.INK}" stroke-width="6"/>
+   ${txt(-250, -186, 'LIVE DATABASE', 30, {fill:'#B9C2D6', stroke:false, anchor:'start'})}
+   <g transform="translate(190,-198)"><rect x="-78" y="-22" width="156" height="44" rx="10" fill="${C.YEL}" stroke="${C.INK}" stroke-width="5"/>${txt(0, 12, 'ADMIN', 30, {fill:C.INK, stroke:false})}</g>
+   ${txt(-250, -90, '> ' + esc(typed) + (n < full.length && t >= B.drop ? cursor : ''), 40, {fill:pressed ? C.RED : C.LIME, stroke:false, anchor:'start', font: MONO, weight: 700})}
+   ${pressed ? txt(-250, -30, '0 orders left', 34, {fill:C.RED, stroke:false, anchor:'start', font: MONO, weight: 700}) : ''}
+   ${btnK ? `<g transform="translate(0,${pressed ? 110 : 100}) scale(${btnK})"><ellipse rx="120" ry="40" cy="20" fill="#7A0F12" stroke="${C.INK}" stroke-width="7"/><ellipse rx="110" ry="${pressed ? 22 : 36}" fill="${C.RED}" stroke="${C.INK}" stroke-width="7"/>${txt(0, 12, 'RUN', 38, {fill:'#fff', stroke:false})}</g>` : ''}
+  </g>`;
+}
+function box(t) {
+  if (t < B.backups - 0.1 || t >= B.lesson) return '';
+  const k = outBack(seg(t, B.backups - 0.1, B.backups + 0.2));
+  const op = seg(t, B.open, B.open + 0.25);
+  const moth = t >= B.open + 0.1 ? seg(t, B.open + 0.1, B.open + 2.2) : -1;
+  return `<g transform="translate(400,560) scale(${k})">
+   <polygon points="-220,-80 220,-86 230,200 -226,206" fill="#C49A6C" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+   <g transform="translate(-220,-80) rotate(${-110 * op})"><polygon points="0,0 222,-4 222,40 0,44" fill="#B08356" stroke="${C.INK}" stroke-width="7"/></g>
+   <g transform="translate(220,-86) rotate(${110 * op})"><polygon points="0,0 -222,4 -222,44 0,40" fill="#B08356" stroke="${C.INK}" stroke-width="7"/></g>
+   ${txt(0, 70, 'BACKUPS', 64, {fill:'#3A2716', stroke:false})}
+   <g transform="translate(110,150) rotate(8)"><rect x="-120" y="-40" width="240" height="80" fill="${C.YEL}" stroke="${C.INK}" stroke-width="5"/>${txt(0, 12, 'probably fine', 32, {fill:C.INK, stroke:false, weight: 800})}</g>
+   ${moth >= 0 ? `<g transform="translate(${-40 + 260 * moth + 30 * Math.sin(moth * 20)},${-120 - 320 * moth}) scale(2)"><ellipse cx="-16" rx="18" ry="${10 + 6 * Math.abs(Math.sin(t * 30))}" fill="#D9D2C2" stroke="${C.INK}" stroke-width="4"/><ellipse cx="16" rx="18" ry="${10 + 6 * Math.abs(Math.sin(t * 30))}" fill="#D9D2C2" stroke="${C.INK}" stroke-width="4"/><rect x="-4" y="-12" width="8" height="24" rx="4" fill="${C.INK}"/></g>` : ''}
+  </g>`;
+}
+function infoCard(t) {
+  if (t < B.lesson || t >= B.card) return '';
+  const k = outBack(seg(t, B.lesson, B.lesson + 0.3));
+  const k2 = t >= B.restores ? outBack(seg(t, B.restores, B.restores + 0.3)) : 0;
+  return `<g transform="translate(330,520) rotate(-2) scale(${k * 0.95})"><polygon points="-290,-170 290,-176 296,170 -284,176" fill="${C.LIME}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+   ${txt(0, -80, 'DAY ONE:', 52, {fill:C.INK, stroke:false})}${txt(0, -20, 'READ-ONLY', 60, {fill:C.INK, stroke:false})}
+   ${k2 ? `<g transform="scale(${k2})">${txt(0, 70, 'BACKUPS:', 52, {fill:C.INK, stroke:false})}${txt(0, 130, 'TEST THE RESTORE', 52, {fill:C.INK, stroke:false})}</g>` : ''}</g>`;
+}
+function scene(t, f) {
+  const red = t >= B.done + 0.15 && t < B.done + 0.85 ? 1 - seg(t, B.done + 0.15, B.done + 0.85) : 0;
+  const nt = talk('N1', f, t) || talk('N2', f, t) || talk('N3', f, t) || talk('N4', f, t);
+  const zt = talk('Z1', f, t) || talk('Z2', f, t) || talk('Z3', f, t);
+  const rt = talk('R1', f, t) || talk('R2', f, t);
+  const fainted = t >= B.faint + 0.9 && t < B.lesson;
+  const tilt = t < B.faint + 0.5 ? 0 : t < B.lesson ? -14 * outCubic(seg(t, B.faint + 0.5, B.faint + 1.0)) : -14 * (1 - outCubic(seg(t, B.lesson, B.lesson + 0.3)));
+  const nE = t < B.down - 0.3 ? 'calm' : t < B.faint + 0.6 ? 'stern' : t < B.lesson ? 'asleep' : 'stern';
+  const nanTk = fainted && !talk('N3', f, t) ? 0 : nt;
+  const zE = t < B.no ? 'smug' : t < B.lesson ? 'pained' : 'deadpan';
+  const rE = t < B.done ? 'smug' : t < B.lesson ? 'shock' : 'deadpan';
+  const zk = outCubic(seg(t, 0, 0.5));
+  return `${stage(t, red)}
+   ${nan(790, 780, 0.6, nE, nanTk, t >= B.done + 0.15, tilt)}
+   ${zara(-140 + 330 * zk, 790, 0.6, zE, zt, t >= B.admin && t < B.button ? -60 : 0)}
+   <g filter="url(#boil)">${ryan(360, 1650, 1.0, rE, rt)}</g>
+   ${term(t)}${box(t)}${infoCard(t)}
+   ${t < 2.6 ? `<g transform="translate(540,250) rotate(-2) scale(${outBack(seg(t, 0, 0.25))})">${txt(0, 0, 'DAY ONE.', 80, {fill:'#fff', sw: 20})}${txt(0, 96, 'ADMIN ON PROD.', 84, {fill:C.YEL, sw: 20})}</g>` : ''}`;
+}
+function sceneCard(t, f) {
+  const k = outBack(seg(t, B.card, B.card + 0.3));
+  return `${stage(t, 0)}${nan(820, 780, 0.6, 'smug', 0, false, 0)}<g filter="url(#boil)">${ryan(300, 1650, 1.0, 'smug', talk('Q1', f, t))}</g>
+   <g transform="translate(540,600) rotate(-1.5) scale(${k})"><polygon points="-450,-280 450,-286 456,280 -444,286" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="10" stroke-linejoin="round"/>
+    ${txt(0, -195, 'YOUR TURN', 56, {fill:'#C2185B', stroke:false})}
+    ${txt(0, -110, 'Were you given prod', 54, {fill:C.INK, stroke:false})}
+    ${txt(0, -45, 'access on day one?', 54, {fill:C.INK, stroke:false})}
+    <g transform="translate(-160,70)"><polygon points="-120,-52 120,-56 124,46 -116,50" fill="${C.RED}" stroke="${C.INK}" stroke-width="7"/>${txt(0, 18, 'YES', 46, {stroke:false})}</g>
+    <g transform="translate(160,70)"><polygon points="-120,-52 120,-56 124,46 -116,50" fill="#5FA88A" stroke="${C.INK}" stroke-width="7"/>${txt(0, 18, 'NO', 46, {stroke:false})}</g>
+    ${txt(0, 205, 'Send this to whoever handed out admin on day one', 30, {fill:'#3A3346', stroke:false, weight: 800})}</g>`;
+}
+function sceneAll(t, f) { return t < B.card ? scene(t, f) : sceneCard(t, f); }
+const COL = { ryan:C.YEL, zara:'#FF9A7A', nan:'#FF9CC2' };
+const CHUNKS = (() => {
+  const out = [];
+  for (const l of TL.lines) {
+    let cur = null;
+    const ws = [];
+    for (const w0 of l.words.filter(w => !isTag(w))) {
+      const w = { ...w0 };
+      if (ws.length && /^dot$/i.test(ws[ws.length - 1].text) && /^env/i.test(w.text)) { const p = ws.pop(); w.text = '.' + w.text.toLowerCase().replace(/^env/, 'env'); w.start = p.start; }
+      if (/^gitignore/i.test(w.text)) w.text = '.' + w.text;
+      ws.push(w);
+    }
+    for (const w of ws) {
+      if (!cur) cur = { words: [], start: w.start, speaker: l.speaker };
+      cur.words.push(w); cur.end = w.end;
+      if (cur.words.length >= 3 || /[.?!,]$/.test(w.text)) { out.push(cur); cur = null; }
+    }
+    if (cur) out.push(cur);
+  }
+  return out;
+})();
+function captions(t) {
+  const i = CHUNKS.findIndex((c, k) => t >= c.start - 0.04 && t < (CHUNKS[k + 1] ? Math.min(CHUNKS[k + 1].start - 0.04, c.end + 0.6) : c.end + 0.6));
+  if (i < 0) return '';
+  const c = CHUNKS[i];
+  const pop = outBack(seg(t, c.start - 0.04, c.start + 0.08));
+  const spans = c.words.map(w => `<tspan fill="${t >= w.start ? COL[c.speaker] : '#B9B4C8'}">${esc(w.text.replace(/^\.\.\./, '').toUpperCase())}</tspan>`).join(' ');
+  const len = c.words.map(w => w.text).join(' ').length, fit = Math.min(1, 980 / (len * 72 * 0.62));
+  return `<g transform="translate(540,1440) scale(${(0.85 + 0.15 * pop) * fit})">${txt(0, 0, spans, 72, {sw: 16})}</g>`;
+}
+const DEFS = `<defs>
+<filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0 0.09  0 0 0 0.09 0"/></filter>
+</defs>`;
+function render(f) {
+  const t = f / FPS;
+  const sc = sceneAll(t, f);
+  const [sx, sy] = shake(t);
+  const label = t < 3 ? `<g transform="translate(540,140)"><polygon points="-300,-40 300,-44 306,14 -298,18" fill="${C.INK}"/>${txt(0, 0, 'DATABASE ACCESS · BACKUPS', 30, {fill:C.YEL, stroke:false})}</g>`
+    : `<g transform="translate(60,110)"><polygon points="0,-40 640,-44 646,14 0,18" fill="${C.INK}"/>${txt(18, 0, 'RYAN BREAKS PROD · DATABASE BACKUPS', 28, {fill:C.YEL, stroke:false, anchor:'start'})}</g>`;
+  const cap = t >= B.card ? '' : captions(t);
+  document.getElementById('s').innerHTML = DEFS +
+    `<g transform="translate(${sx},${sy}) translate(540,960) scale(1.04) translate(-540,-960)">${sc}</g>${label}${cap}<rect width="${W}" height="${H}" filter="url(#grain)"/>`;
+  document.getElementById('turb').setAttribute('seed', 1 + Math.floor(f / 2) % 6);
+}
+window.setFrame = render;
+window.TOTAL = Math.round(TL.duration * FPS);
+</script></body></html>

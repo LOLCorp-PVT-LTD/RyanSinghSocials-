@@ -1,0 +1,39 @@
+1
+00:00:00,150 --> 00:00:03,188
+Day one? Here's admin on the live database. Saves time.
+
+2
+00:00:03,388 --> 00:00:05,594
+Ooh. What does this button do?
+
+3
+00:00:05,744 --> 00:00:07,488
+Young man, put that DOWN.
+
+4
+00:00:07,688 --> 00:00:10,151
+Drop... table... orders. Done!
+
+5
+00:00:10,451 --> 00:00:12,251
+Oh... my orders...
+
+6
+00:00:12,501 --> 00:00:14,532
+Relax. We've got backups.
+
+7
+00:00:14,732 --> 00:00:16,883
+Have you ever restored one?
+
+8
+00:00:17,383 --> 00:00:18,013
+...No.
+
+9
+00:00:18,413 --> 00:00:21,446
+Read-only on day one. And test your restores.
+
+10
+00:00:21,846 --> 00:00:25,161
+Your turn. Were you given prod access on day one?
