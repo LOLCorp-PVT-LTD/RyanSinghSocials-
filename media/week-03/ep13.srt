@@ -1,0 +1,147 @@
+1
+00:00:00,110 --> 00:00:01,474
+You've just wiped the live database.
+
+2
+00:00:01,754 --> 00:00:02,444
+Relax...
+
+3
+00:00:02,613 --> 00:00:03,426
+you've got backups.
+
+4
+00:00:03,595 --> 00:00:03,885
+Right?
+
+5
+00:00:04,175 --> 00:00:04,805
+GitLab.
+
+6
+00:00:04,945 --> 00:00:06,314
+January 2017.
+
+7
+00:00:06,524 --> 00:00:07,090
+Step one.
+
+8
+00:00:07,210 --> 00:00:08,753
+Late at night, an engineer goes
+
+9
+00:00:08,821 --> 00:00:10,290
+to wipe a lagging copy server.
+
+10
+00:00:10,500 --> 00:00:11,517
+Wrong server.
+
+11
+00:00:11,657 --> 00:00:13,266
+About three hundred gigs, gone in
+
+12
+00:00:13,333 --> 00:00:14,264
+a second or two.
+
+13
+00:00:14,574 --> 00:00:14,874
+Fine.
+
+14
+00:00:14,994 --> 00:00:15,884
+Restore the backup.
+
+15
+00:00:16,114 --> 00:00:16,883
+Step two.
+
+16
+00:00:17,103 --> 00:00:18,086
+The nightly backups?
+
+17
+00:00:18,306 --> 00:00:19,371
+The bucket was empty.
+
+18
+00:00:19,548 --> 00:00:21,054
+The backup job had been failing.
+
+19
+00:00:21,099 --> 00:00:22,366
+The warning emails bounced.
+
+20
+00:00:22,482 --> 00:00:23,369
+Nobody knew.
+
+21
+00:00:23,719 --> 00:00:24,739
+...Disk snapshots?
+
+22
+00:00:24,949 --> 00:00:25,611
+Step three.
+
+23
+00:00:25,731 --> 00:00:27,087
+Never switched on for the database
+
+24
+00:00:27,155 --> 00:00:27,745
+servers.
+
+25
+00:00:28,005 --> 00:00:28,834
+Step four.
+
+26
+00:00:28,974 --> 00:00:30,470
+A copy made for testing, six
+
+27
+00:00:30,605 --> 00:00:31,259
+hours earlier.
+
+28
+00:00:31,469 --> 00:00:32,960
+Six hours of data lost.
+
+29
+00:00:33,100 --> 00:00:34,626
+Eighteen hours to copy it back.
+
+30
+00:00:34,766 --> 00:00:36,195
+And they livestreamed the lot.
+
+31
+00:00:36,556 --> 00:00:38,289
+Alert when a backup fails.
+
+32
+00:00:38,449 --> 00:00:39,795
+Then test the restore.
+
+33
+00:00:40,125 --> 00:00:40,870
+Back in a sec.
+
+34
+00:00:41,050 --> 00:00:41,797
+Checking ours.
+
+35
+00:00:42,197 --> 00:00:42,706
+Your turn.
+
+36
+00:00:42,846 --> 00:00:43,951
+When did you last test a
+
+37
+00:00:43,986 --> 00:00:44,546
+restore?
