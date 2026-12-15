@@ -126,13 +126,22 @@ function panel(t) {
      ${t >= B.live ? `<g transform="translate(150,-210) rotate(6) scale(${pop(t, B.live)})"><rect x="-90" y="-34" width="180" height="68" rx="12" fill="${C.RED}" stroke="${C.INK}" stroke-width="6"/><circle cx="-56" cy="0" r="12" fill="#fff" opacity="${0.5 + 0.5 * Math.sin(t * 8)}"/>${txt(12, 14, 'LIVE', 40, {fill:'#fff', stroke:false})}</g>` : ''}
     </g>`;
   }
-  // lesson card
-  if (t < B.card) {
+  // lesson card, then the question takes its place (no separate end card)
+  if (t < B.ask) {
     const k = pop(t, B.lesson);
     const k2 = t >= B.test ? pop(t, B.test) : 0;
-    return `<g transform="translate(340,670) rotate(-2) scale(${k * 1.1})"><polygon points="-300,-170 300,-176 306,170 -294,176" fill="${C.LIME}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+    return `<g transform="translate(400,670) rotate(-2) scale(${k * 1.05})"><polygon points="-300,-170 300,-176 306,170 -294,176" fill="${C.LIME}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
      ${txt(0, -80, 'FAILED BACKUP?', 54, {fill:C.INK, stroke:false})}${txt(0, -20, 'ALERT SOMEONE', 56, {fill:C.INK, stroke:false})}
      ${k2 ? `<g transform="scale(${k2})">${txt(0, 90, 'TEST THE RESTORE', 58, {fill:C.INK, stroke:false})}</g>` : ''}</g>`;
+  }
+  {
+    const k = pop(t, B.ask);
+    const opt = (x, label, fill) => `<g transform="translate(${x},95)"><polygon points="-110,-44 110,-48 114,40 -106,44" fill="${fill}" stroke="${C.INK}" stroke-width="6"/>${txt(0, 14, label, 31, {stroke:false})}</g>`;
+    return `<g transform="translate(455,660) rotate(-1.5) scale(${k})"><polygon points="-355,-190 355,-196 361,225 -349,231" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+     ${txt(0, -120, 'YOUR TURN', 46, {fill:'#C2185B', stroke:false})}
+     ${txt(0, -50, 'When did you last', 52, {fill:C.INK, stroke:false})}${txt(0, 10, 'test a restore?', 52, {fill:C.INK, stroke:false})}
+     ${opt(-232, 'THIS MONTH', '#5FA88A')}${opt(0, 'THIS YEAR', '#D9963A')}${opt(232, 'NEVER', C.RED)}
+     ${txt(0, 182, 'Send this to whoever owns your backups', 28, {fill:'#3A3346', stroke:false, weight: 800})}</g>`;
   }
   return '';
 }
@@ -144,12 +153,12 @@ function stepChip(t) {
 }
 function scene(t, f) {
   const red = t >= B.wrong && t < B.wrong + 0.7 ? 1 - seg(t, B.wrong, B.wrong + 0.7) : 0;
-  const zt = ['Z1', 'Z2', 'Z3', 'Z4'].reduce((a, id) => a || talk(id, f, t), 0);
+  const zt = ['Z1', 'Z2', 'Z3', 'Z4', 'Q1'].reduce((a, id) => a || talk(id, f, t), 0);
   const rt = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9'].reduce((a, id) => a || talk(id, f, t), 0);
   const rE = t < B.src ? 'panic' : t < B.wrong ? 'deadpan' : t < B.s3 ? 'shock' : t < B.saved ? 'deadpan' : t < B.runoff ? 'smug' : 'panic';
-  const zE = t < B.snap ? 'deadpan' : t < B.lesson ? 'pained' : 'firm';
+  const zE = t < B.snap ? 'deadpan' : t < B.lesson ? 'pained' : t < B.ask ? 'firm' : 'smug';
   const zk = outCubic(seg(t, B.src - 0.4, B.src + 0.1));
-  const run = t >= B.runoff + 0.5 ? outCubic(seg(t, B.runoff + 0.5, B.runoff + 1.1)) : 0;
+  const run = t >= B.runoff + 0.8 ? outCubic(seg(t, B.runoff + 0.8, B.runoff + 1.4)) : 0;
   const hook = t < B.s1 - 0.1;
   return `${stage(t, red)}
    ${zara(1250 - 380 * zk, 820, 0.6, zE, zt)}
@@ -158,18 +167,7 @@ function scene(t, f) {
    ${hook ? `<g transform="translate(540,260) rotate(-2) scale(${outBack(seg(t, 0, 0.25))})">${txt(0, 0, 'WIPED THE LIVE DB.', 76, {fill:'#fff', sw: 20})}${t >= B.right - 0.6 ? txt(0, 96, 'BACKUPS... RIGHT?', 76, {fill:C.YEL, sw: 20}) : ''}</g>` : ''}
    ${t >= B.src ? `<g transform="translate(60,215)">${txt(0, 0, 'Source: GitLab post-mortem, 10 Feb 2017', 28, {fill:'#C9D2E4', stroke:false, anchor:'start', weight: 700})}</g>` : ''}`;
 }
-function sceneCard(t, f) {
-  const k = outBack(seg(t, B.card, B.card + 0.3));
-  const opt = (x, label, fill) => `<g transform="translate(${x},70)"><polygon points="-130,-52 130,-56 134,46 -126,50" fill="${fill}" stroke="${C.INK}" stroke-width="7"/>${txt(0, 16, label, 38, {stroke:false})}</g>`;
-  return `${stage(t, 0)}${zara(870, 820, 0.6, 'smug', talk('Q1', f, t))}
-   <g transform="translate(540,600) rotate(-1.5) scale(${k})"><polygon points="-460,-280 460,-286 466,280 -454,286" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="10" stroke-linejoin="round"/>
-    ${txt(0, -195, 'YOUR TURN', 56, {fill:'#C2185B', stroke:false})}
-    ${txt(0, -110, 'When did you last', 56, {fill:C.INK, stroke:false})}
-    ${txt(0, -45, 'test a restore?', 56, {fill:C.INK, stroke:false})}
-    ${opt(-290, 'THIS MONTH', '#5FA88A')}${opt(0, 'THIS YEAR', '#D9963A')}${opt(290, 'NEVER', C.RED)}
-    ${txt(0, 205, 'Send this to whoever owns your backups', 32, {fill:'#3A3346', stroke:false, weight: 800})}</g>`;
-}
-function sceneAll(t, f) { return t < B.card ? scene(t, f) : sceneCard(t, f); }
+function sceneAll(t, f) { return scene(t, f); }
 const COL = { ryan:C.YEL, zara:'#FF9A7A' };
 const CHUNKS = (() => {
   const out = [];
@@ -208,7 +206,7 @@ function render(f) {
   const [sx, sy] = shake(t);
   const label = t < 3 ? `<g transform="translate(540,140)"><polygon points="-300,-40 300,-44 306,14 -298,18" fill="${C.INK}"/>${txt(0, 0, 'HOW IT WENT DOWN · DATABASE BACKUPS', 30, {fill:C.YEL, stroke:false})}</g>`
     : `<g transform="translate(60,110)"><polygon points="0,-40 640,-44 646,14 0,18" fill="${C.INK}"/>${txt(18, 0, 'HOW IT WENT DOWN · DATABASE BACKUPS', 28, {fill:C.YEL, stroke:false, anchor:'start'})}</g>`;
-  const cap = t >= B.card ? '' : captions(t);
+  const cap = captions(t);
   document.getElementById('s').innerHTML = DEFS +
     `<g transform="translate(${sx},${sy}) translate(540,960) scale(1.04) translate(-540,-960)">${sc}</g>${label}${cap}<rect width="${W}" height="${H}" filter="url(#grain)"/>`;
   document.getElementById('turb').setAttribute('seed', 1 + Math.floor(f / 2) % 6);

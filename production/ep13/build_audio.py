@@ -83,11 +83,11 @@ LINES = [
     ('R7', 'ryan', 'e0YwigNfViZyQtebSAl6', RT, 0.14, {'cut_after': 10}),
     ('R8', 'ryan', 'joKuNB6f3dIeiJZhuQrS', RT, 0.14, {}),
     ('Z4', 'zara', 'NGzGwSMs5G9GTdbdEurC', 1.04, 0.16, {}),
-    ('R9', 'ryan', '3c3rJHIKckCnpsHJ946F', RT, 0.18, {'drop': (4,)}),
     ('Q1', 'zara', 'OaTo1LG8zpGTMuQnMJdc', ZT, 0.14, {}),
+    ('R9', 'ryan', '3c3rJHIKckCnpsHJ946F', RT, 0.18, {'drop': (4,)}),
 ]
 GAP_BEFORE = {'R1': 0.08, 'Z1': 0.18, 'R2': 0.1, 'R3': 0.1, 'Z2': 0.2, 'R4': 0.12, 'R5': 0.1, 'Z3': 0.25,
-              'R6': 0.1, 'R7': 0.15, 'R8': 0.1, 'Z4': 0.25, 'R9': 0.22, 'Q1': 0.3}
+              'R6': 0.1, 'R7': 0.15, 'R8': 0.1, 'Z4': 0.25, 'Q1': 0.3, 'R9': 0.15}
 
 vo = np.zeros(int(DUR * SR), np.float32)
 timeline, t = [], 0.0
@@ -105,7 +105,7 @@ for x in timeline:
     for w in x['words']:
         if w['text'] == 'checking': w['text'] = 'Checking'
 print('speech ends at %.2f s' % t)
-DUR = round(t + 0.37, 1); vo = vo[:int(DUR * SR)]
+DUR = round(t + 0.45, 1); vo = vo[:int(DUR * SR)]
 pass
 L = {x['id']: x for x in timeline}
 
@@ -181,8 +181,7 @@ T['live'] = wd('R8', 'livestreamed')['start']
 T['lesson'] = L['Z4']['start']
 T['test'] = wd('Z4', 'test')['start']
 T['runoff'] = L['R9']['start']
-T['card'] = L['Q1']['start'] - 0.2
-T['end_slam'] = DUR - 0.25
+T['ask'] = L['Q1']['start']
 
 def horn(d=0.5):
     tt = np.arange(int(d * SR)) / SR
@@ -223,9 +222,8 @@ for j in range(8): put(clack(), T['eighteen'] + j * 0.07, 0.5)
 put(ding(), T['live'], 0.5)
 put(slam(0.35), T['lesson'], 0.6)
 put(ding(), T['test'], 0.8); put(glint(), T['test'] + 0.1, 0.7)
-put(whoosh(0.5), T['runoff'] + 0.6, 0.7)
-put(pop(), T['card'], 0.7)
-put(slam(), T['end_slam'], 0.5)
+put(whoosh(0.5), T['runoff'] + 0.8, 0.7)
+put(pop(), T['ask'], 0.7)
 
 # light music bed: plucked bass ostinato, 100 bpm, ducked under VO
 

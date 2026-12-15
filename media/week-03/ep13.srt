@@ -127,21 +127,17 @@ Alert when a backup fails.
 Then test the restore.
 
 33
-00:00:40,125 --> 00:00:40,870
-Back in a sec.
-
-34
-00:00:41,050 --> 00:00:41,797
-Checking ours.
-
-35
-00:00:42,197 --> 00:00:42,706
+00:00:40,205 --> 00:00:40,714
 Your turn.
 
-36
-00:00:42,846 --> 00:00:43,951
-When did you last test a
+34
+00:00:40,854 --> 00:00:42,554
+When did you last test a restore?
 
-37
-00:00:43,986 --> 00:00:44,546
-restore?
+35
+00:00:42,814 --> 00:00:43,560
+Back in a sec.
+
+36
+00:00:43,740 --> 00:00:44,487
+Checking ours.
