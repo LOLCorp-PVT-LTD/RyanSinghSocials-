@@ -1,3 +1,39 @@
+# v6 update (Ryan, 16 Dec 2026): relatable first, payoff in the first 1.5 s
+
+**These rules override everything below wherever they conflict.**
+
+Why (Ryan's IG Insights, 15–16 Dec): reels average 10–12 likes on ~200–320 views. People who watch don't dislike them; too few people see them, because hardly anyone sends them on (EP10: 2 shares on 320 views). Ryan: "Videos still don't feel relatable enough for the audience to share with their friends." The two retention charts show why:
+- **EP11** held ~50% until 18.3 s, then fell to ~15% the moment the static end card appeared (fixed 15 Dec: no static end card).
+- **EP12** lost ~60% in the first ~4 s. The opening was set-up ("Day one? Here's admin on the live database. Saves time."), and the first laugh came at 7.7 s. After 4 s the curve was flat.
+
+## The rules
+1. **Relatable first.** Start from a moment the viewer has lived through at work, not from a concept to teach. The test: *would someone send this to a named colleague and say "this is you"?* If not, pick another idea. Good sources: PMs, estimates, Slack, meetings, code review, deploys, on-call, interviews, legacy code, "works on my machine", reading your own old code. **Ryan's own real stories beat invented ones**: ask him for them and keep a backlog in this doc.
+2. **Payoff in the first 1.5 s.** Frame 1 is the disaster or punchline already happening (cold open), then "how did we get here" if needed. A first-frame text line of ≤ 7 words names the situation, e.g. "POV: the PM says it's a quick change." No set-up lines before the first laugh. Never open on a character explaining something.
+3. **Short.** Sketches 12–25 s: one situation, one escalation, one punchline. Incidents ≤ 35 s, news ≤ 25 s.
+4. **Lesson light.** Two in three sketches carry at most one useful line (spoken as a punchline or a ≤ 6-word card), or none. About one in three videos per week is a proper teaching one (incident or how-to).
+5. **Characters people recognise from work:** Ryan, Zara, plus human roles (the PM, the senior dev, QA, the client, the manager). Talking objects only as one-off sight gags. The old v5 characters (Prod, Staging, Nan, the Git bouncer) can cameo but don't carry a video.
+6. **Share line names a person type and is part of the joke**: "Send this to the dev who said 'quick change' this week." Shown small on the in-scene question card and in the caption.
+7. **Ending:** the question is shown during the final beat, the final punchline comes last, and there's no static card (runbook step 4a).
+8. **The comment question** stays one-word / number / A-B-C, about the viewer's own experience ("How many files did your last 'quick change' touch?").
+9. **Main metric:** shares per 100 views, then the 3 s hold. Likes follow reach. Log only numbers Ryan reads off his screen.
+
+Unchanged: fictional companies (Ray's Bakes) in sketches, primary sources for incidents, ≥ 2 sources for news, no invented numbers, captions burned in, search phrase on screen and in the caption's first line, no Indian accents/words/references, no AI tag, one take per voice line.
+
+## Slate: Thu 17 to Sun 20 Dec (replaces the v5 rows below)
+
+| Day | Lane | Working title | Cold open (frame 1) | Story | Lesson (optional) | Question | Share line |
+|---|---|---|---|---|---|---|---|
+| Thu 17 | Sketch | "It's a quick change" | Ryan buried under a pile of files, a counter reads "FILES CHANGED: 14". PM, chirpy: "It's just one button!" Text: "POV: the PM says it's a quick change." | Flash back: PM asks for "one tiny button". Ryan: "Ten minutes." The button needs an API change, which needs a migration, which needs… Counter ticks up. Final beat: PM, "Oh, and can it be blue?" Ryan collapses. | Optional ≤ 6-word card: "Ask what it touches first." | "How many files did your last 'quick change' touch?" | "Send this to your PM. Or don't." |
+| Fri 18 | News | "This week in tech" | Open on Ryan's (or the PM's) reaction to the headline, headline on screen. | Pick the week's biggest developer or security story (≥ 2 sources). One fast reaction, one "what you actually do about it" line. ≤ 25 s. | What to do, one line. | A one-word poll on the story. | "Send this to whoever needs to patch." |
+| Sat 19 | Sketch | "Works on my machine" | Live demo to the client (Ray of Ray's Bakes) crashes on the big screen. Ryan: "It works on my machine!" Text: "POV: demo day." | Ray: "Then we'll ship your machine." Ryan's laptop gets boxed up and posted. Final beat: the laptop arrives at the client and crashes there too. | Optional: "Same setup everywhere." | "When did you last say 'works on my machine'?" (today / this week / never) | "Send this to whoever says it most." |
+| Sun 20 | Incident | "How it went down: Knight Capital 2012" | Open on the end result: the loss figure and the 45-minute clock (**exact numbers only from the SEC order, Oct 2013**). | Then the steps: new code to 8 servers, 1 server missed, an old feature woke up. Step counter, ≤ 35 s. | Consistent deploys; delete dead code and flags. | "Do you delete old feature flags?" | "Send this to whoever runs your deploys." |
+
+Moved to the bench: try/catch lifeguard (missing `await`), CORS doorman. Re-pitch them as relatable moments before using them (e.g. "the bug was a missing `await` the whole time").
+
+Bench (relatable): "Got a minute?" on Slack at 4:55 on a Friday; reading your own code from six months ago; the estimate vs reality; the 3 am on-call page; the meeting that could have been an email; interview LeetCode vs the actual job; the code review that's only "nit:"; force push at 6 pm; "make it pop".
+
+---
+
 # v5 format: comedy first, teach as a side effect (from 13 Dec 2026)
 
 Why: every reel since the first has stalled at ~200 views or under (Ryan, 12 Dec). Research (`research/2026-12-12-competitor-format-research.md`) shows the dev/tech accounts that get reach lead with a joke, keep the screen simple, run named series, and ride real news. Ryan asked for: more humour, routine software-engineering and cyber-security problems, infographic breakdowns of real incidents, and real-world IT news.
