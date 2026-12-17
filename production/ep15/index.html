@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>text{font-variant-ligatures:none;font-feature-settings:'calt' 0,'liga' 0}html,body{margin:0;background:#141018;overflow:hidden}svg{display:block}</style>
+</head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../../characters/ryan/ryan.js"></script>
+<script src="../../characters/zara/zara.js"></script>
+<script>
+// EP15 "PHP security release" (v6 news, sources: php.net 16 Dec 2026 + outlet in caption)
+const FPS = 24, W = 1080, H = 1920;
+const TL = window.TL;
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const B = TL.beats;
+const C = { INK:'#141018', PAPER:'#F3E9D2', NIGHT:'#1B2238', NIGHT2:'#232B47', RED:'#E8412C', YEL:'#FFD23F', LIME:'#B6FF3B',
+  PINK:'#FF9CC2', GREEN:'#3FBF6F', LAMP:'#FFE9A8', STEEL:'#5A6378', STEEL2:'#3E4558', SKIN:'#C98B62' };
+const MONO = "JetBrains Mono, DejaVu Sans Mono, monospace";
+const SANS = "Inter Display, Inter, sans-serif";
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = x => 1 - Math.pow(1 - x, 3);
+const outBack = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const step2 = t => Math.floor(t * FPS / 2) * 2 / FPS;
+const isTag = w => w.tag || /^\[|\]$/.test(w.text);
+const wordAt = (id, t) => L[id].words.find(w => !isTag(w) && t >= w.start && t <= w.end + 0.02);
+function talk(id, f, t) {
+  if (!L[id] || t < L[id].start || t > L[id].end || !wordAt(id, t)) return 0;
+  return [2, 1, 2, 1, 0, 2][Math.floor(f / 2) % 6];
+}
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const txt = (x, y, s, size, o = {}) =>
+  `<text x="${x}" y="${y}" font-family="${o.font||SANS}" font-weight="${o.weight||900}" font-size="${size}" fill="${o.fill||C.PAPER}" ${o.stroke!==false?`stroke="${o.stroke||C.INK}" stroke-width="${o.sw||Math.round(size/5)}" paint-order="stroke" stroke-linejoin="round"`:''} text-anchor="${o.anchor||'middle'}" ${o.extra||''}>${s}</text>`;
+const quad = (x, y, w, h, fill, sw = 7, j = 4) =>
+  `<polygon points="${x},${y + j * 0.3} ${x + w},${y} ${x + w + j * 0.4},${y + h} ${x - j * 0.2},${y + h - j * 0.2}" fill="${fill}" stroke="${C.INK}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+
+
+
+
+
+
+
+const ryan = (x, y, s, e, tk) => `<g transform="translate(${x},${y}) scale(${s})"><g transform="translate(0,-34)">${body()}</g>${head(e, tk)}</g>`;
+const zara = (x, y, s, e, tk) => `<g transform="translate(${x},${y}) scale(${s})">${zaraBody()}${zaraHead(e, tk)}</g>`;
+const pop = (t, a) => outBack(seg(t, a - 0.1, a + 0.2));
+function stage(t) {
+  return `<rect width="${W}" height="${H}" fill="#1E2A3A"/><rect x="0" y="0" width="${W}" height="1330" fill="#243247"/>
+   <polygon points="0,1330 ${W},1318 ${W},${H} 0,${H}" fill="#2C3A4E" stroke="${C.INK}" stroke-width="8"/>`;
+}
+function desk() {
+  return `<polygon points="-20,1490 1100,1480 1100,1920 -20,1920" fill="#7A4E2D" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+   <polygon points="-20,1490 1100,1480 1100,1526 -20,1534" fill="#93623A" stroke="${C.INK}" stroke-width="7"/>`;
+}
+function mug(t) {
+  const lift = t < 0.7 ? 1 - seg(t, 0.4, 0.7) : 0;
+  return `<g transform="translate(${560 - 60 * lift},${1430 - 120 * lift}) rotate(${-20 * lift})"><polygon points="-40,-60 40,-60 34,56 -34,56" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="7"/><path d="M40,-30 Q74,-26 70,8 Q66,30 38,26" fill="none" stroke="${C.INK}" stroke-width="7"/>${txt(0, 12, 'TEA', 26, {fill:C.INK, stroke:false})}</g>`;
+}
+function spray(t) {
+  if (t > 0.9) return '';
+  let s = '';
+  for (let j = 0; j < 16; j++) {
+    const k = seg(t, 0.02 + j * 0.008, 0.6 + j * 0.01);
+    if (k <= 0 || k >= 1) continue;
+    const ang = -0.9 + (j % 8) * 0.12, d = 80 + 520 * k * (0.6 + (j % 5) * 0.12);
+    s += `<circle cx="${400 + Math.cos(ang) * d}" cy="${1180 + Math.sin(ang) * d + 260 * k * k}" r="${10 + (j % 3) * 5}" fill="#C9935A" stroke="${C.INK}" stroke-width="4" opacity="${1 - k}"/>`;
+  }
+  return s;
+}
+function headline(t) {
+  if (t >= B.upgrade + 0.2) return '';
+  const k = outBack(seg(t, 0, 0.22));
+  const stampK = t >= B.patch ? outBack(seg(t, B.patch - 0.05, B.patch + 0.15)) : 0;
+  return `<g transform="translate(540,600) rotate(-1) scale(${k})"><polygon points="-440,-170 440,-176 446,170 -434,176" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+   <polygon points="-440,-170 440,-176 441,-110 -439,-104" fill="${C.INK}"/>${txt(-410, -126, 'php.net · NEWS', 32, {fill:'#9FB4FF', stroke:false, anchor:'start', font:MONO, weight:700})}
+   ${txt(0, -30, 'PHP SECURITY RELEASE', 62, {fill:C.INK, stroke:false})}
+   <g transform="translate(0,48)"><polygon points="-300,-40 300,-44 304,34 -296,38" fill="${C.RED}"/>${txt(0, 13, 'SEVERITY: CRITICAL', 50, {fill:'#fff', stroke:false})}</g>
+   ${txt(0, 138, 'ALL SUPPORTED VERSIONS · OUT 17 DEC', 32, {fill:'#3A3346', stroke:false, weight:800})}
+   ${stampK ? `<g transform="translate(150,-20) rotate(-12) scale(${stampK})"><rect x="-250" y="-62" width="500" height="124" rx="10" fill="none" stroke="#2E9E5B" stroke-width="12"/>${txt(0, 26, 'PATCH TODAY', 78, {fill:'#2E9E5B', stroke:false})}</g>` : ''}</g>
+   ${txt(540, 820, 'Source: php.net, 16 Dec 2026', 28, {fill:'#C9D2E4', stroke:false, weight:700})}`;
+}
+function calendar(t) {
+  if (t < B.eve - 0.05 || t >= B.upgrade + 0.2) return '';
+  return `<g transform="translate(905,900) rotate(6) scale(${0.85 * pop(t, B.eve)})"><rect x="-150" y="-110" width="300" height="220" fill="#fff" stroke="${C.INK}" stroke-width="8"/><rect x="-150" y="-110" width="300" height="62" fill="${C.RED}" stroke="${C.INK}" stroke-width="8"/>${txt(0, -64, 'DEC', 40, {fill:'#fff', stroke:false})}${txt(0, 40, '31', 100, {fill:C.INK, stroke:false})}${txt(0, 92, '8.2 END OF LIFE', 26, {fill:C.RED, stroke:false})}</g>`;
+}
+function question(t) {
+  if (t < B.upgrade + 0.2) return '';
+  const k = pop(t, B.upgrade + 0.3);
+  const opt = (x, label, fill) => `<g transform="translate(${x},90)"><polygon points="-118,-40 118,-44 122,36 -114,40" fill="${fill}" stroke="${C.INK}" stroke-width="6"/>${txt(0, 13, label, 32, {stroke:false})}</g>`;
+  return `<g transform="translate(540,600) rotate(-1.5) scale(${k})"><polygon points="-420,-190 420,-196 426,225 -414,231" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+    ${txt(0, -125, 'YOUR TURN', 44, {fill:'#C2185B', stroke:false})}
+    ${txt(0, -45, 'What PHP version is prod on?', 50, {fill:C.INK, stroke:false})}
+    ${opt(-255, '8.3+', '#5FA88A')}${opt(0, '8.2', '#D9963A')}${opt(255, 'DON’T ASK', C.RED)}
+    ${txt(0, 185, 'Send this to whoever needs to patch.', 30, {fill:'#3A3346', stroke:false, weight: 800})}</g>`;
+}
+function oldServer(t) {
+  if (t < B.z3) return '';
+  const x = 1450 - 560 * outCubic(seg(t, B.z3 + 0.1, B.z3 + 0.6));
+  let webs = `<path d="M-110,-250 L-60,-250 M-110,-250 L-110,-200 M-110,-250 L-70,-210 M-100,-232 Q-88,-226 -92,-212" stroke="#E8E2D2" stroke-width="3" fill="none"/>`;
+  return `<g transform="translate(${x},1490) scale(1.25) rotate(${t < B.z3 + 0.6 ? -4 * Math.sin(t * 30) : 0})">
+   <polygon points="-110,-250 110,-254 114,0 -106,4" fill="#CFC3A2" stroke="${C.INK}" stroke-width="8"/>
+   ${[0,1,2].map(j => `<rect x="-80" y="${-220 + j * 46}" width="160" height="26" fill="#A99B78" stroke="${C.INK}" stroke-width="5"/>`).join('')}
+   <circle cx="70" cy="-40" r="10" fill="${Math.floor(t * 3) % 2 ? C.LIME : '#556'}" stroke="${C.INK}" stroke-width="4"/>
+   <g transform="translate(-10,-40) rotate(-6)"><rect x="-70" y="-26" width="140" height="52" fill="#fff" stroke="${C.INK}" stroke-width="5"/>${txt(0, 15, 'PHP 7', 38, {fill:C.RED, stroke:false})}</g>${webs}</g>`;
+}
+function shake(t) {
+  let x = 0, y = 0;
+  for (const [at, amp] of [[0.02, 22], [B.eve, 10], [B.patch, 12], [B.server, 20]]) {
+    const d = t - at; if (d < 0 || d > 0.5) continue;
+    const a = amp * Math.exp(-d * 9);
+    x += a * Math.sin(d * 95); y += a * Math.cos(d * 77);
+  }
+  return [x, y];
+}
+function scene(t, f) {
+  const rt = ['R1', 'R2', 'R3', 'R4'].reduce((a, id) => a || talk(id, f, t), 0);
+  const zt = ['Z1', 'Z2', 'Z3'].reduce((a, id) => a || talk(id, f, t), 0);
+  const rE = t < B.relax ? 'shock' : t < B.patch ? 'deadpan' : t < B.z3 ? 'smug' : t < B.server - 0.2 ? 'deadpan' : 'panic';
+  const zE = t < B.eve ? 'smug' : t < B.patch ? 'pained' : t < B.z3 ? 'firm' : 'pained';
+  const hook = t < B.relax;
+  return `${stage(t)}
+   ${zara(770, 1090, 0.8, zE, zt)}
+   ${oldServer(t)}
+   ${ryan(330, 1300, 0.95, rE, rt)}
+   ${desk()}${mug(t)}${spray(t)}
+   ${headline(t)}${calendar(t)}${question(t)}
+   ${hook ? `<g transform="translate(540,300) rotate(-2) scale(${outBack(seg(t, 0, 0.25))})">${txt(0, 0, 'POV: PHP SAYS "CRITICAL"', 66, {fill:'#fff', sw: 18})}</g>` : ''}`;
+}
+function sceneAll(t, f) { return scene(t, f); }
+const COL = { ryan:C.YEL, zara:'#FF9A7A' };
+const CHUNKS = (() => {
+  const out = [];
+  for (const l of TL.lines) {
+    let cur = null;
+    const ws = [];
+    for (const w0 of l.words.filter(w => !isTag(w))) {
+      const w = { ...w0 };
+      ws.push(w);
+    }
+    for (const w of ws) {
+      if (!cur) cur = { words: [], start: w.start, speaker: l.speaker };
+      cur.words.push(w); cur.end = w.end;
+      if (cur.words.length >= 3 || /[.?!,]$/.test(w.text)) { out.push(cur); cur = null; }
+    }
+    if (cur) out.push(cur);
+  }
+  return out;
+})();
+function captions(t) {
+  const i = CHUNKS.findIndex((c, k) => t >= c.start - 0.04 && t < (CHUNKS[k + 1] ? Math.min(CHUNKS[k + 1].start - 0.04, c.end + 0.6) : c.end + 0.6));
+  if (i < 0) return '';
+  const c = CHUNKS[i];
+  const pop = outBack(seg(t, c.start - 0.04, c.start + 0.08));
+  const spans = c.words.map(w => `<tspan fill="${t >= w.start ? COL[c.speaker] : '#B9B4C8'}">${esc(w.text.replace(/^\.\.\./, '').toUpperCase())}</tspan>`).join(' ');
+  const len = c.words.map(w => w.text).join(' ').length, fit = Math.min(1, 980 / (len * 72 * 0.62));
+  return `<g transform="translate(540,1720) scale(${(0.85 + 0.15 * pop) * fit})">${txt(0, 0, spans, 72, {sw: 16})}</g>`;
+}
+const DEFS = `<defs>
+<filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0 0.09  0 0 0 0.09 0"/></filter>
+</defs>`;
+function render(f) {
+  const t = f / FPS;
+  const sc = sceneAll(t, f);
+  const [sx, sy] = shake(t);
+  const label = t < 3 ? `<g transform="translate(540,140)"><polygon points="-220,-40 220,-44 226,14 -218,18" fill="${C.INK}"/>${txt(0, 0, 'PHP SECURITY UPDATE · NEWS', 30, {fill:C.YEL, stroke:false})}</g>`
+    : `<g transform="translate(60,110)"><polygon points="0,-40 420,-44 426,14 0,18" fill="${C.INK}"/>${txt(18, 0, 'PHP SECURITY UPDATE · NEWS', 28, {fill:C.YEL, stroke:false, anchor:'start'})}</g>`;
+  const cap = captions(t);
+  document.getElementById('s').innerHTML = DEFS +
+    `<g transform="translate(${sx},${sy}) translate(540,960) scale(1.04) translate(-540,-960)">${sc}</g>${label}${cap}<rect width="${W}" height="${H}" filter="url(#grain)"/>`;
+  document.getElementById('turb').setAttribute('seed', 1 + Math.floor(f / 2) % 6);
+}
+window.setFrame = render;
+window.TOTAL = Math.round(TL.duration * FPS);
+</script></body></html>
