@@ -50,8 +50,9 @@ Goal: tomorrow's episode is rendered, hosted and queued on Buffer before tomorro
    |---|---|---|---|---|---|
    | LinkedIn | `6b1593275ead0a865d34aadb` | 13:00 | 14:00 | 14:00 | 08:00 / 09:00 |
    | Threads | `6b1594065ead0a865d34b13d` | 15:00 | 15:00 | 15:00 | 10:00 |
-   | Instagram reel | `6b1592fb5ead0a865d34a9a3` | 18:00 | 17:00 | 17:00 | 13:00 / 12:00 |
+   | Instagram reel | `6b1592fb5ead0a865d34a9a3` | 21:30 | 21:30 | 21:30 | 16:30 |
 
+   - **Instagram time test (Ryan, 18 Dec):** reels now go out at 21:30 UK every day. EP14 went out at 22:15 UK and got ~1,000 views in its first hour. Log the actual IG send time and Ryan's first-hour views for each reel. After about 5 reels, compare them with the 18:00 ones and keep or revert.
    - **Writing for a UK/US audience:** UK/US spelling and references, £ or $, English-language hashtags only (no city or India-specific tags), no location tags. Keep the cast as it is (it's the show), but don't add India-only references to captions.
    - **Instagram:** `type: reel`, `shouldShareToFeed: true`, no AI content tag (Ryan's call, 6 Dec; don't set `isAiGenerated`). No `firstComment`, since the free plan rejects it, so put any bonus line in the caption.
    - **Threads:** a 2-item thread. Item 1 is the question (text only). Item 2 is a one-line lead-in plus the video.
