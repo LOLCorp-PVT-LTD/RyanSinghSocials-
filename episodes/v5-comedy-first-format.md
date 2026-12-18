@@ -19,6 +19,31 @@ Why (Ryan's IG Insights, 15–16 Dec): reels average 10–12 likes on ~200–320
 
 Unchanged: fictional companies (Ray's Bakes) in sketches, primary sources for incidents, ≥ 2 sources for news, no invented numbers, captions burned in, search phrase on screen and in the caption's first line, no Indian accents/words/references, no AI tag, one take per voice line.
 
+## The EP14 pattern: copy this (Ryan, 18 Dec)
+
+EP14 "It's a quick change" (posted 17 Dec) got **~1,000 views in its first hour** (Ryan, read off his screen). Earlier reels got ~200–400 in total. It's one data point, so measure the next few too, but **this is the shape to make more of.** What it did differently:
+
+1. **A universal work moment with a villain everyone knows.** A PM asks for "one button". No concept to teach, no tech knowledge needed to laugh. Anyone who has worked with a PM, a client or a manager has lived it.
+2. **The ending is the opening.** Frame 1 shows the disaster (Ryan buried in files, counter on 14) plus "POV: the PM said 'quick change'". The flashback explains how we got there, and the last line lands back where we started.
+3. **Visible escalation you can read on mute.** A counter ticking up (1 → 3 → 6 → 9 → 12 → 14), a pile of files growing, a clock jumping from 09:00 to 17:40. Every escalation beat gets a sound hit and a number change.
+4. **The rule of three, then a twist.** "Needs an API change. Which needs a migration. Which breaks the tests. Which—" cut off by the PM's "Ooh! And can it be blue?"
+5. **Very short: 17 s.** One situation, one escalation, one punchline. It loops, and loops count as rewatches.
+6. **The share line names the villain:** "Send this to your PM. Or don't." That's a tag-a-colleague reason built into the joke.
+7. **A number question about the viewer:** "How many files did your last 'quick change' touch? 1–5 / 6–20 / lost count."
+8. **Comedy-lane hashtags**, not topic tags: `#codingmemes #developermemes #programmermemes #developerlife #softwareengineer`.
+
+**Checklist for every sketch from 19 Dec.** It should tick at least 6 of these 8:
+- [ ] A work villain or situation (PM, client, manager, recruiter, QA, Friday 4:55, on-call).
+- [ ] The cold open is the end state, with a POV line ≤ 7 words.
+- [ ] A visible counter, meter or clock that escalates on screen.
+- [ ] Three escalation beats, then a twist from the villain.
+- [ ] 15–20 s (hard cap 25 s).
+- [ ] The last line echoes the hook.
+- [ ] The share line names the villain or a person type.
+- [ ] A number or A/B/C question about the viewer's own experience.
+
+**Mix from 19 Dec:** mostly sketches in this pattern (5–6 a week). Make news only when there's a big story, and in the same shape: a reaction, a villain (the old server), a twist (EP15). Incidents at most one a fortnight, with the 35 s cap. Bench sketches that fit the pattern well: "Two days, tops" (a day counter), "Got a minute?" (a clock), "On call for Christmas" (a pager-count), "The meeting that could've been an email" (a meeting timer), "Make it pop" (the client's revision counter: v1 → v2 → v14_FINAL_final).
+
 ## Slate: Thu 17 to Sun 20 Dec (replaces the v5 rows below)
 
 | Day | Lane | Working title | Cold open (frame 1) | Story | Lesson (optional) | Question | Share line |
