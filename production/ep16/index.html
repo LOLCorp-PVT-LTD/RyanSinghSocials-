@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>text{font-variant-ligatures:none;font-feature-settings:'calt' 0,'liga' 0}html,body{margin:0;background:#141018;overflow:hidden}svg{display:block}</style>
+</head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../../characters/ryan/ryan.js"></script>
+<script src="../../characters/ollie/ollie.js"></script>
+<script>
+// EP16 "I'm in the admin panel, mate" (Ryan's real story; fictional Ray's Bakes, junior renamed Ollie, no payload on screen)
+const FPS = 24, W = 1080, H = 1920;
+const TL = window.TL;
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const B = TL.beats;
+const C = { INK:'#141018', PAPER:'#F3E9D2', NIGHT:'#1B2238', NIGHT2:'#232B47', RED:'#E8412C', YEL:'#FFD23F', LIME:'#B6FF3B',
+  PINK:'#FF9CC2', GREEN:'#3FBF6F', LAMP:'#FFE9A8', STEEL:'#5A6378', STEEL2:'#3E4558', SKIN:'#C98B62' };
+const MONO = "JetBrains Mono, DejaVu Sans Mono, monospace";
+const SANS = "Inter Display, Inter, sans-serif";
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = x => 1 - Math.pow(1 - x, 3);
+const outBack = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const step2 = t => Math.floor(t * FPS / 2) * 2 / FPS;
+const isTag = w => w.tag || /^\[|\]$/.test(w.text);
+const wordAt = (id, t) => L[id].words.find(w => !isTag(w) && t >= w.start && t <= w.end + 0.02);
+function talk(id, f, t) {
+  if (!L[id] || t < L[id].start || t > L[id].end || !wordAt(id, t)) return 0;
+  return [2, 1, 2, 1, 0, 2][Math.floor(f / 2) % 6];
+}
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const txt = (x, y, s, size, o = {}) =>
+  `<text x="${x}" y="${y}" font-family="${o.font||SANS}" font-weight="${o.weight||900}" font-size="${size}" fill="${o.fill||C.PAPER}" ${o.stroke!==false?`stroke="${o.stroke||C.INK}" stroke-width="${o.sw||Math.round(size/5)}" paint-order="stroke" stroke-linejoin="round"`:''} text-anchor="${o.anchor||'middle'}" ${o.extra||''}>${s}</text>`;
+const quad = (x, y, w, h, fill, sw = 7, j = 4) =>
+  `<polygon points="${x},${y + j * 0.3} ${x + w},${y} ${x + w + j * 0.4},${y + h} ${x - j * 0.2},${y + h - j * 0.2}" fill="${fill}" stroke="${C.INK}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+
+
+
+
+
+
+
+const ryan = (x, y, s, e, tk, rot = 0) => `<g transform="translate(${x},${y}) scale(${s}) rotate(${rot})"><g transform="translate(0,-34)">${body()}</g>${head(e, tk)}</g>`;
+const ollie = (x, y, s, e, tk, rot = 0) => `<g transform="translate(${x},${y}) scale(${s}) rotate(${rot})"><g transform="translate(0,-34)">${ollieBody()}</g>${ollieHead(e, tk)}</g>`;
+const pop = (t, a) => outBack(seg(t, a - 0.1, a + 0.2));
+const FLASH = t => t >= B.rewind && t < B.nextday;
+function stage(t) {
+  const f = FLASH(t);
+  return `<rect width="${W}" height="${H}" fill="${f ? '#2A3550' : '#1E2A3A'}"/><rect x="0" y="0" width="${W}" height="1330" fill="${f ? '#2F3B58' : '#243247'}"/>
+   <polygon points="0,1330 ${W},1318 ${W},${H} 0,${H}" fill="#2C3A4E" stroke="${C.INK}" stroke-width="8"/>`;
+}
+function desk() {
+  return `<polygon points="-20,1490 1100,1480 1100,1920 -20,1920" fill="#7A4E2D" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+   <polygon points="-20,1490 1100,1480 1100,1526 -20,1534" fill="#93623A" stroke="${C.INK}" stroke-width="7"/>`;
+}
+// the big monitor: Ray's Bakes (fictional) admin login
+function monitor(t) {
+  const hackOn = t >= B.hack && t < B.nextday;
+  const admin = (t < B.rewind) || t >= B.admin;
+  const red = t >= B.login;
+  let body;
+  if (admin) body = `${txt(0, -40, 'WELCOME, ADMIN', 70, {fill:'#2E9E5B', stroke:false})}${txt(0, 30, 'Orders · Customers · Discounts', 30, {fill:'#3A3346', stroke:false, weight:700})}${t >= B.nextday ? txt(0, 90, '(still)', 34, {fill:'#C2185B', stroke:false}) : ''}`;
+  else body = `${txt(0, -70, 'STAFF LOGIN', 46, {fill:C.INK, stroke:false})}
+    <rect x="-230" y="-40" width="460" height="56" fill="#fff" stroke="${C.INK}" stroke-width="5"/>${txt(-210, -2, 'username', 28, {fill:'#8A8496', stroke:false, anchor:'start', weight:700})}
+    <rect x="-230" y="34" width="460" height="56" fill="#fff" stroke="${C.INK}" stroke-width="5"/>${txt(-210, 72, '••••••', 28, {fill:'#8A8496', stroke:false, anchor:'start', weight:700})}
+    ${red ? `<g transform="translate(0,-12) rotate(-6) scale(${pop(t, B.login)})"><rect x="-200" y="-36" width="400" height="72" fill="${C.INK}"/>${txt(0, 16, '[REDACTED]', 46, {fill:C.YEL, stroke:false})}</g>` : ''}`;
+  return `<g transform="translate(540,640) rotate(-1)">
+   <polygon points="-380,-230 380,-236 386,230 -374,236" fill="${C.INK}"/>
+   <polygon points="-350,-200 350,-206 354,200 -346,206" fill="${C.PAPER}"/>
+   <polygon points="-350,-200 350,-206 351,-150 -349,-144" fill="#E0B24A"/>${txt(-325, -162, "RAY'S BAKES · STAFF", 30, {fill:C.INK, stroke:false, anchor:'start'})}
+   <g transform="translate(0,30)">${body}</g></g>
+   <rect x="510" y="876" width="60" height="70" fill="${C.INK}"/>`;
+}
+function stopwatch(t) {
+  if (t < B.hack || t >= B.nextday) return '';
+  const k = seg(t, B.hack + 0.1, B.admin);
+  const s = Math.min(299, Math.floor(k * 299));
+  const mm = String(Math.floor(s / 60)).padStart(2, '0'), ss = String(s % 60).padStart(2, '0');
+  return `<g transform="translate(540,1000) rotate(2) scale(${pop(t, B.hack + 0.1)})"><polygon points="-230,-56 230,-60 234,52 -226,56" fill="${s >= 299 ? '#2E9E5B' : C.RED}" stroke="${C.INK}" stroke-width="8"/>${txt(0, 22, `⏱ 00:${mm}:${ss}`, 64, {fill:'#fff', stroke:false, font:MONO})}</g>`;
+}
+function chip(t) {
+  let label = null, col = '#9FD3FF', at = 0;
+  if (t >= B.rewind && t < B.hack) { label = '◀◀ THIS MORNING'; at = B.rewind + 0.1; }
+  else if (t >= B.hack && t < B.nextday) { label = '5 MINUTES LATER'; col = C.YEL; at = B.hack; }
+  else if (t >= B.nextday) { label = 'NEXT DAY'; col = C.LIME; at = B.nextday; }
+  if (!label) return '';
+  return `<g transform="translate(540,300) rotate(-1.5) scale(${pop(t, at)})"><polygon points="-230,-44 230,-48 234,40 -226,44" fill="${C.INK}"/>${txt(0, 16, label, 44, {fill:col, stroke:false})}</g>`;
+}
+function question(t) {
+  if (t < B.select - 0.15) return '';
+  const k = pop(t, B.select - 0.05);
+  const opt = (x, label, fill) => `<g transform="translate(${x},96)"><polygon points="-134,-40 134,-44 138,36 -130,40" fill="${fill}" stroke="${C.INK}" stroke-width="6"/>${txt(0, 12, label, 25, {stroke:false})}</g>`;
+  return `<g transform="translate(540,640) rotate(-1.5) scale(${k})"><polygon points="-420,-200 420,-206 426,235 -414,241" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+    <g transform="translate(0,-140) rotate(-1)"><polygon points="-380,-34 380,-38 384,30 -376,34" fill="${C.RED}"/>${txt(0, 12, 'PREPARED STATEMENTS. NOT WORD FILTERS.', 30, {fill:'#fff', stroke:false})}</g>
+    ${txt(0, -60, 'YOUR TURN', 38, {fill:'#C2185B', stroke:false})}
+    ${txt(0, 4, 'Did uni teach you prepared statements?', 42, {fill:C.INK, stroke:false})}
+    ${opt(-280, 'YES', '#5FA88A')}${opt(0, 'NO', '#D9963A')}${opt(280, 'WHAT ARE THOSE', C.RED)}
+    ${txt(0, 200, 'Send this to the junior who knows best.', 30, {fill:'#3A3346', stroke:false, weight: 800})}</g>`;
+}
+function shake(t) {
+  let x = 0, y = 0;
+  for (const [at, amp] of [[0.02, 16], [B.inj, 10], [B.admin, 16], [B.ollie, 12]]) {
+    const d = t - at; if (d < 0 || d > 0.5) continue;
+    const a = amp * Math.exp(-d * 9);
+    x += a * Math.sin(d * 95); y += a * Math.cos(d * 77);
+  }
+  return [x, y];
+}
+function rewindFx(t) {
+  if (t < B.rewind || t > B.rewind + 0.5) return '';
+  const k = seg(t, B.rewind, B.rewind + 0.5);
+  let s = `<rect width="${W}" height="${H}" fill="#fff" opacity="${0.35 * (1 - k)}"/>`;
+  for (let j = 0; j < 7; j++) { const y = ((j * 311 + t * 4000) % H); s += `<rect x="0" y="${y}" width="${W}" height="${10 + j * 3}" fill="#fff" opacity="0.25"/>`; }
+  return s;
+}
+function scene(t, f) {
+  const rt = ['R1', 'R2', 'R3', 'R4'].reduce((a, id) => a || talk(id, f, t), 0);
+  const ot = ['O1', 'O2', 'O3'].reduce((a, id) => a || talk(id, f, t), 0);
+  const rE = t < B.rewind ? 'smug' : t < L.O2.start ? 'neutral' : t < B.hack ? 'deadpan' : t < B.nextday ? 'smug' : t < B.sigh ? 'shock' : 'deadpan';
+  const oE = t < B.rewind ? 'shock' : t < B.nextday ? 'smug' : t < B.sigh ? 'smug' : 'neutral';
+  const lean = t < B.rewind ? -8 : t >= B.hack && t < B.nextday ? -8 : 0;
+  // Ryan turns to camera at the end of O2
+  const turn = t >= L.O2.end - 0.2 && t < B.hack + 0.2;
+  const hook = t < B.rewind;
+  return `${stage(t)}
+   ${t >= B.select - 0.15 ? question(t) : monitor(t)}
+   ${ollie(790, 1300, 0.85, oE, ot)}
+   ${ryan(300, 1300, 0.95, turn ? 'deadpan' : rE, rt, lean)}
+   ${desk()}
+   ${stopwatch(t)}${chip(t)}
+   ${hook ? `<g transform="translate(540,250) rotate(-2) scale(${outBack(seg(t, 0, 0.25))})">${txt(0, 0, 'POV: THE JUNIOR', 66, {fill:'#fff', sw: 18})}${txt(0, 80, 'DOUBTED YOUR SECURITY', 66, {fill:C.YEL, sw: 18})}</g>` : ''}
+   ${rewindFx(t)}`;
+}
+function sceneAll(t, f) { return scene(t, f); }
+const COL = { ryan:C.YEL, ollie:'#9FD3FF' };
+const CHUNKS = (() => {
+  const out = [];
+  for (const l of TL.lines) {
+    let cur = null;
+    const ws = [];
+    for (const w0 of l.words.filter(w => !isTag(w))) {
+      const w = { ...w0 };
+      ws.push(w);
+    }
+    for (const w of ws) {
+      if (!cur) cur = { words: [], start: w.start, speaker: l.speaker };
+      cur.words.push(w); cur.end = w.end;
+      if (cur.words.length >= 3 || /[.?!,]$/.test(w.text)) { out.push(cur); cur = null; }
+    }
+    if (cur) out.push(cur);
+  }
+  return out;
+})();
+function captions(t) {
+  const i = CHUNKS.findIndex((c, k) => t >= c.start - 0.04 && t < (CHUNKS[k + 1] ? Math.min(CHUNKS[k + 1].start - 0.04, c.end + 0.6) : c.end + 0.6));
+  if (i < 0) return '';
+  const c = CHUNKS[i];
+  const pop = outBack(seg(t, c.start - 0.04, c.start + 0.08));
+  const spans = c.words.map(w => `<tspan fill="${t >= w.start ? COL[c.speaker] : '#B9B4C8'}">${esc(w.text.replace(/^\.\.\./, '').toUpperCase())}</tspan>`).join(' ');
+  const len = c.words.map(w => w.text).join(' ').length, fit = Math.min(1, 980 / (len * 72 * 0.62));
+  return `<g transform="translate(540,1720) scale(${(0.85 + 0.15 * pop) * fit})">${txt(0, 0, spans, 72, {sw: 16})}</g>`;
+}
+const DEFS = `<defs>
+<filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0 0.09  0 0 0 0.09 0"/></filter>
+</defs>`;
+function render(f) {
+  const t = f / FPS;
+  const sc = sceneAll(t, f);
+  const [sx, sy] = shake(t);
+  const label = t < 3 ? `<g transform="translate(540,140)"><polygon points="-220,-40 220,-44 226,14 -218,18" fill="${C.INK}"/>${txt(0, 0, 'SQL INJECTION · DEV LIFE', 30, {fill:C.YEL, stroke:false})}</g>`
+    : `<g transform="translate(60,110)"><polygon points="0,-40 420,-44 426,14 0,18" fill="${C.INK}"/>${txt(18, 0, 'SQL INJECTION · DEV LIFE', 28, {fill:C.YEL, stroke:false, anchor:'start'})}</g>`;
+  const cap = captions(t);
+  document.getElementById('s').innerHTML = DEFS +
+    `<g transform="translate(${sx},${sy}) translate(540,960) scale(1.04) translate(-540,-960)">${sc}</g>${label}${cap}<rect width="${W}" height="${H}" filter="url(#grain)"/>`;
+  document.getElementById('turb').setAttribute('seed', 1 + Math.floor(f / 2) % 6);
+}
+window.setFrame = render;
+window.TOTAL = Math.round(TL.duration * FPS);
+</script></body></html>

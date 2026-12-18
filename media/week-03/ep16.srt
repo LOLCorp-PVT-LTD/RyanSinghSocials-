@@ -1,0 +1,39 @@
+1
+00:00:00,130 --> 00:00:00,567
+Ollie.
+
+2
+00:00:00,707 --> 00:00:02,304
+I'm in the admin panel, mate.
+
+3
+00:00:02,534 --> 00:00:03,164
+How?!
+
+4
+00:00:03,424 --> 00:00:04,884
+SQL injection.
+
+5
+00:00:05,594 --> 00:00:08,208
+Don't put raw form data in your queries.
+
+6
+00:00:08,518 --> 00:00:10,178
+This is how they teach us at uni.
+
+7
+00:00:10,329 --> 00:00:11,810
+Isn't your way less secure?
+
+8
+00:00:14,520 --> 00:00:15,108
+Fixed it!
+
+9
+00:00:15,145 --> 00:00:16,660
+I blocked the word SELECT.
+
+10
+00:00:17,020 --> 00:00:18,787
+...Ollie.
