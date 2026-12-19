@@ -19,21 +19,21 @@ SQL injection.
 Don't put raw form data in your queries.
 
 6
-00:00:08,518 --> 00:00:10,178
-This is how they teach us at uni.
+00:00:08,518 --> 00:00:10,724
+Ryan, this is how they teach us at uni.
 
 7
-00:00:10,329 --> 00:00:11,810
+00:00:10,884 --> 00:00:12,249
 Isn't your way less secure?
 
 8
-00:00:14,520 --> 00:00:15,108
+00:00:14,959 --> 00:00:15,547
 Fixed it!
 
 9
-00:00:15,145 --> 00:00:16,660
+00:00:15,584 --> 00:00:17,099
 I blocked the word SELECT.
 
 10
-00:00:17,020 --> 00:00:18,787
+00:00:17,459 --> 00:00:19,226
 ...Ollie.
