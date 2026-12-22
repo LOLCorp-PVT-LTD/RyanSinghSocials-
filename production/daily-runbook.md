@@ -2,6 +2,16 @@
 
 Goal: tomorrow's episode is rendered, hosted and queued on Buffer before tomorrow's first slot (13:00 UK).
 
+## Story first, with a flash-forward hook (Ryan, 22 Dec — overrides older format notes)
+Ryan's note on EP20 v1: "there's no actual story… it just feels like out of context clip". Every episode from now on is a short story, not a string of labelled lines:
+- **Want + obstacles:** Ryan wants one clear thing (ship a button, survive on-call…). 3 obstacles, each caused by the one before. A payoff the story earned.
+- **The hook IS the ending, cut off.** Open on the climax moment (same audio takes as the ending), and cut hard right before the payoff (tape-stop/glitch) to a "N DAYS/HOURS EARLIER" card. No separate POV/hook-text overlay.
+- **Return to the same moment** at the end. Replay the exact same clip, and this time play through to the payoff.
+- **A tag after the payoff** is welcome (EP20: "2,000 YEARS LATER", an old Ryan, the same young PM, the same question, "…Two days… tops."). Use our own title-card art, never a copy of a show's card.
+- At least 2 locations. A day/time chip so viewers can track time. 30–45 s is fine if every beat moves the story.
+- Keep title cards and key text out of the watermark badge's spots (y≈1010 and y≈1556).
+- Reference: `production/ep20/` (v2).
+
 ## Steps
 1. **Repo.** Work in `LOLCorp-PVT-LTD/RyanSinghSocials-` on `main`. Commits are authored by `RyanC0des` (`145003153+LOLCorp-PVT-LTD@users.noreply.github.com`). No co-author or session trailers.
 2. **Pick tomorrow's episode.** From 19 Dec: every sketch follows **"The EP14 pattern" checklist** in `episodes/v5-comedy-first-format.md` (at least 6 of 8 boxes ticked), and the mix is mostly sketches. From 17 Dec (Ryan, 16 Dec): **v6 relatable-first rules** at the top of `episodes/v5-comedy-first-format.md`, and tomorrow's row of its **v6 slate**. In short: a moment the viewer has lived through, the payoff in frame 1 (cold open, no set-up before the first laugh), sketches 12–25 s, incidents ≤ 35 s, news ≤ 25 s, lesson light, human work roles, share line that names a person type. The v6 rules override the v5 rules and every older hook rule below (fear-led opener, answer at 20 s, re-hooks, gag rhythm) wherever they conflict. When the v6 slate runs out, write the next rows from the v6 bench in the same shape (Ryan, 16 Dec: use the bench ideas; don't ask him for stories, but use any he volunteers). The v5 notes that follow still apply where v6 says nothing:
