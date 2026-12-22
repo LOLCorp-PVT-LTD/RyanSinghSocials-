@@ -150,10 +150,10 @@ const WEBS = `<g stroke="#C9CDD8" stroke-width="3" fill="none" opacity="0.8">
   ${[[0, 0, 1, 1], [1080, 0, -1, 1]].map(([x, y, sx, sy]) => `<g transform="translate(${x},${y + 330}) scale(${sx},${sy})">${[0, 1, 2, 3, 4].map(k => `<path d="M0,0 L${260 - k * 40},${k * 60}"/>`).join('')}${[1, 2, 3].map(k => `<path d="M${k * 60},0 Q${k * 50},${k * 40} ${k * 40},${k * 80}"/>`).join('')}</g>`).join('')}
   <g transform="translate(760,1300)">${[0, 1, 2, 3].map(k => `<path d="M-150,${-170 + k * 20} Q0,${-120 + k * 30} 150,${-174 + k * 20}"/>`).join('')}</g></g>`;
 function ycard(t) {
-  return `<rect width="${W}" height="${H}" fill="#0B0A10"/><g transform="translate(540,880) rotate(-3) scale(${pop(t, B.years + 0.1)})">${txt(0, 0, '2,000 YEARS', 120, {fill:C.YEL, sw: 22})}${txt(0, 140, 'LATER', 150, {fill:'#fff', sw: 24})}</g>`;
+  return `<rect width="${W}" height="${H}" fill="#0B0A10"/><g transform="translate(540,640) rotate(-3) scale(${pop(t, B.years + 0.1)})">${txt(0, 0, '2,000 YEARS', 120, {fill:C.YEL, sw: 22})}${txt(0, 140, 'LATER', 150, {fill:'#fff', sw: 24})}</g>`;
 }
 function card(t) {
-  return `<rect width="${W}" height="${H}" fill="#0B0A10"/><g transform="translate(540,900) scale(${pop(t, B.cut + 0.45)})">${txt(0, 0, '◀◀', 90, {fill:'#9FD3FF', stroke:false})}${txt(0, 130, '19 DAYS', 120, {fill:'#fff', stroke:false})}${txt(0, 250, 'EARLIER', 120, {fill:C.YEL, stroke:false})}</g>`;
+  return `<rect width="${W}" height="${H}" fill="#0B0A10"/><g transform="translate(540,620) scale(${pop(t, B.cut + 0.45)})">${txt(0, 0, '◀◀', 90, {fill:'#9FD3FF', stroke:false})}${txt(0, 130, '19 DAYS', 120, {fill:'#fff', stroke:false})}${txt(0, 250, 'EARLIER', 120, {fill:C.YEL, stroke:false})}</g>`;
 }
 function question(t) {
   if (t < B.q) return '';
