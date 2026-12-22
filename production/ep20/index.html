@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>text{font-variant-ligatures:none;font-feature-settings:'calt' 0,'liga' 0}html,body{margin:0;background:#141018;overflow:hidden}svg{display:block}</style>
+</head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../../characters/ryan/ryan.js"></script>
+<script src="../../characters/grill/grill.js"></script>
+<script>
+// EP20 "Two days, tops" (EP14-pattern sketch: the estimate). Villain = the PM from EP14 (and the estimate).
+const FPS = 24, W = 1080, H = 1920;
+const TL = window.TL;
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const B = TL.beats;
+const C = { INK:'#141018', PAPER:'#F3E9D2', NIGHT:'#1B2238', NIGHT2:'#232B47', RED:'#E8412C', YEL:'#FFD23F', LIME:'#B6FF3B',
+  PINK:'#FF9CC2', GREEN:'#3FBF6F', LAMP:'#FFE9A8', STEEL:'#5A6378', STEEL2:'#3E4558', SKIN:'#C98B62' };
+const MONO = "JetBrains Mono, DejaVu Sans Mono, monospace";
+const SANS = "Inter Display, Inter, sans-serif";
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = x => 1 - Math.pow(1 - x, 3);
+const outBack = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const step2 = t => Math.floor(t * FPS / 2) * 2 / FPS;
+const isTag = w => w.tag || /^\[|\]$/.test(w.text);
+const wordAt = (id, t) => L[id].words.find(w => !isTag(w) && t >= w.start && t <= w.end + 0.02);
+function talk(id, f, t) {
+  if (!L[id] || t < L[id].start || t > L[id].end || !wordAt(id, t)) return 0;
+  return [2, 1, 2, 1, 0, 2][Math.floor(f / 2) % 6];
+}
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const txt = (x, y, s, size, o = {}) =>
+  `<text x="${x}" y="${y}" font-family="${o.font||SANS}" font-weight="${o.weight||900}" font-size="${size}" fill="${o.fill||C.PAPER}" ${o.stroke!==false?`stroke="${o.stroke||C.INK}" stroke-width="${o.sw||Math.round(size/5)}" paint-order="stroke" stroke-linejoin="round"`:''} text-anchor="${o.anchor||'middle'}" ${o.extra||''}>${s}</text>`;
+const quad = (x, y, w, h, fill, sw = 7, j = 4) =>
+  `<polygon points="${x},${y + j * 0.3} ${x + w},${y} ${x + w + j * 0.4},${y + h} ${x - j * 0.2},${y + h - j * 0.2}" fill="${fill}" stroke="${C.INK}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+
+
+
+
+
+
+// the PM: Ms. Grill's rig, recoloured, with a lanyard
+G.BLAZER = '#D2457A'; G.BLAZER_SH = '#A8325F'; G.HAIR = '#7A3B1E'; G.LIP = '#B8325A';
+const pm = (x, y, s, e, tk, rot = 0) => `<g transform="translate(${x},${y}) scale(${s}) rotate(${rot})">${grillBody()}
+  <path d="M-50,262 L0,430 L50,262" fill="none" stroke="#3FA8FF" stroke-width="10"/>
+  <g transform="translate(0,470) rotate(-4)"><rect x="-62" y="-40" width="124" height="84" rx="8" fill="#fff" stroke="${C.INK}" stroke-width="6"/>${txt(0, 18, 'PM', 46, {fill:C.INK, stroke:false})}</g>
+  ${grillHead(e, tk)}</g>`;
+const pop = (t, a) => outBack(seg(t, a - 0.1, a + 0.2));
+const FLASH = t => t >= B.rewind && t < B.now;
+function day(t) {
+  if (!FLASH(t)) return 19;
+  if (t < B.lib) return 1;
+  if (t < B.docs) return 3;
+  if (t < B.xmas) return 8;
+  return 14;
+}
+function calendar(t) {
+  const d = day(t);
+  const flips = [B.lib, B.docs, B.xmas, B.now].reduce((a, at) => a + (t >= at && t < at + 0.25 ? 1 - seg(t, at, at + 0.25) : 0), 0);
+  return `<g transform="translate(250,700) rotate(-3)"><polygon points="-170,-190 170,-194 176,190 -166,194" fill="#fff" stroke="${C.INK}" stroke-width="9"/>
+   <polygon points="-170,-190 170,-194 172,-110 -168,-106" fill="${C.RED}" stroke="${C.INK}" stroke-width="7"/>${txt(0, -134, 'SPRINT', 46, {fill:'#fff', stroke:false})}
+   <circle cx="-90" cy="-196" r="14" fill="${C.STEEL}" stroke="${C.INK}" stroke-width="5"/><circle cx="90" cy="-198" r="14" fill="${C.STEEL}" stroke="${C.INK}" stroke-width="5"/>
+   <g transform="scale(1,${1 - 0.8 * flips})">${txt(0, 20, 'DAY', 52, {fill:C.INK, stroke:false})}${txt(0, 150, String(d), 150, {fill:d > 2 ? C.RED : C.INK, stroke:false})}</g>
+   ${d >= 14 ? `<path d="M-176,-100 Q-90,-60 0,-104 Q90,-60 178,-104" fill="none" stroke="${C.GREEN}" stroke-width="14"/><circle cx="-90" cy="-74" r="10" fill="${C.YEL}"/><circle cx="90" cy="-74" r="10" fill="${C.RED}"/>` : ''}</g>`;
+}
+function counter(t) {
+  const d = day(t);
+  const bump = [B.lib, B.docs, B.xmas, B.now].reduce((a, at) => a + (t >= at && t < at + 0.3 ? 1 - seg(t, at, at + 0.3) : 0), 0);
+  return `<g transform="translate(760,680) rotate(2) scale(${1 + 0.15 * bump})"><polygon points="-230,-120 230,-124 234,116 -226,120" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="8"/>
+   ${txt(0, -64, 'ESTIMATE: 2 DAYS', 40, {fill:C.INK, stroke:false})}<path d="M-200,-38 L200,-40" stroke="${C.INK}" stroke-width="5"/>
+   ${txt(0, 20, 'ACTUAL:', 40, {fill:'#6B6478', stroke:false})}${txt(0, 92, 'DAY ' + d, 70, {fill:d > 2 ? C.RED : C.GREEN, stroke:false})}</g>`;
+}
+function cups(t) {   // one coffee cup per few days: the background sight gag
+  const n = Math.min(9, Math.ceil(day(t) / 2));
+  let s = '';
+  for (let k = 0; k < n; k++) {
+    const x = 22 + (k % 3) * 56 - Math.floor(k / 3) * 8, y = 1478 - Math.floor(k / 3) * 70;
+    s += `<g transform="translate(${x},${y}) rotate(${(k * 37) % 9 - 4})"><polygon points="-24,-64 24,-64 18,0 -18,0" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="5"/><rect x="-24" y="-46" width="48" height="16" fill="${C.RED}"/></g>`;
+  }
+  return s;
+}
+const ryan = (x, y, s, e, tk, rot = 0) => `<g transform="translate(${x},${y}) scale(${s}) rotate(${rot})"><g transform="translate(0,-34)">${body()}</g>${head(e, tk)}</g>`;
+function stage(t) {
+  const flash = FLASH(t);
+  return `<rect width="${W}" height="${H}" fill="${flash ? '#2A3550' : '#1E2A3A'}"/>
+   <rect x="0" y="0" width="${W}" height="1330" fill="${flash ? '#2F3B58' : '#243247'}"/>
+   <polygon points="0,1330 ${W},1318 ${W},${H} 0,${H}" fill="#2C3A4E" stroke="${C.INK}" stroke-width="8"/>`;
+}
+function desk() {
+  return `<polygon points="-20,1490 1100,1480 1100,1920 -20,1920" fill="#7A4E2D" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+   <polygon points="-20,1490 1100,1480 1100,1526 -20,1534" fill="#93623A" stroke="${C.INK}" stroke-width="7"/>
+   <g transform="translate(760,1470)"><polygon points="-150,-170 150,-174 156,0 -146,4" fill="${C.INK}"/><rect x="-136" y="-158" width="278" height="146" fill="#3E6E8E"/>
+     <polygon points="-180,0 180,-4 196,26 -196,30" fill="${C.STEEL}" stroke="${C.INK}" stroke-width="7" stroke-linejoin="round"/></g>`;
+}
+function shake(t) {
+  let x = 0, y = 0;
+  for (const [at, amp] of [[0.02, 14], [B.lib, 8], [B.docs, 10], [B.xmas, 16], [B.now, 10]]) {
+    const d = t - at; if (d < 0 || d > 0.5) continue;
+    const a = amp * Math.exp(-d * 9);
+    x += a * Math.sin(d * 95); y += a * Math.cos(d * 77);
+  }
+  return [x, y];
+}
+function rewindFx(t) {
+  if (t < B.rewind || t > B.rewind + 0.5) return '';
+  const k = seg(t, B.rewind, B.rewind + 0.5);
+  let s = `<rect width="${W}" height="${H}" fill="#fff" opacity="${0.35 * (1 - k)}"/>`;
+  for (let j = 0; j < 7; j++) { const y = ((j * 311 + t * 4000) % H); s += `<rect x="0" y="${y}" width="${W}" height="${10 + j * 3}" fill="#fff" opacity="0.25"/>`; }
+  return s;
+}
+function chip(t) {
+  const c = (label, col, a) => `<g transform="translate(540,1080) rotate(-1.5) scale(${pop(t, a)})"><polygon points="-240,-44 240,-48 244,40 -236,44" fill="${C.INK}"/>${txt(0, 16, label, 44, {fill:col, stroke:false})}</g>`;
+  if (FLASH(t) && t < B.rewind + 1.8) return c('◀◀ DAY 1', '#9FD3FF', B.rewind + 0.1);
+  if (t >= B.now && t < L.P2.start + 0.6) return c('DAY 19: DONE ✓', C.LIME, B.now + 0.05);
+  return '';
+}
+function question(t) {
+  if (t < B.q) return '';
+  const k = pop(t, B.q + 0.1);
+  const opt = (x, label, fill, fs = 30) => `<g transform="translate(${x},84)"><polygon points="-122,-38 122,-42 126,34 -118,38" fill="${fill}" stroke="${C.INK}" stroke-width="6"/>${txt(0, 11, label, fs, {stroke:false})}</g>`;
+  return `<g transform="translate(540,700) rotate(-1.5) scale(${k})"><polygon points="-410,-175 410,-181 416,200 -404,206" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+    ${txt(0, -118, 'YOUR TURN', 42, {fill:'#C2185B', stroke:false})}
+    ${txt(0, -62, 'Your worst estimate:', 46, {fill:C.INK, stroke:false})}${txt(0, -8, 'how many times over?', 46, {fill:C.INK, stroke:false})}
+    ${opt(-265, '2×', '#5FA88A', 40)}${opt(0, '5×', '#D9963A', 40)}${opt(265, "DON'T ASK", C.RED)}
+    ${txt(0, 168, 'Send this to whoever asks for estimates', 30, {fill:'#3A3346', stroke:false, weight: 800})}</g>`;
+}
+function scene(t, f) {
+  const flash = FLASH(t);
+  const rt = ['R0', 'R1', 'R2', 'R3'].reduce((a, id) => a || talk(id, f, t), 0);
+  const pt = ['P1', 'P2'].reduce((a, id) => a || talk(id, f, t), 0);
+  let rE = 'deadpan';
+  if (flash) rE = t < B.lib ? 'smug' : t < B.docs ? 'neutral' : t < B.xmas ? 'shock' : 'panic';
+  else if (t >= B.now) rE = t < L.R3.start ? 'neutral' : 'smug';
+  const inAt = (a, b) => -300 + 510 * outBack(seg(t, a - 0.2, a + 0.15)) - 510 * seg(t, b, b + 0.4);
+  let px = -300;
+  if (flash && t < L.R1.end + 0.6) px = inAt(L.P1.start, L.R1.end + 0.2);
+  else if (t >= L.P2.start - 0.4) px = inAt(L.P2.start - 0.2, 99);
+  const hook = t < B.rewind;
+  const xmasHat = flash && t >= B.xmas;
+  return `${stage(t)}${calendar(t)}${counter(t)}
+   ${pm(px, 1165, 0.6, 'smug', pt)}
+   ${ryan(400, 1300, 0.95, rE, rt, 0)}
+   ${xmasHat ? `<g transform="translate(400,1300) scale(0.95)"><path d="M-120,-150 Q-40,-300 90,-250 L120,-150 Z" fill="${C.RED}" stroke="${C.INK}" stroke-width="8" stroke-linejoin="round"/><rect x="-134" y="-170" width="268" height="44" rx="20" fill="#fff" stroke="${C.INK}" stroke-width="7"/><circle cx="96" cy="-252" r="24" fill="#fff" stroke="${C.INK}" stroke-width="6"/></g>` : ''}
+   ${desk()}${cups(t)}
+   ${hook ? `<g transform="translate(540,250) rotate(-2) scale(${outBack(seg(t, 0, 0.25))})">${txt(0, 0, 'POV:', 76, {fill:'#fff', sw: 18})}${txt(0, 92, 'YOUR ESTIMATE', 84, {fill:C.YEL, sw: 20})}</g>` : ''}
+   ${chip(t)}${question(t)}${rewindFx(t)}`;
+}
+function sceneAll(t, f) { return scene(t, f); }
+const COL = { ryan:C.YEL, pm:'#FF9CC2' };
+const CHUNKS = (() => {
+  const out = [];
+  for (const l of TL.lines) {
+    let cur = null;
+    const ws = [];
+    for (const w0 of l.words.filter(w => !isTag(w))) {
+      const w = { ...w0 };
+      ws.push(w);
+    }
+    for (const w of ws) {
+      if (!cur) cur = { words: [], start: w.start, speaker: l.speaker };
+      cur.words.push(w); cur.end = w.end;
+      if (cur.words.length >= 3 || /[.?!,]$/.test(w.text)) { out.push(cur); cur = null; }
+    }
+    if (cur) out.push(cur);
+  }
+  return out;
+})();
+function captions(t) {
+  const i = CHUNKS.findIndex((c, k) => t >= c.start - 0.04 && t < (CHUNKS[k + 1] ? Math.min(CHUNKS[k + 1].start - 0.04, c.end + 0.6) : c.end + 0.6));
+  if (i < 0) return '';
+  const c = CHUNKS[i];
+  const pop = outBack(seg(t, c.start - 0.04, c.start + 0.08));
+  const spans = c.words.map(w => `<tspan fill="${t >= w.start ? COL[c.speaker] : '#B9B4C8'}">${esc(w.text.replace(/^\.\.\./, '').toUpperCase())}</tspan>`).join(' ');
+  const len = c.words.map(w => w.text).join(' ').length, fit = Math.min(1, 980 / (len * 72 * 0.62));
+  return `<g transform="translate(540,1720) scale(${(0.85 + 0.15 * pop) * fit})">${txt(0, 0, spans, 72, {sw: 16})}</g>`;
+}
+const DEFS = `<defs>
+<filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0 0.09  0 0 0 0.09 0"/></filter>
+</defs>`;
+function render(f) {
+  const t = f / FPS;
+  const sc = sceneAll(t, f);
+  const [sx, sy] = shake(t);
+  const label = t < 3 ? `<g transform="translate(540,140)"><polygon points="-190,-40 190,-44 196,14 -188,18" fill="${C.INK}"/>${txt(0, 0, 'ESTIMATES · DEV LIFE', 30, {fill:C.YEL, stroke:false})}</g>`
+    : `<g transform="translate(60,110)"><polygon points="0,-40 340,-44 346,14 0,18" fill="${C.INK}"/>${txt(18, 0, 'ESTIMATES · DEV LIFE', 28, {fill:C.YEL, stroke:false, anchor:'start'})}</g>`;
+  const cap = captions(t);
+  document.getElementById('s').innerHTML = DEFS +
+    `<g transform="translate(${sx},${sy}) translate(540,960) scale(1.04) translate(-540,-960)">${sc}</g>${label}${cap}<rect width="${W}" height="${H}" filter="url(#grain)"/>`;
+  document.getElementById('turb').setAttribute('seed', 1 + Math.floor(f / 2) % 6);
+}
+window.setFrame = render;
+window.TOTAL = Math.round(TL.duration * FPS);
+</script></body></html>
