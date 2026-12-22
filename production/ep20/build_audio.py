@@ -69,15 +69,24 @@ def tighten(audio, words, cap, keep_tags=(), cut_after=None, skip=0, drop=()):
     return np.concatenate(parts), out_words
 
 # (id, speaker, take, tempo, cap, extra)
+# v2 story cut (Ryan, 22 Dec): the opening IS the ending, cut off right before the payoff; it replays in full at the end.
+NAN, DONE = 'D2EY5Dj5RGhWbLXkDVVa', 'r7Rc7bOaBDnNmFNOi62s'
 LINES = [
-    ('R0', 'ryan', 'Qc0PProsKJBZiWPsE2Nn', 1.0, 0.2, {}),     # cold open = end state (day 19)
-    ('P1', 'pm',   'Po6vbsSWakSMEZc41oyj', 1.06, 0.14, {}),
-    ('R1', 'ryan', 'QQgtAf0yvvbiJ1Ul4d1R', 1.0, 0.16, {}),
-    ('R2', 'ryan', 'XmoQWVmtRZGwJQBiFZ1E', 1.04, 0.22, {}),
-    ('P2', 'pm',   'aZIXKweJRJGNFZKgKSFy', 1.06, 0.16, {}),
-    ('R3', 'ryan', 'o81qPh7igT40ShLajVxu', 1.0, 0.2, {}),
+    ('N1h', 'nan',  NAN,  1.05, 0.16, {}),
+    ('R1h', 'ryan', DONE, 1.05, 0.16, {'cut_after': 5}),   # "...It's nearly..." CUT
+    ('P1',  'pm',   'KPV25o19A9DJ1J2W8Bgg', 1.05, 0.14, {}),
+    ('R2',  'ryan', 'QQgtAf0yvvbiJ1Ul4d1R', 1.0, 0.16, {}),
+    ('R3',  'ryan', 'l7sD599zvuOCOKX3ODJP', 1.08, 0.25, {}),
+    ('R4',  'ryan', 'Zqglv7A5lqtpkJxicjQG', 1.05, 0.22, {}),
+    ('R5',  'ryan', 'IN3x9NCucsx35y6IysJJ', 1.0, 0.2, {}),
+    ('N1',  'nan',  NAN,  1.05, 0.16, {}),                 # same moment again...
+    ('R1',  'ryan', DONE, 1.05, 0.16, {}),                 # ...and this time it plays through
+    ('P2',  'pm',   'VcogfB0pIfyl025zt0Lo', 1.07, 0.16, {}),
+    ('R6',  'ryan', 'o81qPh7igT40ShLajVxu', 1.0, 0.2, {}),
+    ('P1x', 'pm',   'KPV25o19A9DJ1J2W8Bgg', 1.05, 0.14, {}),   # 2,000 years later: same PM, same line
+    ('R7',  'ryan', '8H1uwvYrJZm1XVa37FCN', 1.0, 0.3, {}),     # old Ryan, same answer
 ]
-GAP_BEFORE = {'R0': 0.1, 'P1': 1.5, 'R1': 0.3, 'R2': 0.6, 'P2': 1.2, 'R3': 0.9}
+GAP_BEFORE = {'N1h': 0.1, 'R1h': 0.12, 'P1': 1.5, 'R2': 0.25, 'R3': 0.55, 'R4': 0.5, 'R5': 0.45, 'N1': 1.1, 'R1': 0.12, 'P2': 1.2, 'R6': 0.7, 'P1x': 2.6, 'R7': 0.5}
 vo = np.zeros(int(DUR * SR), np.float32)
 timeline, t = [], 0.0
 for lid, spk, gid, tempo, cap, extra in LINES:
@@ -144,12 +153,17 @@ def pop():
 def wd(lid, word):
     return next(w for w in L[lid]['words'] if not w.get('tag') and w['text'].strip('".,?!—').lower().startswith(word.lower()))
 T = {}
-T['rewind'] = L['P1']['start'] - 0.45
-T['lib'] = wd('R2', 'Old')['start']
-T['docs'] = wd('R2', 'Missing')['start']
-T['xmas'] = wd('R2', 'Christmas')['start']
-T['now'] = L['R2']['end'] + 0.35            # back to day 19, ticket done
-T['q'] = L['P2']['end'] + 0.1               # question card, then the punchline
+T['cut'] = L['R1h']['end'] + 0.05
+T['day1'] = L['P1']['start'] - 0.25
+T['code'] = L['R3']['start'] - 0.1
+T['slack'] = L['R4']['start'] - 0.15
+T['e404'] = L['R5']['start'] - 0.1
+T['xmas'] = L['N1']['start'] - 0.5
+T['done'] = wd('R1', 'done')['start']
+T['ping'] = L['P2']['start'] - 0.3
+T['years'] = L['R6']['end'] + 0.45
+T['old'] = L['P1x']['start'] - 0.7
+T['q'] = L['P1x']['end'] + 0.1
 T['end'] = DUR
 def keys(d):  # fast typing
     out = np.zeros(int(d * SR), np.float32)
@@ -161,14 +175,32 @@ def poweroff():
     d = 0.35; n = int(d * SR); f = np.linspace(1200, 80, n)
     return np.sin(2 * np.pi * np.cumsum(f) / SR).astype(np.float32) * env(n, 0.002, 0.15) * 0.4
 
-put(slam(0.35), 0.02, 0.5); put(whoosh(0.3), 0.0, 0.4)
-sweep = np.sin(2 * np.pi * np.cumsum(np.linspace(1800, 300, int(0.45 * SR))) / SR).astype(np.float32) * env(int(0.45 * SR), 0.01, 0.3) * 0.3
-put(sweep, T['rewind'], 0.8); put(whoosh(0.45), T['rewind'], 0.7)
-for j, k in enumerate(('lib', 'docs', 'xmas')):
-    put(whoosh(0.2), T[k], 0.6); put(tick(), T[k] + 0.03, 0.7); put(blip(520 + 180 * j), T[k] + 0.06, 0.8)
-put(whoosh(0.4), T['now'], 0.7); put(glint(), T['now'] + 0.1, 0.7)
+def tapestop(d=0.5):
+    n = int(d * SR); f = np.linspace(400, 30, n)
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.6 + lowpass(noise(d), 3) * 0.3).astype(np.float32) * np.linspace(1, 0, n)
+def ping():
+    d = 0.35; n = int(d * SR)
+    return (tone(1318, d) * env(n, 0.002, 0.08) + np.concatenate([np.zeros(int(0.09 * SR)), tone(1760, d - 0.09) * env(n - int(0.09 * SR), 0.002, 0.1)])).astype(np.float32) * 0.45
+def chime():
+    out = np.zeros(int(0.9 * SR), np.float32)
+    for j, f in enumerate((784, 988, 1175, 1568)):
+        s = tone(f, 0.5) * env(int(0.5 * SR), 0.002, 0.18); i = int(j * 0.08 * SR); out[i:i + len(s)] += s
+    return out * 0.35
+put(keys(1.6), L['N1h']['end'] - 1.2, 0.35)
+put(tapestop(0.55), T['cut'] - 0.05, 0.9)
+put(whoosh(0.4), T['day1'], 0.6)
+put(tick(), T['code'], 0.7); put(blip(520), T['code'] + 0.04, 0.8)
+put(ping(), T['slack'], 0.8)
+put(buzzer(0.4), T['e404'] + 0.1, 0.4)
+put(whoosh(0.5), T['xmas'], 0.7); put(glint(), T['xmas'] + 0.1, 0.5)
+put(keys(1.6), L['N1']['end'] - 1.2, 0.35)
+put(slam(0.3), T['done'], 0.4); put(chime(), T['done'] + 0.05, 0.9); put(pop(), T['done'] + 0.1, 0.8)
+put(ping(), T['ping'], 1.0)
 put(glint(), T['q'], 0.4)
-put(buzzer(0.45), L['R3']['end'] + 0.05, 0.35)
+sting = (tone(98, 1.4) * 0.8 + tone(147, 1.4) * 0.5 + tone(196, 1.4) * 0.3) * env(int(1.4 * SR), 0.01, 0.6)
+put(whoosh(0.5), T['years'] - 0.2, 0.7); put(sting, T['years'], 0.6)
+put(whoosh(0.4), T['old'], 0.6)
+put(buzzer(0.45), L['R7']['end'] + 0.1, 0.3)
 
 bpm = 100; beat = 60 / bpm
 bed = np.zeros_like(vo)
