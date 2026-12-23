@@ -1,0 +1,47 @@
+1
+00:00:00,100 --> 00:00:03,005
+Ryan, eat your dinner before it goes cold!
+
+2
+00:00:03,125 --> 00:00:06,593
+Right. Everything's fixed. Nothing can possibly...
+
+3
+00:00:08,893 --> 00:00:12,928
+Ryan! The Boxing Day sale started early, and checkout's down. Quick fix?
+
+4
+00:00:13,228 --> 00:00:14,828
+It's Christmas Day.
+
+5
+00:00:15,278 --> 00:00:17,129
+Nan, what's the Wi-Fi password?
+
+6
+00:00:17,379 --> 00:00:20,148
+It's on the back of the router, Ryan. Behind the tree.
+
+7
+00:00:22,248 --> 00:00:24,538
+I'm just borrowing this plug for the lights!
+
+8
+00:00:24,638 --> 00:00:25,848
+Nan, no!
+
+9
+00:00:29,048 --> 00:00:31,953
+Ryan, eat your dinner before it goes cold!
+
+10
+00:00:32,073 --> 00:00:36,561
+Right. Everything's fixed. Nothing can possibly... go wrong now.
+
+11
+00:00:38,061 --> 00:00:40,430
+Is that your little beeper again, Ryan?
+
+12
+00:00:40,830 --> 00:00:42,060
+...Merry Christmas.
