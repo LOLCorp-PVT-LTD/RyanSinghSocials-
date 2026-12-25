@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>text{font-variant-ligatures:none;font-feature-settings:'calt' 0,'liga' 0}html,body{margin:0;background:#141018;overflow:hidden}svg{display:block}</style>
+</head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../../characters/ryan/ryan.js"></script>
+<script src="../../characters/zara/zara.js"></script>
+<script>
+// EP23 "How it went down: AWS S3 2017" (story-first + flash-forward hook). 2017 facts only from AWS's summary (aws.amazon.com/message/41926/).
+const FPS = 24, W = 1080, H = 1920;
+const TL = window.TL;
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const B = TL.beats;
+const C = { INK:'#141018', PAPER:'#F3E9D2', NIGHT:'#1B2238', NIGHT2:'#232B47', RED:'#E8412C', YEL:'#FFD23F', LIME:'#B6FF3B',
+  PINK:'#FF9CC2', GREEN:'#3FBF6F', LAMP:'#FFE9A8', STEEL:'#5A6378', STEEL2:'#3E4558', SKIN:'#C98B62' };
+const MONO = "JetBrains Mono, DejaVu Sans Mono, monospace";
+const SANS = "Inter Display, Inter, sans-serif";
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = x => 1 - Math.pow(1 - x, 3);
+const outBack = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const step2 = t => Math.floor(t * FPS / 2) * 2 / FPS;
+const isTag = w => w.tag || /^\[|\]$/.test(w.text);
+const wordAt = (id, t) => L[id].words.find(w => !isTag(w) && t >= w.start && t <= w.end + 0.02);
+function talk(id, f, t) {
+  if (!L[id] || t < L[id].start || t > L[id].end || !wordAt(id, t)) return 0;
+  return [2, 1, 2, 1, 0, 2][Math.floor(f / 2) % 6];
+}
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const txt = (x, y, s, size, o = {}) =>
+  `<text x="${x}" y="${y}" font-family="${o.font||SANS}" font-weight="${o.weight||900}" font-size="${size}" fill="${o.fill||C.PAPER}" ${o.stroke!==false?`stroke="${o.stroke||C.INK}" stroke-width="${o.sw||Math.round(size/5)}" paint-order="stroke" stroke-linejoin="round"`:''} text-anchor="${o.anchor||'middle'}" ${o.extra||''}>${s}</text>`;
+const quad = (x, y, w, h, fill, sw = 7, j = 4) =>
+  `<polygon points="${x},${y + j * 0.3} ${x + w},${y} ${x + w + j * 0.4},${y + h} ${x - j * 0.2},${y + h - j * 0.2}" fill="${fill}" stroke="${C.INK}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+
+
+
+
+
+
+const pop = (t, a) => outBack(seg(t, a - 0.1, a + 0.2));
+// Story-first: the opening is the ending (Boxing Day, 10:15), cut at "Ryan, wait!"; it replays and plays through at the end.
+const OFFICE = t => t < B.cut + 0.35 || t >= B.back;
+const CARD = t => t >= B.cut + 0.35 && t < B.flash;
+const FLASH = t => t >= B.flash && t < B.back;
+const ryan = (x, y, s, e, tk) => `<g transform="translate(${x},${y}) scale(${s})"><g transform="translate(0,-34)">${body()}</g>${head(e, tk)}</g>`;
+const zara = (x, y, s, e, tk, arm = 0) => `<g transform="translate(${x},${y}) scale(${s})">${zaraBody()}${arm ? zaraArm(-1, arm) : ''}${zaraHead(e, tk)}</g>`;
+const anyTalk = (ids, f, t) => ids.reduce((a, id) => a || talk(id, f, t), 0);
+function chip(t) {
+  if (CARD(t)) return '';
+  const lab = OFFICE(t) ? '10:15 · BOXING DAY' : t < B.fixed ? '9:37 AM PST · 28 FEB 2017' : '1:54 PM PST · 28 FEB 2017';
+  const at = OFFICE(t) ? (t < B.cut ? 0.05 : B.back) : t < B.fixed ? B.flash : B.fixed;
+  const red = FLASH(t) && t < B.fixed;
+  return `<g transform="translate(540,250) rotate(-1.5) scale(${pop(t, at + 0.1)})"><polygon points="-330,-50 330,-54 334,46 -326,50" fill="${red ? C.RED : C.PAPER}" stroke="${C.INK}" stroke-width="8"/>${txt(0, 17, lab, 48, {fill:red ? '#fff' : C.INK, stroke:false})}</g>`;
+}
+// --- the office (Ray's Bakes, back room) ---
+function dashboard(t) {
+  const hot = t >= B.twenty && t < B.q, blink = Math.floor(t * 4) % 2;
+  return `<g transform="translate(540,640) rotate(-1)"><polygon points="-400,-230 400,-236 406,230 -394,236" fill="${C.INK}" stroke="${C.INK}" stroke-width="9"/><rect x="-372" y="-206" width="744" height="414" fill="#20314F"/>
+    ${txt(0, -140, "RAY'S BAKES · SERVERS", 40, {fill:'#9FD3FF', stroke:false})}
+    ${txt(-330, -50, 'RUNNING', 46, {fill:'#fff', stroke:false, anchor:'start'})}${txt(330, -50, '24', 64, {fill:C.LIME, stroke:false, anchor:'end', font:MONO})}
+    ${txt(-330, 60, 'REMOVE', 46, {fill:'#fff', stroke:false, anchor:'start'})}
+    <rect x="130" y="-2" width="200" height="90" rx="10" fill="${hot && blink ? C.RED : '#fff'}" stroke="${hot ? C.RED : C.INK}" stroke-width="${hot ? 10 : 5}"/>${txt(230, 70, '20', 68, {fill:hot && blink ? '#fff' : C.INK, stroke:false, font:MONO})}
+    <polygon points="-140,120 140,116 144,180 -136,184" fill="${C.RED}" stroke="${C.INK}" stroke-width="6"/>${txt(0, 166, 'REMOVE NOW', 40, {fill:'#fff', stroke:false})}
+    ${hot ? `<ellipse cx="230" cy="44" rx="150" ry="80" fill="none" stroke="${C.YEL}" stroke-width="10" transform="rotate(-6 230 44)"/>` : ''}</g>`;
+}
+function office(t, f) {
+  const back = t >= B.back;
+  let s = `<rect width="${W}" height="${H}" fill="#6B4A3A"/>${[0,1,2,3,4,5,6].map(k => `<rect x="${k * 160 + 40}" y="0" width="16" height="1400" fill="#5E3F31"/>`).join('')}`;
+  // flour sacks + a leftover tin on a shelf (sight gag: the mince pies are gone too)
+  s += `<polygon points="40,1000 260,996 262,1012 38,1016" fill="#3B2A22"/>${[60,130].map(x => `<g transform="translate(${x},930)"><polygon points="0,0 60,-4 64,66 -2,70" fill="#EDE3CC" stroke="${C.INK}" stroke-width="5"/>${txt(32, 44, 'FLOUR', 16, {fill:C.INK, stroke:false})}</g>`).join('')}
+    <g transform="translate(220,960)"><rect x="-30" y="-30" width="60" height="62" rx="8" fill="${C.RED}" stroke="${C.INK}" stroke-width="5"/>${txt(0, 6, 'EMPTY', 13, {fill:'#fff', stroke:false})}</g>`;
+  s += dashboard(t);
+  const rt = anyTalk(back ? ['R1', 'R2', 'R3'] : ['R1h'], f, t), zt = anyTalk(back ? ['Z1', 'Z8'] : ['Z1h'], f, t);
+  let rE = 'smug';
+  if (back && t >= L.Z1.start) rE = t < B.twenty ? 'neutral' : t < B.two ? 'shock' : t < L.Z8.start ? 'panic' : 'deadpan';
+  else if (!back && t >= L.Z1h.start) rE = 'shock';
+  s += ryan(330, 1330, 1.05, rE, rt);
+  const zin = back ? 1 : outCubic(seg(t, L.Z1h.start - 0.3, L.Z1h.start + 0.1));
+  const zE = back && t >= L.Z8.start ? 'smug' : back && t >= B.two ? 'deadpan' : 'pained';
+  if (zin > 0) s += zara(1300 - 450 * zin, 1150, 0.95, zE, zt, t < (back ? L.Z1.end : 99) ? 40 : 0);
+  // desk + laptop in front
+  s += `<polygon points="-20,1500 1100,1490 1100,1920 -20,1920" fill="#8A5A3B" stroke="${C.INK}" stroke-width="9"/><polygon points="-20,1500 1100,1490 1100,1530 -20,1538" fill="#A9714C" stroke="${C.INK}" stroke-width="6"/>
+    <g transform="translate(330,1480)"><polygon points="-150,0 150,-4 170,40 -170,44" fill="${C.STEEL}" stroke="${C.INK}" stroke-width="6"/></g>
+    <g transform="translate(640,1512) rotate(4)"><ellipse cx="0" cy="0" rx="70" ry="18" fill="#fff" stroke="${C.INK}" stroke-width="5"/><path d="M-40,-4 Q0,-40 40,-4 Z" fill="#C88A4A" stroke="${C.INK}" stroke-width="5"/>${txt(0, -48, 'LAST MINCE PIE', 18, {fill:C.PAPER, sw:5})}</g>`;
+  return s;
+}
+// --- 28 Feb 2017: a server room (no people drawn; no logos) ---
+const step = (t, at, n, label) => t >= at ? `<g transform="translate(540,360) rotate(1) scale(${pop(t, at + 0.05)})"><polygon points="-380,-40 380,-44 384,34 -376,38" fill="${C.YEL}" stroke="${C.INK}" stroke-width="7"/>${txt(0, 13, n + ' · ' + label, 40, {fill:C.INK, stroke:false})}</g>` : '';
+function flash(t, f) {
+  const down = t >= B.dark && t < B.fixed;
+  let s = `<rect width="${W}" height="${H}" fill="${C.NIGHT}"/><rect y="1380" width="${W}" height="540" fill="${C.NIGHT2}"/>`;
+  // three racks, 6 units each; at B.dark they switch off top to bottom
+  const off = down ? Math.floor(seg(t, B.dark, B.dark + 1.2) * 18) : 0;
+  for (let r = 0; r < 3; r++) {
+    const x = 130 + r * 290;
+    s += `<polygon points="${x},440 ${x + 240},436 ${x + 244},1000 ${x - 4},1004" fill="${C.STEEL2}" stroke="${C.INK}" stroke-width="8"/>`;
+    for (let u = 0; u < 6; u++) {
+      const dead = u * 3 + r < off, y = 470 + u * 88;
+      s += `<rect x="${x + 20}" y="${y}" width="204" height="62" fill="${C.STEEL}" stroke="${C.INK}" stroke-width="5"/>`;
+      for (let l = 0; l < 3; l++) s += `<circle cx="${x + 46 + l * 26}" cy="${y + 31}" r="8" fill="${dead ? '#2B2F3A' : ((f + l * 5 + u * 3 + r) % 11 < 8 ? C.LIME : '#6FAF2A')}"/>`;
+    }
+  }
+  if (down) s += `<rect width="${W}" height="${H}" fill="${C.RED}" opacity="${0.18 * (Math.floor(t * 3) % 2)}"/>`;
+  // Z2-Z4: the playbook clipboard and the one input
+  if (t < B.restart) {
+    const typed = t >= B.enter;
+    s += `<g transform="translate(540,1180) rotate(-2) scale(${pop(t, L.Z3.start + 0.2)})"><polygon points="-300,-120 300,-124 304,150 -296,154" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="8"/><rect x="-60" y="-140" width="120" height="36" rx="8" fill="${C.STEEL}" stroke="${C.INK}" stroke-width="5"/>
+      ${txt(0, -60, 'PLAYBOOK', 38, {fill:C.INK, stroke:false})}${txt(0, 0, 'Remove a FEW servers', 40, {fill:C.INK, stroke:false})}
+      <rect x="-230" y="40" width="460" height="74" rx="8" fill="${typed ? '#FFD9D2' : '#fff'}" stroke="${typed ? C.RED : C.INK}" stroke-width="6"/>${txt(0, 92, typed ? 'INPUT TYPED WRONG' : 'input: ▮', 36, {fill:typed ? C.RED : C.INK, stroke:false, font:MONO})}</g>`;
+  }
+  // Z5: full restart of the two subsystems
+  if (t >= B.restart && t < B.status) {
+    const k = seg(t, B.restart, B.status) * 0.12;
+    const bar = (y, lab) => `${txt(-300, y - 18, lab, 34, {fill:'#fff', stroke:false, anchor:'start'})}<rect x="-300" y="${y}" width="600" height="46" fill="#0B0F1C" stroke="${C.INK}" stroke-width="5"/><rect x="-296" y="${y + 4}" width="${592 * k}" height="38" fill="${C.YEL}"/>`;
+    s += `<g transform="translate(540,1130) scale(${pop(t, B.restart + 0.05)})"><polygon points="-340,-90 340,-94 344,150 -336,154" fill="#2A3352" stroke="${C.INK}" stroke-width="8"/>${bar(-20, 'INDEX (where every file lives)')}${bar(90, 'PLACEMENT (new storage)')}</g>`;
+  }
+  // Z6: the status page couldn't update
+  if (t >= B.status && t < B.fixed) {
+    s += `<g transform="translate(540,1160) rotate(1.5) scale(${pop(t, B.status + 0.1)})"><polygon points="-320,-130 320,-134 324,140 -316,144" fill="#fff" stroke="${C.INK}" stroke-width="8"/>${txt(0, -70, 'STATUS PAGE', 44, {fill:C.INK, stroke:false})}
+      <polygon points="-250,-30 250,-34 254,100 -246,104" fill="${C.RED}" stroke="${C.INK}" stroke-width="6"/>${txt(0, 22, "CAN'T UPDATE", 50, {fill:'#fff', stroke:false})}${txt(0, 76, '(it needed S3 too)', 30, {fill:'#fff', stroke:false})}</g>`;
+  }
+  // Z7: fixed, and the new rule
+  if (t >= B.rule) {
+    s += `<g transform="translate(540,1170) rotate(-1.5) scale(${pop(t, B.rule + 0.05)})"><polygon points="-380,-120 380,-124 384,130 -376,134" fill="${C.LIME}" stroke="${C.INK}" stroke-width="8"/>${txt(0, -54, 'THE FIX', 36, {fill:C.INK, stroke:false})}${txt(0, 10, 'Remove servers slowly', 46, {fill:C.INK, stroke:false})}${txt(0, 74, 'Never below the minimum', 46, {fill:C.INK, stroke:false})}</g>`;
+  }
+  if (t < B.fixed) s += step(t, B.enter, '1', 'ONE INPUT TYPED WRONG') + step(t, B.restart, '2', 'FULL RESTART') + step(t, B.status, '3', 'STATUS PAGE STUCK');
+  s += txt(540, 1470, "Source: AWS's own summary, 28 Feb 2017", 26, {fill:'#9FB3D9', stroke:false, weight:700});
+  return s;
+}
+function card(t) {
+  return `<rect width="${W}" height="${H}" fill="#0B0A10"/><g transform="translate(540,560) scale(${pop(t, B.cut + 0.45)})">${txt(0, 0, '◀◀', 90, {fill:'#9FD3FF', stroke:false})}${txt(0, 140, '28 FEB', 130, {fill:'#fff', stroke:false})}${txt(0, 270, '2017', 130, {fill:C.YEL, stroke:false})}</g>`;
+}
+function question(t) {
+  if (t < B.q) return '';
+  const k = pop(t, B.q + 0.1);
+  const opt = (x, label, fill, fs = 30) => `<g transform="translate(${x},84)"><polygon points="-122,-38 122,-42 126,34 -118,38" fill="${fill}" stroke="${C.INK}" stroke-width="6"/>${txt(0, 11, label, fs, {stroke:false})}</g>`;
+  return `<g transform="translate(540,640) rotate(-1.5) scale(${k})"><polygon points="-410,-175 410,-181 416,200 -404,206" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+    ${txt(0, -118, 'YOUR TURN', 42, {fill:'#C2185B', stroke:false})}
+    ${txt(0, -62, 'Guardrails on risky', 46, {fill:C.INK, stroke:false})}${txt(0, -8, 'commands at your work?', 46, {fill:C.INK, stroke:false})}
+    ${opt(-265, 'YES', '#5FA88A', 38)}${opt(0, 'NO', '#D9963A', 38)}${opt(265, 'WHAT GUARDRAILS', C.RED, 24)}
+    ${txt(0, 168, 'Send this to whoever has prod access', 30, {fill:'#3A3346', stroke:false, weight: 800})}</g>`;
+}
+function shake(t) {
+  let x = 0, y = 0;
+  for (const [at, amp] of [[B.cut, 22], [B.enter, 14], [B.dark + 1.0, 16], [B.twenty, 12]]) {
+    const d = t - at; if (d < 0 || d > 0.5) continue;
+    const a = amp * Math.exp(-d * 9); x += a * Math.sin(d * 95); y += a * Math.cos(d * 77);
+  }
+  return [x, y];
+}
+function scene(t, f) {
+  if (CARD(t)) return card(t);
+  let s = FLASH(t) ? flash(t, f) : office(t, f);
+  if (t >= B.cut && t < B.cut + 0.35) {
+    const k = seg(t, B.cut, B.cut + 0.35);
+    s += `<rect width="${W}" height="${H}" fill="#000" opacity="${0.25 + 0.75 * k}"/>`;
+    for (let j = 0; j < 6; j++) s += `<rect x="0" y="${(j * 331 + f * 97) % H}" width="${W}" height="${14 + j * 6}" fill="#fff" opacity="0.3"/>`;
+  }
+  return s + chip(t) + question(t);
+}
+function wd(id, w) { return L[id].words.find(x => !isTag(x) && x.text.replace(/^[^A-Za-z0-9]+/, '').toLowerCase().startsWith(w.toLowerCase())); }
+function sceneAll(t, f) { return scene(t, f); }
+const COL = { ryan:C.YEL, zara:'#FF9A7A' };
+const CHUNKS = (() => {
+  const out = [];
+  for (const l of TL.lines) {
+    let cur = null;
+    const ws = [];
+    for (const w0 of l.words.filter(w => !isTag(w))) {
+      const w = { ...w0 };
+      ws.push(w);
+    }
+    for (const w of ws) {
+      if (!cur) cur = { words: [], start: w.start, speaker: l.speaker };
+      cur.words.push(w); cur.end = w.end;
+      if (cur.words.length >= 3 || /[.?!,]$/.test(w.text)) { out.push(cur); cur = null; }
+    }
+    if (cur) out.push(cur);
+  }
+  return out;
+})();
+function captions(t) {
+  const i = CHUNKS.findIndex((c, k) => t >= c.start - 0.04 && t < (CHUNKS[k + 1] ? Math.min(CHUNKS[k + 1].start - 0.04, c.end + 0.6) : c.end + 0.6));
+  if (i < 0) return '';
+  const c = CHUNKS[i];
+  const pop = outBack(seg(t, c.start - 0.04, c.start + 0.08));
+  const spans = c.words.map(w => `<tspan fill="${t >= w.start ? COL[c.speaker] : '#B9B4C8'}">${esc(w.text.replace(/^\.\.\./, '').toUpperCase())}</tspan>`).join(' ');
+  const len = c.words.map(w => w.text).join(' ').length, fit = Math.min(1, 980 / (len * 72 * 0.62));
+  return `<g transform="translate(540,1720) scale(${(0.85 + 0.15 * pop) * fit})">${txt(0, 0, spans, 72, {sw: 16})}</g>`;
+}
+const DEFS = `<defs>
+<filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0 0.09  0 0 0 0.09 0"/></filter>
+</defs>`;
+function render(f) {
+  const t = f / FPS;
+  const sc = sceneAll(t, f);
+  const [sx, sy] = shake(t);
+  const label = t < 3 ? `<g transform="translate(540,140)"><polygon points="-210,-40 210,-44 216,14 -208,18" fill="${C.INK}"/>${txt(0, 0, 'AWS S3 OUTAGE 2017', 30, {fill:C.YEL, stroke:false})}</g>`
+    : `<g transform="translate(60,110)"><polygon points="0,-40 370,-44 376,14 0,18" fill="${C.INK}"/>${txt(18, 0, 'AWS S3 OUTAGE 2017', 28, {fill:C.YEL, stroke:false, anchor:'start'})}</g>`;
+  const cap = captions(t);
+  document.getElementById('s').innerHTML = DEFS +
+    `<g transform="translate(${sx},${sy}) translate(540,960) scale(1.04) translate(-540,-960)">${sc}</g>${label}${cap}<rect width="${W}" height="${H}" filter="url(#grain)"/>`;
+  document.getElementById('turb').setAttribute('seed', 1 + Math.floor(f / 2) % 6);
+}
+window.setFrame = render;
+window.TOTAL = Math.round(TL.duration * FPS);
+</script></body></html>

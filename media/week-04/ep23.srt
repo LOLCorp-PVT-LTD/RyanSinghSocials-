@@ -1,0 +1,51 @@
+1
+00:00:00,100 --> 00:00:03,332
+Christmas rush is over. Switching off the spare servers.
+
+2
+00:00:03,482 --> 00:00:04,456
+Ryan, wait!
+
+3
+00:00:05,756 --> 00:00:09,527
+February twenty seventeen. The big AWS S3 outage.
+
+4
+00:00:09,827 --> 00:00:14,201
+The S3 team is fixing a slow billing system. The playbook says: remove a few servers.
+
+5
+00:00:14,501 --> 00:00:17,236
+One input is typed wrong. Way more servers go.
+
+6
+00:00:17,586 --> 00:00:21,176
+Including the ones that track where every file lives. They need a full restart.
+
+7
+00:00:21,576 --> 00:00:24,521
+And the status page couldn't update. It needed S3 too.
+
+8
+00:00:24,921 --> 00:00:29,628
+Fixed just before two PM. Now the tool removes servers slowly, and never below the minimum.
+
+9
+00:00:30,828 --> 00:00:32,363
+Switching off the spare servers.
+
+10
+00:00:32,513 --> 00:00:34,512
+Ryan, wait! Read that number again.
+
+11
+00:00:34,812 --> 00:00:39,002
+Remove… twenty. … I meant two.
+
+12
+00:00:39,452 --> 00:00:43,299
+Guardrails on risky commands? Yes, no, or what guardrails?
+
+13
+00:00:43,649 --> 00:00:45,009
+… I'm counting again.
