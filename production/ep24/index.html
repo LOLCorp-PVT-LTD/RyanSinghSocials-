@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>text{font-variant-ligatures:none;font-feature-settings:'calt' 0,'liga' 0}html,body{margin:0;background:#141018;overflow:hidden}svg{display:block}</style>
+</head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../../characters/ryan/ryan.js"></script>
+<script src="../../characters/zara/zara.js"></script>
+<script src="../../characters/grill/grill.js"></script>
+<script>
+// EP24 "The leetcode interview" (story-first + flash-forward hook): the interview vs the actual job.
+const FPS = 24, W = 1080, H = 1920;
+const TL = window.TL;
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const B = TL.beats;
+const C = { INK:'#141018', PAPER:'#F3E9D2', NIGHT:'#1B2238', NIGHT2:'#232B47', RED:'#E8412C', YEL:'#FFD23F', LIME:'#B6FF3B',
+  PINK:'#FF9CC2', GREEN:'#3FBF6F', LAMP:'#FFE9A8', STEEL:'#5A6378', STEEL2:'#3E4558', SKIN:'#C98B62' };
+const MONO = "JetBrains Mono, DejaVu Sans Mono, monospace";
+const SANS = "Inter Display, Inter, sans-serif";
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = x => 1 - Math.pow(1 - x, 3);
+const outBack = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const step2 = t => Math.floor(t * FPS / 2) * 2 / FPS;
+const isTag = w => w.tag || /^\[|\]$/.test(w.text);
+const wordAt = (id, t) => L[id].words.find(w => !isTag(w) && t >= w.start && t <= w.end + 0.02);
+function talk(id, f, t) {
+  if (!L[id] || t < L[id].start || t > L[id].end || !wordAt(id, t)) return 0;
+  return [2, 1, 2, 1, 0, 2][Math.floor(f / 2) % 6];
+}
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const txt = (x, y, s, size, o = {}) =>
+  `<text x="${x}" y="${y}" font-family="${o.font||SANS}" font-weight="${o.weight||900}" font-size="${size}" fill="${o.fill||C.PAPER}" ${o.stroke!==false?`stroke="${o.stroke||C.INK}" stroke-width="${o.sw||Math.round(size/5)}" paint-order="stroke" stroke-linejoin="round"`:''} text-anchor="${o.anchor||'middle'}" ${o.extra||''}>${s}</text>`;
+const quad = (x, y, w, h, fill, sw = 7, j = 4) =>
+  `<polygon points="${x},${y + j * 0.3} ${x + w},${y} ${x + w + j * 0.4},${y + h} ${x - j * 0.2},${y + h - j * 0.2}" fill="${fill}" stroke="${C.INK}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+
+
+
+
+
+
+const pop = (t, a) => outBack(seg(t, a - 0.1, a + 0.2));
+// Story-first: the opening is the ending (day one, 9:00), cut at "Your first big ticket is..."; it replays and plays through.
+const OFFICE = t => t < B.cut + 0.35 || t >= B.back;
+const CARD = t => t >= B.cut + 0.35 && t < B.flash;
+const FLASH = t => t >= B.flash && t < B.back;
+const ryan = (x, y, s, e, tk) => `<g transform="translate(${x},${y}) scale(${s})"><g transform="translate(0,-34)">${body()}</g>${head(e, tk)}</g>`;
+const zara = (x, y, s, e, tk, arm = 0) => `<g transform="translate(${x},${y}) scale(${s})">${zaraBody()}${arm ? zaraArm(-1, arm) : ''}${zaraHead(e, tk)}</g>`;
+const grill = (x, y, s, e, tk) => `<g transform="translate(${x},${y}) scale(${s})">${grillBody()}
+  <path d="M-50,262 L0,430 L50,262" fill="none" stroke="#3FA8FF" stroke-width="10"/>
+  <g transform="translate(0,470) rotate(-4)"><rect x="-90" y="-40" width="180" height="84" rx="8" fill="#fff" stroke="${C.INK}" stroke-width="6"/>${txt(0, 14, 'INTERVIEWER', 26, {fill:C.INK, stroke:false})}</g>${grillHead(e, tk)}</g>`;
+const anyTalk = (ids, f, t) => ids.reduce((a, id) => a || talk(id, f, t), 0);
+function chip(t) {
+  if (CARD(t)) return '';
+  const lab = OFFICE(t) ? 'MON 9:00 · DAY ONE' : 'FINAL INTERVIEW · 14:00';
+  const at = OFFICE(t) ? (t < B.cut ? 0.05 : B.back) : B.flash;
+  return `<g transform="translate(540,250) rotate(-1.5) scale(${pop(t, at + 0.1)})"><polygon points="-330,-50 330,-54 334,46 -326,50" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="8"/>${txt(0, 17, lab, 48, {fill:C.INK, stroke:false})}</g>`;
+}
+// a binary tree: [value, x, y] nodes and edges; k = how much is drawn (0..1), col = ink colour
+const TREE_IN = [[4, 0, -120], [2, -170, 0], [7, 170, 0], [1, -250, 120], [3, -90, 120], [6, 90, 120], [9, 250, 120]];
+const TREE_OUT = [[4, 0, -120], [7, -170, 0], [2, 170, 0], [9, -250, 120], [6, -90, 120], [3, 90, 120], [1, 250, 120]];
+const EDGES = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]];
+function tree(nodes, k, col, fill = '#fff') {
+  const n = Math.ceil(k * nodes.length);
+  let s = EDGES.filter(([a, b]) => b < n).map(([a, b]) => `<path d="M${nodes[a][1]},${nodes[a][2]} L${nodes[b][1]},${nodes[b][2]}" stroke="${col}" stroke-width="7"/>`).join('');
+  for (let i = 0; i < n; i++) s += `<circle cx="${nodes[i][1]}" cy="${nodes[i][2]}" r="40" fill="${fill}" stroke="${col}" stroke-width="7"/>${txt(nodes[i][1], nodes[i][2] + 16, nodes[i][0], 44, {fill:col, stroke:false})}`;
+  return s;
+}
+function office(t, f) {
+  const back = t >= B.back, rev = t >= B.ticket;
+  let s = `<rect width="${W}" height="${H}" fill="#DDE6EA"/>${[0,1,2,3,4,5].map(k => `<rect x="${k * 190 + 20}" y="0" width="12" height="1400" fill="#C9D4DA"/>`).join('')}
+    <g transform="translate(940,900)"><rect x="-40" y="-10" width="80" height="110" fill="#B5643A" stroke="${C.INK}" stroke-width="6"/><path d="M0,-10 Q-60,-120 -20,-170 M0,-10 Q50,-110 30,-180 M0,-10 Q-10,-130 0,-200" stroke="${C.GREEN}" stroke-width="16" fill="none"/></g>`;
+  // the ticket on the big screen
+  s += `<g transform="translate(540,640) rotate(-1)"><polygon points="-400,-230 400,-236 406,230 -394,236" fill="${C.INK}" stroke="${C.INK}" stroke-width="9"/><rect x="-372" y="-206" width="744" height="414" fill="#F7F7FB"/>
+    ${txt(-330, -130, 'TICKET #1', 40, {fill:'#5A6378', stroke:false, anchor:'start'})}${txt(330, -130, 'PRIORITY: HUGE', 30, {fill:C.RED, stroke:false, anchor:'end'})}
+    ${rev ? `${txt(0, -30, 'Change the', 64, {fill:C.INK, stroke:false})}${txt(0, 50, 'button colour', 64, {fill:C.INK, stroke:false})}
+      <g transform="scale(${pop(t, B.ticket + 0.3)})"><rect x="-120" y="96" width="240" height="76" rx="38" fill="#3F7BFF" stroke="${C.INK}" stroke-width="6"/>${txt(0, 148, 'BUY', 40, {fill:'#fff', stroke:false})}</g>`
+      : `${txt(0, 20, 'loading' + '...'.slice(0, 1 + Math.floor(t * 3) % 3), 54, {fill:'#9AA3B8', stroke:false})}`}</g>`;
+  const rt = anyTalk(back ? ['R5', 'R6'] : ['R0'], f, t), zt = anyTalk(back ? ['Z1', 'Z2', 'Q'] : ['Z1h'], f, t);
+  const rE = !back ? 'smug' : t < B.ticket ? 'smug' : t < L.Q.start ? 'deadpan' : 'deadpan';
+  s += ryan(330, 1330, 1.05, rE, rt);
+  const zin = back ? 1 : outCubic(seg(t, L.Z1h.start - 0.4, L.Z1h.start));
+  s += zara(1300 - 450 * zin, 1150, 0.95, t >= B.ticket && t < L.Q.start ? 'smug' : 'deadpan', zt);
+  s += `<polygon points="-20,1500 1100,1490 1100,1920 -20,1920" fill="#9AA9B3" stroke="${C.INK}" stroke-width="9"/><polygon points="-20,1500 1100,1490 1100,1530 -20,1538" fill="#B7C4CC" stroke="${C.INK}" stroke-width="6"/>
+    <g transform="translate(330,1480)"><polygon points="-150,0 150,-4 170,40 -170,44" fill="${C.STEEL}" stroke="${C.INK}" stroke-width="6"/></g>
+    <g transform="translate(640,1466)"><rect x="-60" y="-56" width="120" height="76" rx="8" fill="#fff" stroke="${C.INK}" stroke-width="5"/>${txt(0, -24, 'NEW', 22, {fill:C.INK, stroke:false})}${txt(0, 4, 'STARTER', 22, {fill:C.INK, stroke:false})}</g>`;
+  return s;
+}
+function interview(t, f) {
+  let s = `<rect width="${W}" height="${H}" fill="#3E4A6B"/><rect y="1380" width="${W}" height="540" fill="#323C58"/>`;
+  const onWin = t >= B.window, slide = outCubic(seg(t, B.window - 0.1, B.window + 0.35));
+  // the timer: ten minutes from G1, nine from G2 (the joke: nobody waits for it)
+  const sec = Math.max(0, t < L.G2.end ? 600 - (t - L.G1.end) : 540 - (t - L.G2.end));
+  const timer = `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
+  // whiteboard
+  const draw = t < B.solve ? 0 : t < B.pen ? seg(t, B.solve, B.pen) * 0.72 : 0.72;
+  const dead = t >= B.pen;
+  s += `<g transform="translate(${540 - 1100 * slide},640) rotate(-1)"><polygon points="-410,-240 410,-246 416,240 -404,246" fill="#F4F6F8" stroke="${C.INK}" stroke-width="10"/>
+    <g transform="translate(0,40)">${tree(TREE_IN, draw, dead && t >= B.pen + 0.3 ? '#B9C0C8' : C.INK)}</g>
+    ${txt(-380, -190, 'Reverse this binary tree', 34, {fill:C.INK, stroke:false, anchor:'start', font:SANS})}
+    ${t >= B.perm ? `<path d="M-300,-120 Q-100,40 60,-60 T300,120" stroke="${C.RED}" stroke-width="16" fill="none"/>` : ''}
+    <rect x="250" y="-236" width="150" height="56" fill="${C.INK}"/>${txt(325, -194, timer, 38, {fill:C.LIME, stroke:false, font:MONO})}</g>`;
+  // the window, with the answer drawn on the glass
+  if (slide > 0) {
+    const k = seg(t, B.window + 0.2, B.done);
+    s += `<g transform="translate(${540 + 1100 * (1 - slide)},640) rotate(1)"><polygon points="-410,-240 410,-246 416,240 -404,246" fill="#A9D8F2" stroke="#6B4A3A" stroke-width="16"/><path d="M2,-244 L4,244" stroke="#6B4A3A" stroke-width="12"/>
+      <path d="M-330,-200 L-260,-130 M-300,-210 L-200,-110" stroke="#fff" stroke-width="10" opacity="0.6"/>
+      <g transform="translate(0,40)">${tree(TREE_OUT, k, C.RED, '#E7F4FB')}</g>
+      ${t >= B.done ? `<g transform="translate(300,-170) scale(${pop(t, B.done)})"><circle r="52" fill="${C.LIME}" stroke="${C.INK}" stroke-width="7"/><path d="M-22,0 L-6,18 L24,-18" stroke="${C.INK}" stroke-width="10" fill="none"/></g>` : ''}</g>`;
+  }
+  // people
+  const gt = anyTalk(['G1', 'G2', 'G3'], f, t), rt = anyTalk(['R1', 'R2', 'R3', 'R4'], f, t);
+  s += `<polygon points="-20,1460 520,1452 524,1920 -20,1920" fill="#7A5A44" stroke="${C.INK}" stroke-width="9"/>`;
+  s += grill(260, 1080, 0.62, t >= B.hired ? 'smug' : 'neutral', gt);
+  s += `<polygon points="-20,1470 520,1462 524,1560 -20,1568" fill="#8E6A50" stroke="${C.INK}" stroke-width="8"/>`;
+  const rE = t < B.pen ? 'smug' : t < B.perm ? 'deadpan' : t < B.done ? 'panic' : t < B.hired ? 'shock' : 'smug';
+  s += ryan(790, 1340, 0.95, rE, rt);
+  // the marker in Ryan's hand: black, then red PERMANENT
+  if (t >= B.solve) {
+    const red = t >= B.red;
+    s += `<g transform="translate(860,1250) rotate(-30)"><rect x="-16" y="-80" width="32" height="140" rx="10" fill="${red ? C.RED : C.INK}" stroke="${C.INK}" stroke-width="5"/></g>`;
+  }
+  if (t >= B.perm) s += `<g transform="translate(560,1270) rotate(-6)"><polygon points="-130,-30 130,-34 134,30 -126,34" fill="${C.YEL}" stroke="${C.INK}" stroke-width="6"/>${txt(0, 14, 'PERMANENT', 38, {fill:C.INK, stroke:false})}</g>`;
+  return s;
+}
+function card(t) {
+  return `<rect width="${W}" height="${H}" fill="#0B0A10"/><g transform="translate(540,560) scale(${pop(t, B.cut + 0.45)})">${txt(0, 0, '◀◀', 90, {fill:'#9FD3FF', stroke:false})}${txt(0, 140, '3 WEEKS', 120, {fill:'#fff', stroke:false})}${txt(0, 270, 'EARLIER', 120, {fill:C.YEL, stroke:false})}</g>`;
+}
+function question(t) {
+  if (t < B.q) return '';
+  const k = pop(t, B.q + 0.1);
+  const opt = (x, label, fill, fs = 30) => `<g transform="translate(${x},84)"><polygon points="-180,-38 180,-42 184,34 -176,38" fill="${fill}" stroke="${C.INK}" stroke-width="6"/>${txt(0, 11, label, fs, {stroke:false})}</g>`;
+  return `<g transform="translate(540,640) rotate(-1.5) scale(${k})"><polygon points="-410,-175 410,-181 416,200 -404,206" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+    ${txt(0, -118, 'YOUR TURN', 42, {fill:'#C2185B', stroke:false})}
+    ${txt(0, -62, 'Did your interview', 46, {fill:C.INK, stroke:false})}${txt(0, -8, 'match the job?', 46, {fill:C.INK, stroke:false})}
+    ${opt(-195, 'YES', '#5FA88A', 38)}${opt(195, 'NOT EVEN CLOSE', C.RED, 30)}
+    ${txt(0, 168, 'Send this to someone job hunting', 30, {fill:'#3A3346', stroke:false, weight: 800})}</g>`;
+}
+function shake(t) {
+  let x = 0, y = 0;
+  for (const [at, amp] of [[B.cut, 22], [B.pen + 0.1, 10], [B.perm, 14], [B.ticket, 14]]) {
+    const d = t - at; if (d < 0 || d > 0.5) continue;
+    const a = amp * Math.exp(-d * 9); x += a * Math.sin(d * 95); y += a * Math.cos(d * 77);
+  }
+  return [x, y];
+}
+function scene(t, f) {
+  if (CARD(t)) return card(t);
+  let s = FLASH(t) ? interview(t, f) : office(t, f);
+  if (t >= B.cut && t < B.cut + 0.35) {
+    const k = seg(t, B.cut, B.cut + 0.35);
+    s += `<rect width="${W}" height="${H}" fill="#000" opacity="${0.25 + 0.75 * k}"/>`;
+    for (let j = 0; j < 6; j++) s += `<rect x="0" y="${(j * 331 + f * 97) % H}" width="${W}" height="${14 + j * 6}" fill="#fff" opacity="0.3"/>`;
+  }
+  return s + chip(t) + question(t);
+}
+function wd(id, w) { return L[id].words.find(x => !isTag(x) && x.text.replace(/^[^A-Za-z0-9]+/, '').toLowerCase().startsWith(w.toLowerCase())); }
+function sceneAll(t, f) { return scene(t, f); }
+const COL = { ryan:C.YEL, zara:'#FF9A7A', grill:'#FFB3D1' };
+const CHUNKS = (() => {
+  const out = [];
+  for (const l of TL.lines) {
+    let cur = null;
+    const ws = [];
+    for (const w0 of l.words.filter(w => !isTag(w))) {
+      const w = { ...w0 };
+      ws.push(w);
+    }
+    for (const w of ws) {
+      if (!cur) cur = { words: [], start: w.start, speaker: l.speaker };
+      cur.words.push(w); cur.end = w.end;
+      if (cur.words.length >= 3 || /[.?!,]$/.test(w.text)) { out.push(cur); cur = null; }
+    }
+    if (cur) out.push(cur);
+  }
+  return out;
+})();
+function captions(t) {
+  const i = CHUNKS.findIndex((c, k) => t >= c.start - 0.04 && t < (CHUNKS[k + 1] ? Math.min(CHUNKS[k + 1].start - 0.04, c.end + 0.6) : c.end + 0.6));
+  if (i < 0) return '';
+  const c = CHUNKS[i];
+  const pop = outBack(seg(t, c.start - 0.04, c.start + 0.08));
+  const spans = c.words.map(w => `<tspan fill="${t >= w.start ? COL[c.speaker] : '#B9B4C8'}">${esc(w.text.replace(/^\.\.\./, '').toUpperCase())}</tspan>`).join(' ');
+  const len = c.words.map(w => w.text).join(' ').length, fit = Math.min(1, 980 / (len * 72 * 0.62));
+  return `<g transform="translate(540,1720) scale(${(0.85 + 0.15 * pop) * fit})">${txt(0, 0, spans, 72, {sw: 16})}</g>`;
+}
+const DEFS = `<defs>
+<filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0 0.09  0 0 0 0.09 0"/></filter>
+</defs>`;
+function render(f) {
+  const t = f / FPS;
+  const sc = sceneAll(t, f);
+  const [sx, sy] = shake(t);
+  const label = t < 3 ? `<g transform="translate(540,140)"><polygon points="-210,-40 210,-44 216,14 -208,18" fill="${C.INK}"/>${txt(0, 0, 'CODING INTERVIEW', 30, {fill:C.YEL, stroke:false})}</g>`
+    : `<g transform="translate(60,110)"><polygon points="0,-40 370,-44 376,14 0,18" fill="${C.INK}"/>${txt(18, 0, 'CODING INTERVIEW', 28, {fill:C.YEL, stroke:false, anchor:'start'})}</g>`;
+  const cap = captions(t);
+  document.getElementById('s').innerHTML = DEFS +
+    `<g transform="translate(${sx},${sy}) translate(540,960) scale(1.04) translate(-540,-960)">${sc}</g>${label}${cap}<rect width="${W}" height="${H}" filter="url(#grain)"/>`;
+  document.getElementById('turb').setAttribute('seed', 1 + Math.floor(f / 2) % 6);
+}
+window.setFrame = render;
+window.TOTAL = Math.round(TL.duration * FPS);
+</script></body></html>
