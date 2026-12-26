@@ -1,0 +1,55 @@
+1
+00:00:00,100 --> 00:00:02,946
+Day one. Let's build something huge.
+
+2
+00:00:03,246 --> 00:00:06,788
+Welcome aboard, Ryan! Your first big ticket is...
+
+3
+00:00:08,288 --> 00:00:12,290
+Ryan, reverse this binary tree. On the whiteboard. You've got ten minutes.
+
+4
+00:00:12,590 --> 00:00:15,247
+Easy. Swap left and right, all the way down.
+
+5
+00:00:16,147 --> 00:00:17,715
+...The pen's dead.
+
+6
+00:00:18,015 --> 00:00:19,839
+Use the red one. Nine minutes.
+
+7
+00:00:20,739 --> 00:00:22,655
+This is permanent marker.
+
+8
+00:00:23,055 --> 00:00:26,765
+Fine. Doing it on the window. Left is right, right is left... done!
+
+9
+00:00:27,765 --> 00:00:28,935
+...You're hired.
+
+10
+00:00:30,335 --> 00:00:33,878
+Welcome aboard, Ryan! Your first big ticket is...
+
+11
+00:00:34,178 --> 00:00:35,548
+Change the button colour.
+
+12
+00:00:36,448 --> 00:00:38,348
+I reversed a tree for this.
+
+13
+00:00:38,948 --> 00:00:43,266
+Your turn. Did your interview match the job? Yes, or not even close?
+
+14
+00:00:43,666 --> 00:00:45,086
+...I miss the tree.
