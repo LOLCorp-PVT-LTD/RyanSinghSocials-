@@ -1,0 +1,55 @@
+1
+00:00:00,100 --> 00:00:02,924
+Approved yet? Please say it's approved.
+
+2
+00:00:03,174 --> 00:00:06,163
+Ryan. One last comment. It's important.
+
+3
+00:00:07,563 --> 00:00:10,346
+One quick review, then the long weekend starts.
+
+4
+00:00:10,746 --> 00:00:13,528
+Ryan, nit: rename data to user data.
+
+5
+00:00:13,878 --> 00:00:17,371
+Easy. ...That renamed it in forty files.
+
+6
+00:00:17,821 --> 00:00:20,337
+Nit: that file's too long now. Split it?
+
+7
+00:00:20,687 --> 00:00:24,027
+Split. Now the diff is three thousand lines.
+
+8
+00:00:24,477 --> 00:00:27,398
+Nit: this PR's way too big, Ryan.
+
+9
+00:00:27,598 --> 00:00:28,948
+You made it big!
+
+10
+00:00:30,248 --> 00:00:35,261
+Ryan. One last comment. It's important. Have a lovely weekend.
+
+11
+00:00:35,711 --> 00:00:37,049
+...Is that blocking?
+
+12
+00:00:37,299 --> 00:00:38,609
+It's a nit.
+
+13
+00:00:39,309 --> 00:00:42,329
+Your turn. How many nits did your worst review get?
+
+14
+00:00:42,729 --> 00:00:44,599
+...I've renamed it back.

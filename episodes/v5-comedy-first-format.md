@@ -73,6 +73,18 @@ Notes: Christmas Day is skipped (low reach and it's a holiday; Ryan can override
 
 Moved to the bench: Knight Capital 2012 incident (was Sun 20; numbers only from the SEC order, Oct 2013; use it as the fortnight's incident if there's no better one), try/catch lifeguard (missing `await`), CORS doorman. "Works on my machine" (was Sat 19, moved for Ryan's real story; use it when a sketch slot opens). Re-pitch them as relatable moments before using them (e.g. "the bug was a missing `await` the whole time").
 
+## Slate: Mon 28 Dec to Sun 3 Jan (v6 + story-first, from the bench; written 27 Dec)
+
+| Day | Lane | Working title | Hook (the ending, cut before the payoff) | Story (want → 3 linked obstacles) | Question | Share line |
+|---|---|---|---|---|---|---|
+| Mon 28 | Sketch | "Just nits" | THU 17:55, Ryan begging for an approval. Zara: "Ryan. One last comment. It's important…" CUT → "9 HOURS EARLIER". | Wants one quick review before the long weekend. Nit: rename `data` → renamed in 40 files. Nit: file too long, split it → diff is now 3,000 lines. Nit: "this PR's too big". Back to the hook: "…Have a lovely weekend." "Is that blocking?" "It's a nit." | "How many nits did your worst review get?" (1–5 / 20+ / I stopped counting) | "Send this to whoever leaves 'nit:'" |
+| Tue 29 | Sketch | "Could've been an email" | A 60-minute meeting ends with "so, let's set up a follow-up." CUT → earlier. | Wants to finish one bug before lunch. A "quick sync" invite, then the sync needs a pre-sync, then the pre-sync runs over. | "How many meetings could have been an email this week?" | "Send this to whoever books the 'quick sync'" |
+| Wed 30 | Sketch | "Force push at 6 pm" | 18:00, Ryan's finger over Enter on `--force`. Zara: "Ryan, don't—" CUT. | Wants a clean history before the holiday. A rebase conflict, then a second branch, then the shortcut. Payoff: someone else's work is gone; "git reflog" saves it. | "Ever force-pushed over someone's work?" (no / once / don't ask) | "Send this to whoever force-pushes" |
+| Thu 31 | Sketch (New Year's Eve) | "The missing await" | 23:58, fireworks ready, the error log scrolling. CUT. | Wants to log off for the party. A "random" failure, a retry that hides it, a try/catch that catches nothing. Payoff: one missing `await`, found at 00:00. | "Longest you've hunted a one-word bug?" | "Send this to whoever's debugging tonight" |
+| Fri 1 | — | **No post (New Year's Day)**, same as Christmas Day; Ryan can override. | | | | |
+| Sat 2 | Incident | "How it went down: Knight Capital 2012" | Every fact and number only from the SEC order (Oct 2013), cited on screen. | Old code, a deploy that missed one server, a flag reused for something new. No trading how-to. | "Do your deploys check every server got the new code?" | "Send this to whoever runs deploys" |
+| Sun 3 | Sketch | "The CORS doorman" | The browser bouncer refuses the request at the door. CUT. | Wants the front end to talk to his API. Blocked, tries a random fix, then a worse one. Payoff: the server has to allow the origin. Re-pitch as a relatable moment before making it. | "How long did your first CORS error take?" | "Send this to whoever's fighting CORS today" |
+
 Bench (relatable): "Got a minute?" on Slack at 4:55 on a Friday; reading your own code from six months ago; the estimate vs reality; the 3 am on-call page; the meeting that could have been an email; interview LeetCode vs the actual job; the code review that's only "nit:"; force push at 6 pm; "make it pop".
 
 ---

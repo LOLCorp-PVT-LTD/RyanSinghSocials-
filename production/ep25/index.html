@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>text{font-variant-ligatures:none;font-feature-settings:'calt' 0,'liga' 0}html,body{margin:0;background:#141018;overflow:hidden}svg{display:block}</style>
+</head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../../characters/ryan/ryan.js"></script>
+<script src="../../characters/zara/zara.js"></script>
+<script src="../../characters/grill/grill.js"></script>
+<script>
+// EP25 "Just nits" (story-first + flash-forward hook): one quick review becomes a day of nits.
+const FPS = 24, W = 1080, H = 1920;
+const TL = window.TL;
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const B = TL.beats;
+const C = { INK:'#141018', PAPER:'#F3E9D2', NIGHT:'#1B2238', NIGHT2:'#232B47', RED:'#E8412C', YEL:'#FFD23F', LIME:'#B6FF3B',
+  PINK:'#FF9CC2', GREEN:'#3FBF6F', LAMP:'#FFE9A8', STEEL:'#5A6378', STEEL2:'#3E4558', SKIN:'#C98B62' };
+const MONO = "JetBrains Mono, DejaVu Sans Mono, monospace";
+const SANS = "Inter Display, Inter, sans-serif";
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = x => 1 - Math.pow(1 - x, 3);
+const outBack = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const step2 = t => Math.floor(t * FPS / 2) * 2 / FPS;
+const isTag = w => w.tag || /^\[|\]$/.test(w.text);
+const wordAt = (id, t) => L[id].words.find(w => !isTag(w) && t >= w.start && t <= w.end + 0.02);
+function talk(id, f, t) {
+  if (!L[id] || t < L[id].start || t > L[id].end || !wordAt(id, t)) return 0;
+  return [2, 1, 2, 1, 0, 2][Math.floor(f / 2) % 6];
+}
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const txt = (x, y, s, size, o = {}) =>
+  `<text x="${x}" y="${y}" font-family="${o.font||SANS}" font-weight="${o.weight||900}" font-size="${size}" fill="${o.fill||C.PAPER}" ${o.stroke!==false?`stroke="${o.stroke||C.INK}" stroke-width="${o.sw||Math.round(size/5)}" paint-order="stroke" stroke-linejoin="round"`:''} text-anchor="${o.anchor||'middle'}" ${o.extra||''}>${s}</text>`;
+const quad = (x, y, w, h, fill, sw = 7, j = 4) =>
+  `<polygon points="${x},${y + j * 0.3} ${x + w},${y} ${x + w + j * 0.4},${y + h} ${x - j * 0.2},${y + h - j * 0.2}" fill="${fill}" stroke="${C.INK}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+
+
+
+
+
+
+const pop = (t, a) => outBack(seg(t, a - 0.1, a + 0.2));
+// Story-first: the opening is the ending (THU 17:55), cut at "It's important."; it replays and plays through.
+const CARD = t => t >= B.cut + 0.35 && t < B.flash;
+const FLASH = t => t >= B.flash && t < B.back;
+const KITCHEN = t => FLASH(t) && ((t >= B.n1 && t < B.ren) || (t >= B.n2 && t < B.split) || (t >= B.n3 && t < B.big));
+const ryan = (x, y, s, e, tk) => `<g transform="translate(${x},${y}) scale(${s})"><g transform="translate(0,-34)">${body()}</g>${head(e, tk)}</g>`;
+const zara = (x, y, s, e, tk, arm = 0) => `<g transform="translate(${x},${y}) scale(${s})">${zaraBody()}${arm ? zaraArm(-1, arm) : ''}${zaraHead(e, tk)}</g>`;
+const anyTalk = (ids, f, t) => ids.reduce((a, id) => a || talk(id, f, t), 0);
+function chip(t) {
+  if (CARD(t)) return '';
+  const steps = [[0, 'THU 17:55 · PR #418'], [B.flash, 'THU 09:00'], [B.n1, 'THU 10:40'], [B.n2, 'THU 13:15'], [B.n3, 'THU 16:20'], [B.back, 'THU 17:55 · PR #418']];
+  let at = 0, lab = '';
+  for (const [k, l] of steps) if (t >= k) { at = k; lab = l; }
+  return `<g transform="translate(540,250) rotate(-1.5) scale(${pop(t, at + 0.1)})"><polygon points="-330,-50 330,-54 334,46 -326,50" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="8"/>${txt(0, 17, lab, 48, {fill:C.INK, stroke:false})}</g>`;
+}
+// the PR on Ryan's big screen
+function prScreen(t) {
+  const fl = FLASH(t);
+  let diff = '+12 −3', files = '1 file', st = 'IN REVIEW', stc = '#3F7BFF';
+  if (!fl || t >= B.forty) { diff = '+212 −190'; files = '40 files'; }
+  if (!fl || t >= B.split + 0.6) { diff = '+3,104 −2,987'; files = '41 files'; }
+  if (!fl || t >= B.n1) { st = 'CHANGES REQUESTED'; stc = C.RED; }
+  const nits = !fl ? 3 : t >= B.n3 ? 3 : t >= B.n2 ? 2 : t >= B.n1 ? 1 : 0;
+  const end = t >= B.wknd;
+  let s = `<g transform="translate(540,640) rotate(-1)"><polygon points="-400,-230 400,-236 406,230 -394,236" fill="${C.INK}" stroke="${C.INK}" stroke-width="9"/><rect x="-372" y="-206" width="744" height="414" fill="#F7F7FB"/>
+    ${txt(-340, -140, 'PR #418  Checkout tweak', 40, {fill:C.INK, stroke:false, anchor:'start'})}
+    <g transform="translate(-340,-70)"><rect width="${st.length * 21 + 40}" height="56" rx="28" fill="${stc}"/>${txt(20, 39, st, 30, {fill:'#fff', stroke:false, anchor:'start'})}</g>
+    <g transform="scale(${fl && (Math.abs(t - B.forty) < 0.6 || Math.abs(t - B.split - 0.6) < 0.6) ? 1 + 0.08 * Math.max(0, 1 - Math.min(Math.abs(t - B.forty), Math.abs(t - B.split - 0.6)) * 2) : 1})">${txt(0, 60, diff, 92, {fill:C.INK, stroke:false})}</g>
+    ${txt(0, 120, files + ' · ' + nits + ' nit' + (nits === 1 ? '' : 's'), 38, {fill:'#5A6378', stroke:false})}`;
+  if (end) s += `<g transform="translate(0,170) scale(${pop(t, B.wknd + 0.1)})"><rect x="-330" y="-34" width="660" height="68" rx="10" fill="${C.YEL}" stroke="${C.INK}" stroke-width="5"/>${txt(0, 13, 'nit: have a lovely weekend', 36, {fill:C.INK, stroke:false})}</g>`;
+  return s + '</g>';
+}
+function desk(t, f) {
+  const fl = FLASH(t);
+  let s = `<rect width="${W}" height="${H}" fill="#DDE6EA"/>${[0,1,2,3,4,5].map(k => `<rect x="${k * 190 + 20}" y="0" width="12" height="1400" fill="#C9D4DA"/>`).join('')}
+    <g transform="translate(940,900)"><rect x="-40" y="-10" width="80" height="110" fill="#B5643A" stroke="${C.INK}" stroke-width="6"/><path d="M0,-10 Q-60,-120 -20,-170 M0,-10 Q50,-110 30,-180 M0,-10 Q-10,-130 0,-200" stroke="${C.GREEN}" stroke-width="16" fill="none"/></g>`;
+  s += prScreen(t);
+  const rt = anyTalk(fl ? ['R1', 'R2', 'R3', 'R4'] : ['R0', 'R5', 'R6'], f, t);
+  let rE = 'panic';
+  if (fl) rE = t < B.ren ? 'smug' : t < B.forty ? 'neutral' : t < B.big ? 'panic' : 'shock';
+  else if (t >= B.back) rE = t < B.wknd ? 'panic' : 'deadpan';
+  s += ryan(fl ? 540 : 330, 1330, 1.05, rE, rt);
+  if (!fl) {
+    const zt = anyTalk(['Z1h', 'Z1', 'Z5', 'Q'], f, t);
+    const zin = t >= B.back ? 1 : outCubic(seg(t, L.Z1h.start - 0.45, L.Z1h.start));
+    s += zara(1300 - 450 * zin, 1150, 0.95, t >= B.wknd && t < L.Q.start ? 'smug' : 'deadpan', zt);
+  }
+  s += `<polygon points="-20,1500 1100,1490 1100,1920 -20,1920" fill="#9AA9B3" stroke="${C.INK}" stroke-width="9"/><polygon points="-20,1500 1100,1490 1100,1530 -20,1538" fill="#B7C4CC" stroke="${C.INK}" stroke-width="6"/>
+    <g transform="translate(${fl ? 540 : 330},1480)"><polygon points="-150,0 150,-4 170,40 -170,44" fill="${C.STEEL}" stroke="${C.INK}" stroke-width="6"/></g>`;
+  return s;
+}
+function kitchen(t, f) {
+  const n = t >= B.n3 ? 2 : t >= B.n2 ? 1 : 0;
+  const msg = [['nit: rename', 'data → userData'], ['nit: this file is', 'too long, split it?'], ['nit: this PR is', 'way too big']][n];
+  let s = `<rect width="${W}" height="${H}" fill="#F1E3C8"/>${[0,1,2,3,4,5,6,7].map(k => `<rect x="${k * 140}" y="420" width="140" height="140" fill="none" stroke="#E2CFA9" stroke-width="5"/>`).join('')}
+    <g transform="translate(150,700)"><rect x="-90" y="-260" width="180" height="520" rx="14" fill="#E9EEF2" stroke="${C.INK}" stroke-width="7"/><path d="M-90,-60 L90,-60" stroke="${C.INK}" stroke-width="6"/><rect x="60" y="-220" width="12" height="80" fill="${C.INK}"/></g>
+    <g transform="translate(940,1400)"><path d="M-60,0 L60,0 L50,-110 Q0,-140 -50,-110 Z" fill="${C.STEEL}" stroke="${C.INK}" stroke-width="6"/><path d="M50,-80 Q100,-60 60,-20" fill="none" stroke="${C.INK}" stroke-width="8"/></g>`;
+  // the comment card, as it lands
+  s += `<g transform="translate(540,640) rotate(-1.5) scale(${pop(t, [B.n1, B.n2, B.n3][n] + 0.15)})"><polygon points="-380,-150 380,-156 386,150 -374,156" fill="#fff" stroke="${C.INK}" stroke-width="9"/>
+    <circle cx="-300" cy="-80" r="40" fill="#FF9A7A" stroke="${C.INK}" stroke-width="5"/>${txt(-300, -66, 'Z', 40, {fill:C.INK, stroke:false})}
+    ${txt(-240, -64, 'Zara commented', 34, {fill:'#5A6378', stroke:false, anchor:'start'})}
+    ${txt(0, 30, msg[0], 58, {fill:C.INK, stroke:false})}${txt(0, 104, msg[1], 58, {fill:C.RED, stroke:false})}</g>`;
+  const zt = anyTalk(['Z2', 'Z3', 'Z4'], f, t);
+  s += zara(540, 1120, 1.2, n === 2 ? 'deadpan' : 'smug', zt);
+  // phone + mug in her hands, counter in front
+  s += `<g transform="translate(650,1400) rotate(-12)"><rect x="-40" y="-70" width="80" height="140" rx="12" fill="${C.INK}"/><rect x="-32" y="-60" width="64" height="112" rx="6" fill="#9FD3FF"/></g>
+    <g transform="translate(420,1440)"><rect x="-44" y="-50" width="88" height="96" rx="10" fill="#fff" stroke="${C.INK}" stroke-width="6"/><path d="M44,-30 Q80,-10 44,20" fill="none" stroke="${C.INK}" stroke-width="7"/>${txt(0, 10, 'TEA', 24, {fill:C.INK, stroke:false})}</g>
+    <polygon points="-20,1520 1100,1510 1100,1920 -20,1920" fill="#C69C6D" stroke="${C.INK}" stroke-width="9"/><polygon points="-20,1520 1100,1510 1100,1550 -20,1558" fill="#D9B48A" stroke="${C.INK}" stroke-width="6"/>`;
+  return s;
+}
+function card(t) {
+  return `<rect width="${W}" height="${H}" fill="#0B0A10"/><g transform="translate(540,560) scale(${pop(t, B.cut + 0.45)})">${txt(0, 0, '◀◀', 90, {fill:'#9FD3FF', stroke:false})}${txt(0, 140, '9 HOURS', 120, {fill:'#fff', stroke:false})}${txt(0, 270, 'EARLIER', 120, {fill:C.YEL, stroke:false})}</g>`;
+}
+function question(t) {
+  if (t < B.q) return '';
+  const k = pop(t, B.q + 0.1);
+  const opt = (x, label, fill, fs = 30) => `<g transform="translate(${x},84)"><polygon points="-124,-38 124,-42 128,34 -120,38" fill="${fill}" stroke="${C.INK}" stroke-width="6"/>${txt(0, 11, label, fs, {stroke:false})}</g>`;
+  return `<g transform="translate(540,640) rotate(-1.5) scale(${k})"><polygon points="-410,-175 410,-181 416,200 -404,206" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+    ${txt(0, -118, 'YOUR TURN', 42, {fill:'#C2185B', stroke:false})}
+    ${txt(0, -62, 'How many nits did your', 46, {fill:C.INK, stroke:false})}${txt(0, -8, 'worst review get?', 46, {fill:C.INK, stroke:false})}
+    ${opt(-262, '1–5', '#5FA88A', 36)}${opt(0, '20+', '#E0A030', 36)}${opt(262, 'STOPPED COUNTING', C.RED, 20)}
+    ${txt(0, 168, "Send this to whoever leaves 'nit:'", 30, {fill:'#3A3346', stroke:false, weight: 800})}</g>`;
+}
+function shake(t) {
+  let x = 0, y = 0;
+  for (const [at, amp] of [[B.cut, 22], [B.forty, 10], [B.big, 16], [B.nit + 0.5, 8]]) {
+    const d = t - at; if (d < 0 || d > 0.5) continue;
+    const a = amp * Math.exp(-d * 9); x += a * Math.sin(d * 95); y += a * Math.cos(d * 77);
+  }
+  return [x, y];
+}
+function scene(t, f) {
+  if (CARD(t)) return card(t);
+  let s = KITCHEN(t) ? kitchen(t, f) : desk(t, f);
+  if (t >= B.cut && t < B.cut + 0.35) {
+    const k = seg(t, B.cut, B.cut + 0.35);
+    s += `<rect width="${W}" height="${H}" fill="#000" opacity="${0.25 + 0.75 * k}"/>`;
+    for (let j = 0; j < 6; j++) s += `<rect x="0" y="${(j * 331 + f * 97) % H}" width="${W}" height="${14 + j * 6}" fill="#fff" opacity="0.3"/>`;
+  }
+  return s + chip(t) + question(t);
+}
+function wd(id, w) { return L[id].words.find(x => !isTag(x) && x.text.replace(/^[^A-Za-z0-9]+/, '').toLowerCase().startsWith(w.toLowerCase())); }
+function sceneAll(t, f) { return scene(t, f); }
+const COL = { ryan:C.YEL, zara:'#FF9A7A', grill:'#FFB3D1' };
+const CHUNKS = (() => {
+  const out = [];
+  for (const l of TL.lines) {
+    let cur = null;
+    const ws = [];
+    for (const w0 of l.words.filter(w => !isTag(w))) {
+      const w = { ...w0 };
+      ws.push(w);
+    }
+    for (const w of ws) {
+      if (!cur) cur = { words: [], start: w.start, speaker: l.speaker };
+      cur.words.push(w); cur.end = w.end;
+      if (cur.words.length >= 3 || /[.?!,]$/.test(w.text)) { out.push(cur); cur = null; }
+    }
+    if (cur) out.push(cur);
+  }
+  return out;
+})();
+function captions(t) {
+  const i = CHUNKS.findIndex((c, k) => t >= c.start - 0.04 && t < (CHUNKS[k + 1] ? Math.min(CHUNKS[k + 1].start - 0.04, c.end + 0.6) : c.end + 0.6));
+  if (i < 0) return '';
+  const c = CHUNKS[i];
+  const pop = outBack(seg(t, c.start - 0.04, c.start + 0.08));
+  const spans = c.words.map(w => `<tspan fill="${t >= w.start ? COL[c.speaker] : '#B9B4C8'}">${esc(w.text.replace(/^\.\.\./, '').toUpperCase())}</tspan>`).join(' ');
+  const len = c.words.map(w => w.text).join(' ').length, fit = Math.min(1, 980 / (len * 72 * 0.62));
+  return `<g transform="translate(540,1720) scale(${(0.85 + 0.15 * pop) * fit})">${txt(0, 0, spans, 72, {sw: 16})}</g>`;
+}
+const DEFS = `<defs>
+<filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0 0.09  0 0 0 0.09 0"/></filter>
+</defs>`;
+function render(f) {
+  const t = f / FPS;
+  const sc = sceneAll(t, f);
+  const [sx, sy] = shake(t);
+  const label = t < 3 ? `<g transform="translate(540,140)"><polygon points="-210,-40 210,-44 216,14 -208,18" fill="${C.INK}"/>${txt(0, 0, 'CODE REVIEW', 30, {fill:C.YEL, stroke:false})}</g>`
+    : `<g transform="translate(60,110)"><polygon points="0,-40 370,-44 376,14 0,18" fill="${C.INK}"/>${txt(18, 0, 'CODE REVIEW', 28, {fill:C.YEL, stroke:false, anchor:'start'})}</g>`;
+  const cap = captions(t);
+  document.getElementById('s').innerHTML = DEFS +
+    `<g transform="translate(${sx},${sy}) translate(540,960) scale(1.04) translate(-540,-960)">${sc}</g>${label}${cap}<rect width="${W}" height="${H}" filter="url(#grain)"/>`;
+  document.getElementById('turb').setAttribute('seed', 1 + Math.floor(f / 2) % 6);
+}
+window.setFrame = render;
+window.TOTAL = Math.round(TL.duration * FPS);
+</script></body></html>
