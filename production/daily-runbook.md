@@ -2,6 +2,9 @@
 
 Goal: tomorrow's episode is rendered, hosted and queued on Buffer before tomorrow's first slot (13:00 UK).
 
+## Cadence: one video a week, every Sunday (Ryan, 27 Dec — overrides "daily" everywhere below)
+After EP25 (Mon 28 Dec) there is **one episode per week, posted on Sunday** on LinkedIn, Threads and Instagram, using the Sun column of the slot table. Nothing on other days. The scheduled task fires on Saturdays (~08:17 UK) and makes Sunday's episode. Take the next row of the **Weekly Sunday queue** in `episodes/v5-comedy-first-format.md`.
+
 ## Story first, with a flash-forward hook (Ryan, 22 Dec — overrides older format notes)
 Ryan's note on EP20 v1: "there's no actual story… it just feels like out of context clip". Every episode from now on is a short story, not a string of labelled lines:
 - **Want + obstacles:** Ryan wants one clear thing (ship a button, survive on-call…). 3 obstacles, each caused by the one before. A payoff the story earned.

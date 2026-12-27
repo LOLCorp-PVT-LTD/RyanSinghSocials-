@@ -73,6 +73,18 @@ Notes: Christmas Day is skipped (low reach and it's a holiday; Ryan can override
 
 Moved to the bench: Knight Capital 2012 incident (was Sun 20; numbers only from the SEC order, Oct 2013; use it as the fortnight's incident if there's no better one), try/catch lifeguard (missing `await`), CORS doorman. "Works on my machine" (was Sat 19, moved for Ryan's real story; use it when a sketch slot opens). Re-pitch them as relatable moments before using them (e.g. "the bug was a missing `await` the whole time").
 
+## Weekly Sunday queue (Ryan, 27 Dec: one video per week, every Sunday; replaces the daily rows of the 28 Dec–3 Jan slate below after Mon 28)
+
+| Sunday | Episode (details in the slate row below) |
+|---|---|
+| Sun 3 Jan | "Could've been an email" |
+| Sun 10 Jan | "Force push at 6 pm" |
+| Sun 17 Jan | "The missing await" (drop the New Year's Eve framing: make it a Friday-night deploy) |
+| Sun 24 Jan | Incident: "How it went down: Knight Capital 2012" (facts only from the SEC order, Oct 2013) |
+| Sun 31 Jan | "The CORS doorman" |
+
+When the queue runs out, add the next Sundays from the bench in the same story-first shape.
+
 ## Slate: Mon 28 Dec to Sun 3 Jan (v6 + story-first, from the bench; written 27 Dec)
 
 | Day | Lane | Working title | Hook (the ending, cut before the payoff) | Story (want → 3 linked obstacles) | Question | Share line |
