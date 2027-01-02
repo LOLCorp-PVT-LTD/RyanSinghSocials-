@@ -1,0 +1,47 @@
+1
+00:00:00,250 --> 00:00:03,469
+Great meeting, Ryan! So, let's book a follow-up...
+
+2
+00:00:04,969 --> 00:00:07,784
+One bug. Fixed before lunch. Easy.
+
+3
+00:00:08,284 --> 00:00:11,225
+Ryan! Got ten minutes for a quick sync about the bug?
+
+4
+00:00:11,575 --> 00:00:13,645
+...Sure. Ten minutes.
+
+5
+00:00:14,345 --> 00:00:18,208
+Actually, Ryan, let's do a pre-sync first, so the sync goes smoothly.
+
+6
+00:00:18,558 --> 00:00:21,153
+A meeting... to prepare for the meeting.
+
+7
+00:00:21,853 --> 00:00:25,185
+The pre-sync ran over, so we'll roll straight into the sync!
+
+8
+00:00:25,535 --> 00:00:27,095
+It's twelve fifty.
+
+9
+00:00:28,495 --> 00:00:33,383
+Great meeting, Ryan! So, let's book a follow-up... to talk about your bug.
+
+10
+00:00:33,883 --> 00:00:37,264
+I fixed it. Under the table. Twenty minutes ago.
+
+11
+00:00:37,614 --> 00:00:40,389
+Amazing! Let's book a meeting to celebrate.
+
+12
+00:00:41,289 --> 00:00:45,100
+Your turn. How many of this week's meetings could've been an email?

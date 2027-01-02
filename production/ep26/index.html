@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>text{font-variant-ligatures:none;font-feature-settings:'calt' 0,'liga' 0}html,body{margin:0;background:#141018;overflow:hidden}svg{display:block}</style>
+</head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../../characters/ryan/ryan.js"></script>
+<script src="../../characters/zara/zara.js"></script>
+<script src="../../characters/grill/grill.js"></script>
+<script>
+// EP26 "Could've been an email" (story-first + flash-forward hook): one bug, three meetings.
+const FPS = 24, W = 1080, H = 1920;
+const TL = window.TL;
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const B = TL.beats;
+const C = { INK:'#141018', PAPER:'#F3E9D2', NIGHT:'#1B2238', NIGHT2:'#232B47', RED:'#E8412C', YEL:'#FFD23F', LIME:'#B6FF3B',
+  PINK:'#FF9CC2', GREEN:'#3FBF6F', LAMP:'#FFE9A8', STEEL:'#5A6378', STEEL2:'#3E4558', SKIN:'#C98B62' };
+const MONO = "JetBrains Mono, DejaVu Sans Mono, monospace";
+const SANS = "Inter Display, Inter, sans-serif";
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = x => 1 - Math.pow(1 - x, 3);
+const outBack = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const step2 = t => Math.floor(t * FPS / 2) * 2 / FPS;
+const isTag = w => w.tag || /^\[|\]$/.test(w.text);
+const wordAt = (id, t) => L[id].words.find(w => !isTag(w) && t >= w.start && t <= w.end + 0.02);
+function talk(id, f, t) {
+  if (!L[id] || t < L[id].start || t > L[id].end || !wordAt(id, t)) return 0;
+  return [2, 1, 2, 1, 0, 2][Math.floor(f / 2) % 6];
+}
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const txt = (x, y, s, size, o = {}) =>
+  `<text x="${x}" y="${y}" font-family="${o.font||SANS}" font-weight="${o.weight||900}" font-size="${size}" fill="${o.fill||C.PAPER}" ${o.stroke!==false?`stroke="${o.stroke||C.INK}" stroke-width="${o.sw||Math.round(size/5)}" paint-order="stroke" stroke-linejoin="round"`:''} text-anchor="${o.anchor||'middle'}" ${o.extra||''}>${s}</text>`;
+const quad = (x, y, w, h, fill, sw = 7, j = 4) =>
+  `<polygon points="${x},${y + j * 0.3} ${x + w},${y} ${x + w + j * 0.4},${y + h} ${x - j * 0.2},${y + h - j * 0.2}" fill="${fill}" stroke="${C.INK}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+
+
+
+
+
+
+const pop = (t, a) => outBack(seg(t, a - 0.1, a + 0.2));
+// Story-first: the opening is the ending (12:58, Room B), cut at "let's book a follow-up..."; it replays and plays through.
+// the PM: Ms. Grill's rig, recoloured, with a lanyard (as EP21)
+G.BLAZER = '#D2457A'; G.BLAZER_SH = '#A8325F'; G.HAIR = '#7A3B1E'; G.LIP = '#B8325A';
+const pm = (x, y, s, e, tk) => `<g transform="translate(${x},${y}) scale(${s})">${grillBody()}
+  <path d="M-50,262 L0,430 L50,262" fill="none" stroke="#3FA8FF" stroke-width="10"/>
+  <g transform="translate(0,470) rotate(-4)"><rect x="-62" y="-40" width="124" height="84" rx="8" fill="#fff" stroke="${C.INK}" stroke-width="6"/>${txt(0, 18, 'PM', 46, {fill:C.INK, stroke:false})}</g>
+  ${grillHead(e, tk)}</g>`;
+const CARD = t => t >= B.cut + 0.35 && t < B.flash;
+const FLASH = t => t >= B.flash && t < B.back;
+const DESK = t => FLASH(t) && t < B.room1;
+const ryan = (x, y, s, e, tk) => `<g transform="translate(${x},${y}) scale(${s})"><g transform="translate(0,-34)">${body()}</g>${head(e, tk)}</g>`;
+const anyTalk = (ids, f, t) => ids.reduce((a, id) => a || talk(id, f, t), 0);
+function now(t) {   // [label, hours, minutes] for the chip and the wall clock
+  if (!FLASH(t)) return ['12:58 · ROOM B', 12, 58];
+  if (t >= B.clock) return ['12:50 · ROOM B', 12, 50];
+  if (t >= B.room2) return ['11:05 · ROOM B', 11, 5];
+  if (t >= B.room1) return ['10:00 · ROOM B', 10, 0];
+  if (t >= B.invite) return ['09:55 · YOUR DESK', 9, 55];
+  return ['09:00 · YOUR DESK', 9, 0];
+}
+function chip(t) {
+  if (CARD(t)) return '';
+  const at = [B.back, B.clock, B.room2, B.room1, B.invite, B.flash, 0].find(k => t >= k);
+  return `<g transform="translate(540,250) rotate(-1.5) scale(${pop(t, at + 0.1)})"><polygon points="-330,-50 330,-54 334,46 -326,50" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="8"/>${txt(0, 17, now(t)[0], 48, {fill:C.INK, stroke:false})}</g>`;
+}
+// a calendar invite card that pops in
+function invite(t, at, title, sub, x = 540, y = 900) {
+  if (t < at) return '';
+  return `<g transform="translate(${x},${y}) rotate(2) scale(${0.8 * pop(t, at + 0.1)})"><polygon points="-300,-90 300,-94 304,90 -296,94" fill="#fff" stroke="${C.INK}" stroke-width="8"/>
+    <rect x="-296" y="-90" width="26" height="182" fill="#3F7BFF"/>
+    ${txt(-250, -26, title, 44, {fill:C.INK, stroke:false, anchor:'start'})}${txt(-250, 38, sub, 32, {fill:'#5A6378', stroke:false, anchor:'start'})}</g>`;
+}
+function desk(t, f) {
+  let s = `<rect width="${W}" height="${H}" fill="#DDE6EA"/>${[0,1,2,3,4,5].map(k => `<rect x="${k * 190 + 20}" y="0" width="12" height="1400" fill="#C9D4DA"/>`).join('')}`;
+  const prog = Math.min(0.35, seg(t, B.flash + 0.3, B.invite) * 0.35);
+  s += `<g transform="translate(540,640) rotate(-1)"><polygon points="-400,-230 400,-236 406,230 -394,236" fill="${C.INK}" stroke="${C.INK}" stroke-width="9"/><rect x="-372" y="-206" width="744" height="414" fill="#F7F7FB"/>
+    ${txt(-340, -130, 'BUG #212', 44, {fill:C.RED, stroke:false, anchor:'start'})}
+    ${txt(-340, -50, 'Checkout total is off by 1p', 44, {fill:C.INK, stroke:false, anchor:'start'})}
+    <rect x="-340" y="40" width="680" height="50" rx="25" fill="#E2E6EE" stroke="${C.INK}" stroke-width="5"/><rect x="-340" y="40" width="${680 * prog}" height="50" rx="25" fill="${C.LIME}"/>
+    ${txt(0, 160, Math.round(prog * 100) + '% fixed', 40, {fill:'#5A6378', stroke:false})}</g>`;
+  s += ryan(330, 1330, 1.05, t < B.invite ? 'smug' : t < L.R2.start ? 'neutral' : 'deadpan', anyTalk(['R1', 'R2'], f, t));
+  const pin = outCubic(seg(t, B.invite - 0.3, B.invite + 0.2));
+  if (pin > 0) s += pm(1300 - 490 * pin, 1120, 0.6, 'smug', anyTalk(['P2'], f, t));
+  s += `<polygon points="-20,1500 1100,1490 1100,1920 -20,1920" fill="#9AA9B3" stroke="${C.INK}" stroke-width="9"/><polygon points="-20,1500 1100,1490 1100,1530 -20,1538" fill="#B7C4CC" stroke="${C.INK}" stroke-width="6"/>
+    <g transform="translate(330,1480)"><polygon points="-150,0 150,-4 170,40 -170,44" fill="${C.STEEL}" stroke="${C.INK}" stroke-width="6"/></g>`;
+  s += invite(t, B.invite, 'Quick sync', '10:00 · 10 min · Room B', 540, 930);
+  return s;
+}
+function room(t, f) {
+  const [, hh, mm] = now(t);
+  const back = t >= B.back;
+  let s = `<rect width="${W}" height="${H}" fill="#E4DCF0"/><rect y="1300" width="${W}" height="620" fill="#CFC4E0"/>`;
+  // whiteboard agenda
+  const agenda = !FLASH(t) || t >= B.room2 ? ['SYNC AGENDA', "1. Ryan's bug", '2. Next steps'] : ['PRE-SYNC AGENDA', '1. Plan the sync', '2. Agree the agenda'];
+  s += `<g transform="translate(400,580) rotate(-1)"><polygon points="-330,-200 330,-206 336,200 -324,206" fill="#F7F7FB" stroke="${C.INK}" stroke-width="9"/>
+    ${txt(-290, -140, agenda[0], 44, {fill:C.RED, stroke:false, anchor:'start'})}${txt(-290, -40, agenda[1], 52, {fill:C.INK, stroke:false, anchor:'start'})}${txt(-290, 50, agenda[2], 52, {fill:C.INK, stroke:false, anchor:'start'})}</g>`;
+  // wall clock
+  const ha = ((hh % 12) + mm / 60) * 30, ma = mm * 6;
+  s += `<g transform="translate(900,560)"><circle r="92" fill="#fff" stroke="${C.INK}" stroke-width="9"/>
+    ${[0,1,2,3,4,5,6,7,8,9,10,11].map(k => `<rect x="-4" y="-84" width="8" height="16" fill="${C.INK}" transform="rotate(${k * 30})"/>`).join('')}
+    <rect x="-6" y="-52" width="12" height="58" rx="6" fill="${C.INK}" transform="rotate(${ha})"/><rect x="-4" y="-76" width="8" height="82" rx="4" fill="${C.RED}" transform="rotate(${ma})"/><circle r="10" fill="${C.INK}"/></g>`;
+  // people: Ryan seated left, the PM standing right
+  let rE = 'deadpan';
+  if (FLASH(t)) rE = t < B.room2 ? 'deadpan' : t < B.clock ? 'panic' : 'deadpan';
+  else if (t >= B.reveal) rE = 'smug';
+  s += ryan(300, 1340, 1.0, rE, anyTalk(['R3', 'R4', 'R5', 'Q'], f, t));
+  s += pm(790, 1100, 0.66, t >= B.reveal && t < B.q ? 'shock' : 'smug', anyTalk(['P1h', 'P3', 'P4', 'P1', 'P5'], f, t));
+  // table, and the laptop on Ryan's knees under it
+  s += `<polygon points="-20,1500 1100,1486 1100,1560 -20,1574" fill="#7A5A44" stroke="${C.INK}" stroke-width="9"/><polygon points="-20,1574 1100,1560 1100,1920 -20,1920" fill="#B9AACD"/>`;
+  const fixed = back && t >= B.reveal;
+  s += `<g transform="translate(300,1830) rotate(-3) scale(0.75)"><rect x="-140" y="-70" width="280" height="150" rx="10" fill="${C.INK}"/><rect x="-124" y="-56" width="248" height="122" rx="6" fill="${fixed ? C.LIME : '#2B3A55'}"/>
+    ${fixed ? `<g transform="scale(${pop(t, B.reveal + 0.2)})">${txt(0, 0, 'BUG #212', 34, {fill:C.INK, stroke:false})}${txt(0, 44, 'FIXED ✓', 42, {fill:C.INK, stroke:false})}</g>` : `<rect x="-100" y="-30" width="${120 + 60 * Math.sin(t * 3)}" height="12" rx="6" fill="#9FD3FF" opacity="0.7"/><rect x="-100" y="0" width="150" height="12" rx="6" fill="#9FD3FF" opacity="0.5"/>`}</g>`;
+  // invites
+  if (FLASH(t)) {
+    s += invite(t, B.room1, 'Pre-sync for Quick sync', '10:00 · before the sync', 540, 900);
+    if (t >= B.room2) s += invite(t, B.room2, 'Quick sync (cont.)', '11:05 · until lunch', 560, 930);
+  } else if (t >= B.party) s += invite(t, B.party, 'Bug fix celebration', '13:00 · 60 min · Room B', 560, 920);
+  return s;
+}
+function card(t) {
+  return `<rect width="${W}" height="${H}" fill="#0B0A10"/><g transform="translate(540,560) scale(${pop(t, B.cut + 0.45)})">${txt(0, 0, '◀◀', 90, {fill:'#9FD3FF', stroke:false})}${txt(0, 140, '4 HOURS', 120, {fill:'#fff', stroke:false})}${txt(0, 270, 'EARLIER', 120, {fill:C.YEL, stroke:false})}</g>`;
+}
+function question(t) {
+  if (t < B.q) return '';
+  const k = pop(t, B.q + 0.1);
+  const opt = (x, label, fill, fs = 30) => `<g transform="translate(${x},84)"><polygon points="-124,-38 124,-42 128,34 -120,38" fill="${fill}" stroke="${C.INK}" stroke-width="6"/>${txt(0, 11, label, fs, {stroke:false})}</g>`;
+  return `<g transform="translate(540,640) rotate(-1.5) scale(${k})"><polygon points="-410,-175 410,-181 416,200 -404,206" fill="${C.PAPER}" stroke="${C.INK}" stroke-width="9" stroke-linejoin="round"/>
+    ${txt(0, -118, 'YOUR TURN', 42, {fill:'#C2185B', stroke:false})}
+    ${txt(0, -62, 'How many meetings this', 46, {fill:C.INK, stroke:false})}${txt(0, -8, 'week were an email?', 46, {fill:C.INK, stroke:false})}
+    ${opt(-262, '0', '#5FA88A', 38)}${opt(0, '1–3', '#E0A030', 36)}${opt(262, 'ALL OF THEM', C.RED, 26)}
+    ${txt(0, 168, "Send this to whoever books the quick sync", 28, {fill:'#3A3346', stroke:false, weight: 800})}</g>`;
+}
+function shake(t) {
+  let x = 0, y = 0;
+  for (const [at, amp] of [[B.cut, 22], [B.room2 + 0.1, 10], [B.party + 0.6, 10]]) {
+    const d = t - at; if (d < 0 || d > 0.5) continue;
+    const a = amp * Math.exp(-d * 9); x += a * Math.sin(d * 95); y += a * Math.cos(d * 77);
+  }
+  return [x, y];
+}
+function scene(t, f) {
+  if (CARD(t)) return card(t);
+  let s = DESK(t) ? desk(t, f) : room(t, f);
+  if (t >= B.cut && t < B.cut + 0.35) {
+    const k = seg(t, B.cut, B.cut + 0.35);
+    s += `<rect width="${W}" height="${H}" fill="#000" opacity="${0.25 + 0.75 * k}"/>`;
+    for (let j = 0; j < 6; j++) s += `<rect x="0" y="${(j * 331 + f * 97) % H}" width="${W}" height="${14 + j * 6}" fill="#fff" opacity="0.3"/>`;
+  }
+  return s + chip(t) + question(t);
+}
+function wd(id, w) { return L[id].words.find(x => !isTag(x) && x.text.replace(/^[^A-Za-z0-9]+/, '').toLowerCase().startsWith(w.toLowerCase())); }
+function sceneAll(t, f) { return scene(t, f); }
+const COL = { ryan:C.YEL, pm:'#FF9CC2' };
+const CHUNKS = (() => {
+  const out = [];
+  for (const l of TL.lines) {
+    let cur = null;
+    const ws = [];
+    for (const w0 of l.words.filter(w => !isTag(w))) {
+      const w = { ...w0 };
+      ws.push(w);
+    }
+    for (const w of ws) {
+      if (!cur) cur = { words: [], start: w.start, speaker: l.speaker };
+      cur.words.push(w); cur.end = w.end;
+      if (cur.words.length >= 3 || /[.?!,]$/.test(w.text)) { out.push(cur); cur = null; }
+    }
+    if (cur) out.push(cur);
+  }
+  return out;
+})();
+function captions(t) {
+  const i = CHUNKS.findIndex((c, k) => t >= c.start - 0.04 && t < (CHUNKS[k + 1] ? Math.min(CHUNKS[k + 1].start - 0.04, c.end + 0.6) : c.end + 0.6));
+  if (i < 0) return '';
+  const c = CHUNKS[i];
+  const pop = outBack(seg(t, c.start - 0.04, c.start + 0.08));
+  const spans = c.words.map(w => `<tspan fill="${t >= w.start ? COL[c.speaker] : '#B9B4C8'}">${esc(w.text.replace(/^\.\.\./, '').toUpperCase())}</tspan>`).join(' ');
+  const len = c.words.map(w => w.text).join(' ').length, fit = Math.min(1, 980 / (len * 72 * 0.62));
+  return `<g transform="translate(540,1720) scale(${(0.85 + 0.15 * pop) * fit})">${txt(0, 0, spans, 72, {sw: 16})}</g>`;
+}
+const DEFS = `<defs>
+<filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0 0.09  0 0 0 0.09 0"/></filter>
+</defs>`;
+function render(f) {
+  const t = f / FPS;
+  const sc = sceneAll(t, f);
+  const [sx, sy] = shake(t);
+  const label = t < 3 ? `<g transform="translate(540,140)"><polygon points="-210,-40 210,-44 216,14 -208,18" fill="${C.INK}"/>${txt(0, 0, 'MEETINGS', 30, {fill:C.YEL, stroke:false})}</g>`
+    : `<g transform="translate(60,110)"><polygon points="0,-40 370,-44 376,14 0,18" fill="${C.INK}"/>${txt(18, 0, 'MEETINGS', 28, {fill:C.YEL, stroke:false, anchor:'start'})}</g>`;
+  const cap = captions(t);
+  document.getElementById('s').innerHTML = DEFS +
+    `<g transform="translate(${sx},${sy}) translate(540,960) scale(1.04) translate(-540,-960)">${sc}</g>${label}${cap}<rect width="${W}" height="${H}" filter="url(#grain)"/>`;
+  document.getElementById('turb').setAttribute('seed', 1 + Math.floor(f / 2) % 6);
+}
+window.setFrame = render;
+window.TOTAL = Math.round(TL.duration * FPS);
+</script></body></html>
